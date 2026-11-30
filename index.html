@@ -4654,6 +4654,8 @@ const PACEFROM='2026-11-30';
 function PCDAYOK(k,wd){ if(wd===0) return false;   /* 일요일은 보따리 복습하는 날이에요 */
   try{ if(typeof DAYON!=='undefined'&&DAYON[k]) return DAYON[k].indexOf(wd)>=0; }catch(e){}
   return true; }
+/* 하루에 내는 차시 수: 영어독해는 하루 두 차시예요 (VOCA2DAY) */
+function PCRATE(k){ return k==='voca'?2:1; }
 function PCWD(a,b,k){ let n=0, guard=0; const x=new Date(a.getTime());
   while(x<b&&guard++<4000){ x.setDate(x.getDate()+1); if(PCDAYOK(k,x.getDay())) n++; }
   return n; }
@@ -4679,18 +4681,15 @@ function PCPICK(k,g0,SL,NO4){
     const flat=PCFLAT(g,SL,NO4); if(!flat.length) return {done:1,g};
     if(n>=flat.length) return {done:1,g};
     const miss=[]; for(let x=0;x<n;x++){ const c=flat[x]; if(!prog[c.u.id+'-'+c.l]) miss.push(c); }
-    /* PCSKIP 2026-11-30: 이미 끝낸 차시는 건너뛰어요.
-       날짜로 차례를 정하다 보니, 앞서 나간 아이에게 이미 도장을 받은 차시가 나왔어요.
-       그 차시는 다시 해도 '오늘 학습'으로 세지 않아서, 다 해도 완료가 안 됐어요.
-       그래서 날짜 자리부터 앞으로 가며 아직 안 한 첫 차시를 내요.
-       (지나간 자리의 안 한 차시는 그대로 '밀린 차시'로 모아 보여 줘요) */
-    let G2=g, F2=flat, j=n, gd2=0;
-    const DONE2=x=>!!prog[x.u.id+'-'+x.l];
-    while(j<F2.length&&DONE2(F2[j])) j++;
-    while(j>=F2.length&&gd2++<40){ const ng2=PCNEXTG(k,G2); if(ng2==null) return {done:1,g:G2}; G2=ng2; F2=PCFLAT(G2,SL,NO4); j=0; while(j<F2.length&&DONE2(F2[j])) j++; }
-    if(j>=F2.length) return {done:1,g:G2};
-    const c=F2[j];
-    return {g:G2,ui:c.ui,u:c.u,l:c.l,idx:j,total:F2.length,miss:miss};
+    /* PCAHEAD 2026-11-30: 오늘 몫을 이미 끝내 뒀으면 다음 차시를 미리 내주지 않아요.
+       차시는 하루에 한 칸씩만 넘어가요 (영어독해만 하루 두 차시라 두 칸이에요).
+       이미 도장을 받은 차시가 오늘 자리에 오면 '오늘 완료'로 두고, 다음 차시는 내일 나와요. */
+    const rate=PCRATE(k); let j=n, lim=Math.min(flat.length,n+rate);
+    while(j<lim&&prog[flat[j].u.id+'-'+flat[j].l]) j++;
+    if(j>=lim){ const c0=flat[Math.min(lim-1,flat.length-1)];
+      return {ahead:1,g:g,ui:c0.ui,u:c0.u,l:c0.l,idx:n,total:flat.length,miss:miss}; }
+    const c=flat[j];
+    return {g:g,ui:c.ui,u:c.u,l:c.l,idx:j,total:flat.length,miss:miss};
   }catch(e){ return null; }
 }
 /* 과목마다 남은 차시와 바닥나는 날 (진도 한눈에) */
@@ -4741,8 +4740,8 @@ function PCLEFT(k,SL,NO4){
     let left=0, g=P.g, first=true, guard=0;
     const GO=PCGRADES(k); for(const x of GO){ if(x<g) continue;
       const flat=PCFLAT(x,SL,NO4); left+=first?Math.max(0,flat.length-P.i):flat.length; first=false; if(guard++>40) break; }
-    const d=PTODAY(), out=new Date(d.getTime()); let c=left;
-    let guard2=0; while(c>1&&guard2++<4000){ out.setDate(out.getDate()+1); if(PCDAYOK(k,out.getDay())) c--; }
+    const d=PTODAY(), out=new Date(d.getTime()); let c=left; const rt=PCRATE(k);
+    let guard2=0; while(c>rt&&guard2++<4000){ out.setDate(out.getDate()+1); if(PCDAYOK(k,out.getDay())) c-=rt; }
     return {left:left,end:dkey(out)};
   }catch(e){ return null; }
 }
@@ -7466,6 +7465,13 @@ function start(subj){
   /* 오늘의 학습: 내용이 있는 과목마다 다음에 할 차시를 하나씩 뽑아요. 누르면 바로 그 차시로 가요 */
   let todayBox='';
   { const MISS=[];  const tk=dkey(new Date()), didToday=!!STATE.days[tk], TK=(subj?[subj]:Object.keys(SUBJ)).filter(k=>SUBJ[k].ready&&(subj||TODAYON(k))), waiting=(subj?[subj]:Object.keys(SUBJ)).filter(k=>!SUBJ[k].ready);
+    /* PCAHEAD: 오늘 자리의 차시를 이미 끝내 뒀으면 그 과목은 오늘 몫을 다 한 거예요 */
+    try{ let ch=0; TK.forEach(k=>{ const P=PCPICK(k,0,PCSL(k),PCNO4(k)); if(!P||!P.ahead) return;
+      if(!STATE.td||STATE.td.d!==tk) STATE.td={d:tk,s:{}};
+      STATE.td.s=STATE.td.s||{}; STATE.td.done=STATE.td.done||{};
+      if(!STATE.td.s[k]){ STATE.td.s[k]=1; ch=1; }
+      if(!STATE.td.done[k]){ STATE.td.done[k]={g:+P.g,id:P.u.id,l:P.l}; ch=1; } });
+      if(ch) persist(); }catch(e){}
     const TD=(STATE.td&&STATE.td.d===tk)?STATE.td.s:{}, nDone=TK.filter(k=>TD[k]).length, NOW=TK.find(k=>!TD[k]);
     todayBox='<section class="todaybox'+(TK.length&&nDone===TK.length?' alldone':'')+'" aria-label="오늘의 학습"><h2>오늘의 학습'+(TK.length?' <span class="tcount"><b>'+nDone+'</b> / '+TK.length+'</span>':'')+'</h2>'+(TK.length>1?'<div class="tbar" style="--n:'+TK.length+'" role="progressbar" aria-valuemin="0" aria-valuemax="'+TK.length+'" aria-valuenow="'+nDone+'"><i style="width:'+Math.round(nDone/TK.length*100)+'%"></i><span>'+(nDone===TK.length?'모두 끝!':'남은 학습 '+(TK.length-nDone)+'개')+'</span></div>':'')+'<p class="lead">'+(!TK.length?'이 과목은 준비하고 있어요.':nDone===TK.length?'오늘의 학습을 끝냈어요! 🎉':(subj?'누르면 바로 시작해요.':'1번부터 차례대로 해 봐요.'))+'</p>'+resumeCard(subj)+'<div class="todaygrid">';
     TK.forEach(k=>{ const S=SUBJ[k], didToday=!!TD[k], num=subj?'':'<span class="tnum">'+(TK.indexOf(k)+1)+'</span>'; const GO=Object.keys(GRADES).filter(x=>GS(x)===k&&GRADES[x].units.length); let g=0; try{ g=+localStorage.getItem('e3-grade')||0; }catch(e){} if(GO.indexOf(String(g))<0) g=+(GO.find(x=>GRADES[x].units.some(u=>SLOTS.some(l=>prog[u.id+'-'+l]))&&GRADES[x].units.some(u=>SLOTS.some(l=>!prog[u.id+'-'+l])))||GO.find(x=>GRADES[x].units.some(u=>SLOTS.some(l=>!prog[u.id+'-'+l])))||(k==='eng'&&GRADES[3]?3:GO[0]));   /* NEXTLV 2026-11-24: 앞 단계를 다 끝냈으면 아직 안 한 다음 단계로 저절로 이어져요 (국어독해 기본→심화, 한자 6급II→6급, 영어독해·영어 단어·영어 듣기 Level 1→2) */ if(k==='eng') g=+(GO.find(x=>GRADES[x].units.some(u=>SLOTS.some(l=>!prog[u.id+'-'+l])))||3);
@@ -7477,7 +7483,7 @@ function start(subj){
         if(PC&&PC.miss&&PC.miss.length) MISS.push({k:k,g:PC.g,list:PC.miss}); } }
       if(!nx){ todayBox+='<button class="todaycard done" style="--u:'+S.color+'" data-go="subj:'+k+'">'+num+'<span class="tmark">'+S.mark+'</span><span class="tt"><b>'+S.name+'</b><span class="tl">'+(GL(g)?GL(g)+'을 ':'')+'모두 끝냈어요! 🎉</span></span></button>'; return; }
       /* 오늘 이미 끝낸 과목은 자정까지 오늘 한 차시를 그대로 보여 줘요 */
-      const dn=didToday&&STATE.td.done&&STATE.td.done[k], du=dn&&GRADES[dn.g]?GRADES[dn.g].units.findIndex(u=>u.id===dn.id):-1;
+      const dn=STATE.td&&STATE.td.d===tk&&STATE.td.done&&STATE.td.done[k], du=dn&&GRADES[dn.g]?GRADES[dn.g].units.findIndex(u=>u.id===dn.id):-1;
       if(du>=0){ const U=GRADES[dn.g].units[du], dl=dn.l==='s'?(U.cq?'마무리 도전':'말하기 도전'):(+dn.l+1)+'차시 '+LN(U,dn.l)[0];
         todayBox+='<button class="todaycard did" style="--u:'+S.color+'" data-go="today:'+dn.g+':'+du+'_'+dn.l+'">'+num+'<span class="tmark">'+S.mark+'</span><span class="tt"><b>'+S.name+'</b><span class="tw">'+GL(dn.g)+' '+(U.sem&&!U.ul&&GL(dn.g)?U.sem+'학기 ':'')+UL(U)+'</span><span class="tl">'+dl+'</span></span><span class="tdone" role="img" aria-label="오늘 완료">완료</span></button>'; return; }
       if(!didToday) TDASET(k,g,nx.u.id,nx.l);
