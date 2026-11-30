@@ -4679,8 +4679,18 @@ function PCPICK(k,g0,SL,NO4){
     const flat=PCFLAT(g,SL,NO4); if(!flat.length) return {done:1,g};
     if(n>=flat.length) return {done:1,g};
     const miss=[]; for(let x=0;x<n;x++){ const c=flat[x]; if(!prog[c.u.id+'-'+c.l]) miss.push(c); }
-    const c=flat[n];
-    return {g:g,ui:c.ui,u:c.u,l:c.l,idx:n,total:flat.length,miss:miss};
+    /* PCSKIP 2026-11-30: 이미 끝낸 차시는 건너뛰어요.
+       날짜로 차례를 정하다 보니, 앞서 나간 아이에게 이미 도장을 받은 차시가 나왔어요.
+       그 차시는 다시 해도 '오늘 학습'으로 세지 않아서, 다 해도 완료가 안 됐어요.
+       그래서 날짜 자리부터 앞으로 가며 아직 안 한 첫 차시를 내요.
+       (지나간 자리의 안 한 차시는 그대로 '밀린 차시'로 모아 보여 줘요) */
+    let G2=g, F2=flat, j=n, gd2=0;
+    const DONE2=x=>!!prog[x.u.id+'-'+x.l];
+    while(j<F2.length&&DONE2(F2[j])) j++;
+    while(j>=F2.length&&gd2++<40){ const ng2=PCNEXTG(k,G2); if(ng2==null) return {done:1,g:G2}; G2=ng2; F2=PCFLAT(G2,SL,NO4); j=0; while(j<F2.length&&DONE2(F2[j])) j++; }
+    if(j>=F2.length) return {done:1,g:G2};
+    const c=F2[j];
+    return {g:G2,ui:c.ui,u:c.u,l:c.l,idx:j,total:F2.length,miss:miss};
   }catch(e){ return null; }
 }
 /* 과목마다 남은 차시와 바닥나는 날 (진도 한눈에) */
