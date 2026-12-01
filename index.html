@@ -16733,15 +16733,15 @@ const EBSLES = {
  ],
  mis:[
   ['I am read books.','I read books.','‘읽는다’는 read 하나로 충분해요. be동사와 일반동사를 나란히 쓰지 않아요.'],
-  ['She clean her room.','She cleans her room.','She는 한 사람(②칸)이라서 동사 끝에 -s를 붙여요.'],
+  ['She clean her room.','She cleans her room.','She는 한 사람이라 <i class="gxp b">-s 편</i>이에요. 동사 끝에 -s를 붙여요.'],
   ['My dad fixs the car.','My dad fixes the car.','fix는 x로 끝나서 -s가 아니라 -es예요. fixs는 소리도 안 나와요.'],
   ['Mina studys English.','Mina studies English.','study는 ‘자음 + y’라서 y를 i로 바꾸고 -es를 붙여요.'],
-  ['It have a long tail.','It has a long tail.','have는 ②칸에서 모양이 아예 바뀌어서 has가 돼요.'],
-  ['They cleans the classroom.','They clean the classroom.','They는 여럿(①칸)이라서 -s를 붙이지 않아요. -s는 ‘하나’일 때만이에요.']
+  ['It have a long tail.','It has a long tail.','have는 <i class="gxp b">-s 편</i>에서 모양이 아예 바뀌어 has가 돼요.'],
+  ['They cleans the classroom.','They clean the classroom.','They는 여럿이라 <i class="gxp a">그대로 편</i>이에요. -s는 ‘하나’일 때만 붙여요.']
  ],
  chk:[
-  ['“Tom ___ his sister.” (help) 빈칸은?','<b>helps</b>예요. Tom은 한 사람이라 ②칸, 그래서 -s를 붙여요.'],
-  ['“You ___ a horse.” (ride) 빈칸은?','<b>ride</b>예요. You는 ①칸이라서 그대로 써요. -s를 붙이면 틀려요.'],
+  ['“Tom ___ his sister.” (help) 빈칸은?','<b>helps</b>예요. Tom은 한 사람이라 <i class="gxp b">-s 편</i>, 그래서 -s를 붙여요.'],
+  ['“You ___ a horse.” (ride) 빈칸은?','<b>ride</b>예요. You는 <i class="gxp a">그대로 편</i>이라서 그대로 써요. -s를 붙이면 틀려요.'],
   ['-s는 언제 붙여요? 한 마디로 말해 볼까요?','주어가 <b>나도 너도 아닌, 딱 하나</b>일 때만 붙여요.']
  ]
 },
@@ -16750,7 +16750,7 @@ const EBSLES = {
  big:'일반동사 문장을 ‘<b>~하지 않는다</b>’로 바꾸는 법이에요. be동사는 not만 붙이면 됐지만, 일반동사는 <b>도우미(do · does)</b>를 데려와야 해요.',
  steps:[
   ['왜 도우미가 필요해요?','영어에서 not은 혼자 동사 앞에 설 수 없어요. 그래서 <b>do</b>나 <b>does</b>를 불러와 <b>do not · does not</b>으로 만들고 그 뒤에 동사를 놓아요.'],
-  ['도우미도 주어 두 칸으로 갈려요','① I · You · We · They → <b>don’t</b><br>② He · She · It · 한 사람·하나 → <b>doesn’t</b><br>Unit 05에서 동사에 -s를 붙였던 바로 그 칸이에요.'],
+  ['도우미도 주어 두 칸으로 갈려요','① I · You · We · They → <b>don’t</b><br>② He · She · It · 한 사람·하나 → <b>doesn’t</b><br>Unit 05에서 동사에 -s를 붙였던 바로 그 편이에요.'],
   ['가장 중요한 것: 동사는 원래 모양으로!','doesn’t에 이미 <b>-es가 들어 있어요</b>. 그래서 뒤에 오는 동사에는 -s를 또 붙이지 않아요.<br>She <b>doesn’t draw</b>. (○)<br>She doesn’t draws. (×) — s가 두 번!'],
   ['줄이지 않고 쓸 수도 있어요','don’t = do not · doesn’t = does not. 뜻은 같아요.']
  ],
@@ -16801,7 +16801,7 @@ const EBSLES = {
  ],
  chk:[
   ['“너의 아빠는 서울에 머무르시니?”를 영어로?','<b>Does your dad stay in Seoul?</b> — 한 사람이라 Does, 동사는 stay 그대로.'],
-  ['Do와 Does 중 무엇을 쓸지 어떻게 정해요?','주어가 <b>나도 너도 아닌 딱 하나</b>면 Does, 그 밖에는 Do예요. -s를 붙이던 칸과 똑같아요.']
+  ['Do와 Does 중 무엇을 쓸지 어떻게 정해요?','주어가 <b>나도 너도 아닌 딱 하나</b>면 Does, 그 밖에는 Do예요. <i class="gxp b">-s 편</i>과 <i class="gxp a">그대로 편</i> 나누던 것과 똑같아요.']
  ]
 }
 ,
@@ -17470,24 +17470,337 @@ const EBSLES = {
 }
 
 };
+/* ===== GXSTEP2 2026-12-02: 설명 방식을 바꿨어요 =====
+   채이가 "읽어도 무슨 말인지 모르겠다"고 해서 고쳤어요. 무엇이 문제였냐면
+   1) 단계 번호(①②③)와 주어 묶음 이름(①칸·②칸)에 같은 기호를 써서 뜻이 섞였어요
+   2) '②칸'처럼 이름에 뜻이 없어서 앞으로 돌아가 확인해야 했어요
+   3) 한 줄에 화살표로 여러 단계를 몰아넣어 눈이 쉴 곳이 없었어요
+   그래서 · 이름에 뜻을 담고(그대로 편 / -s 편) · 단계를 셋으로 줄이고
+          · 생각 순서는 세로 세 줄(flow)로 나누고 · 보기는 칸(칩)으로 떼어 놓았어요.
+   여기 적은 것만 원래 설명 위에 덮어써요. 표·자주 틀려요·스스로 확인은 그대로 써요.
+   pick: 답이 하나인 '스스로 확인' 질문은 보기 둘 중에서 고르게 해요 (첫 번째가 정답).
+          퀴즈가 셋 중 고르기라서, 스스로 확인은 둘 중 고르기로 두어 서로 구분돼요. */
+const EBSLES2 = {
+
+/* ---------- Chapter 1 be동사 ---------- */
+'ebs1-1':{
+ steps:[
+  ['be동사는 ‘~이다 · ~에 있다’예요','우리말은 ‘나는 학생<b>이다</b>, 너는 학생<b>이다</b>’처럼 끝이 같아요.<br>영어는 <b>누가</b> 하는 말이냐에 따라 모양이 바뀌어요. 그래서 셋이에요.'],
+  ['주어를 보고 셋 중 하나를 골라요','<b>I</b> 뒤에는 <b>am</b><br><b>You · We · They</b> 뒤에는 <b>are</b><br><b>He · She · It</b>, 그리고 이름 한 사람 뒤에는 <b>is</b>'],
+  ['이름이 둘이면 여럿이에요','Tom and Mina는 두 사람이라 <b>are</b>예요.<br>이름 개수를 세어 보면 틀리지 않아요.']
+ ],
+ flow:{q:'Tom and Mina ___ in the kitchen.', s:[['주어 찾기','Tom and Mina'],['몇 사람?','둘이니까 여럿'],['고르기','<b>are</b>']]},
+ pick:[['is','are'], null]
+},
+
+'ebs1-2':{
+ steps:[
+  ['be동사 뒤에는 세 종류가 와요','① 이름·직업 — She is <b>an artist</b>.<br>② 모습·기분 — She is <b>smart</b>.<br>③ 있는 곳 — She is <b>in the park</b>.'],
+  ['a · an은 ①에만 붙여요','a·an은 ‘하나’라는 뜻이라 <b>셀 수 있는 이름</b> 앞에만 붙어요.<br>He is <b>a</b> doctor. (○) / He is <b>a</b> brave. (×)'],
+  ['뜻이 둘로 갈려요','이름·모습 앞이면 <b>‘~이다’</b>, 있는 곳 앞이면 <b>‘~에 있다’</b>로 읽어요.']
+ ],
+ flow:{q:'He is ___ brave.', s:[['뒤에 오는 말','brave = 모습'],['a를 붙일까?','모습이라 안 붙여요'],['쓰기','He is <b>brave</b>.']]}
+},
+
+'ebs1-3':{
+ steps:[
+  ['not을 be동사 바로 뒤에 놓아요','I am happy. → I am <b>not</b> happy.<br>자리만 외우면 돼요. 그 뒤는 그대로예요.'],
+  ['be동사는 바꾸지 않아요','주어가 그대로니까 am·are·is도 그대로예요.'],
+  ['줄여 쓰는 법이 두 가지예요','She is not → <b>She’s not</b> 또는 <b>She isn’t</b><br>다만 am not은 <b>amn’t로 줄이지 않아요</b>. I’m not만 써요.']
+ ],
+ flow:{q:'It ___ cold today. (춥지 않다)', s:[['주어','It → is'],['not 놓기','It is not cold'],['줄이기','It <b>isn’t</b> cold today.']]}
+},
+
+'ebs1-4':{
+ steps:[
+  ['be동사를 맨 앞으로 보내요','You are hungry. → <b>Are</b> you hungry?<br>자리만 바꾸는 거예요. 다른 말은 그대로예요.'],
+  ['끝에는 꼭 물음표','Are you ~? · Is he ~? 끝에 <b>?</b>를 찍어요.'],
+  ['대답도 be동사로 해요','Are you hungry? → Yes, I <b>am</b>. / No, I’m <b>not</b>.<br>you로 물으면 <b>I</b>로 답해요. 주어가 바뀌는 걸 조심해요.']
+ ],
+ flow:{q:'그녀는 선생님이니?', s:[['그냥 쓰면','She is a teacher.'],['be동사 앞으로','Is she a teacher'],['물음표','<b>Is she a teacher?</b>']]}
+},
+
+/* ---------- Chapter 2 일반동사 ---------- */
+'ebs1-5':{
+ steps:[
+  ['be동사와 갈라 놓아요','“나는 학생<b>이다</b>” → I <b>am</b> a student. (be동사)<br>“나는 책을 <b>읽는다</b>” → I <b>read</b> books. (일반동사)<br>움직임을 말할 때는 am·are·is가 들어가지 않아요.'],
+  ['주어를 두 편으로 나눠요','<i class="gxp a">그대로 편</i> I · You · We · They · 여럿 → 동사 <b>그대로</b><br><i class="gxp b">-s 편</i> He · She · It · 한 사람·하나 → 동사 끝에 <b>-s</b><br>‘나도 너도 아닌 딱 하나’면 <i class="gxp b">-s 편</i>이에요.'],
+  ['-s 붙이는 모양은 아래 표에서','낱말 끝에 따라 -s · -es · -ies로 달라져요.<br>소리 내어 읽어 보면 금방 익숙해져요.']
+ ],
+ flow:{q:'My dad ___ the car. (fix)', s:[['주어 찾기','My dad'],['어느 편?','한 사람이니까 <i class="gxp b">-s 편</i>'],['동사 바꾸기','fix + es = <b>fixes</b>']]},
+ pick:[['helps','help'], ['ride','rides'], null]
+},
+
+'ebs1-6':{
+ steps:[
+  ['도우미를 데려와요','not은 혼자 동사 앞에 설 수 없어요.<br>그래서 <b>do</b>나 <b>does</b>를 불러와 <b>don’t · doesn’t</b>를 만들어요.'],
+  ['편은 Unit 05와 똑같아요','<i class="gxp a">그대로 편</i>(I·You·We·They) → <b>don’t</b><br><i class="gxp b">-s 편</i>(He·She·It·한 사람) → <b>doesn’t</b>'],
+  ['동사는 원래 모양으로!','doesn’t에 이미 -es가 들어 있어요. 그래서 뒤의 동사에는 -s를 또 붙이지 않아요.<br>She <b>doesn’t draw</b>. (○) / She doesn’t draws. (×)']
+ ],
+ flow:{q:'우리 엄마는 모자를 쓰지 않아.', s:[['주어','My mom → 한 사람 <i class="gxp b">-s 편</i>'],['도우미','doesn’t'],['동사는 그대로','My mom <b>doesn’t wear</b> hats.']]},
+ pick:[null, null]
+},
+
+'ebs1-7':{
+ steps:[
+  ['Do나 Does를 맨 앞에 세워요','일반동사는 be동사처럼 앞으로 못 나가요.<br>You know Mina. → <b>Do</b> you know Mina?'],
+  ['고르는 법도 똑같아요','<i class="gxp a">그대로 편</i> → <b>Do</b><br><i class="gxp b">-s 편</i> → <b>Does</b>'],
+  ['대답은 do · does로','Do you stay home? → Yes, I <b>do</b>. / No, I <b>don’t</b>.<br>be동사로 물었으면 be동사로, 일반동사로 물었으면 do·does로 답해요.']
+ ],
+ flow:{q:'너의 아빠는 서울에 머무르시니?', s:[['주어','your dad → 한 사람 <i class="gxp b">-s 편</i>'],['맨 앞에','Does'],['동사는 그대로','<b>Does your dad stay in Seoul?</b>']]}
+},
+
+/* ---------- Chapter 3 명사 ---------- */
+'ebs1-8':{
+ steps:[
+  ['명사를 쓸 때 두 가지를 따져요','① 셀 수 있는 것일까?<br>② 셀 수 있다면 하나일까, 여럿일까?<br>우리말에 없는 버릇이라 처음엔 어려워요.'],
+  ['셀 수 있으면 혼자 두지 않아요','하나면 앞에 <b>a·an</b>, 여럿이면 뒤에 <b>-s</b>.<br>I see <b>a</b> monkey. / I see monkey<b>s</b>. / I see monkey. (×)'],
+  ['셀 수 없으면 그대로, 이름은 대문자로','water, milk → a도 -s도 없어요.<br>Mina · Korea · Seoul → 첫 글자를 <b>대문자</b>로.']
+ ],
+ flow:{q:'I am from ___. (한국)', s:[['어떤 말?','나라 이름'],['대문자로','Korea'],['쓰기','I am from <b>Korea</b>.']]},
+ pick:[['monkeys','monkey'], null]
+},
+
+'ebs1-9':{
+ steps:[
+  ['기본은 -s','cat → cat<b>s</b> · book → book<b>s</b>'],
+  ['Unit 05 동사 -s와 규칙이 같아요','s·x·ch·sh·o로 끝나면 <b>-es</b><br>자음+y면 y를 i로 바꾸고 <b>-es</b> (모음+y는 그냥 -s)<br>f·fe로 끝나면 <b>-ves</b><br>한 번만 익히면 두 군데에서 써먹어요.'],
+  ['모양이 바뀌는 말은 외워요','man → <b>men</b> · child → <b>children</b> · foot → <b>feet</b> · tooth → <b>teeth</b><br>안 바뀌는 말도 있어요: fish · sheep<br>여럿일 때는 a를 쓰지 않아요.']
+ ],
+ flow:{q:'She has two ___. (box)', s:[['끝 모양','x로 끝나요'],['붙이는 법','-es'],['쓰기','two <b>boxes</b>']]},
+ pick:[['boxes','boxs'], null]
+},
+
+'ebs1-10':{
+ steps:[
+  ['왜 못 세는지 알면 쉬워요','물을 반으로 나눠도 여전히 <b>물</b>이에요.<br>사과는 반으로 자르면 사과 한 개가 아니에요.<br>나눠도 똑같은 것은 셀 수 없어요.'],
+  ['a도 -s도 붙이지 않아요','I like <b>honey</b>. (○) / a honey (×) / honeys (×)<br>동사도 하나로 받아서 늘 <b>is</b>예요.'],
+  ['세려면 담는 것을 세요','<b>a glass of</b> milk · <b>a bottle of</b> water · <b>a piece of</b> cake<br>여럿이면 -s는 <b>담는 말에만</b>: two <b>glasses</b> of milk']
+ ],
+ flow:{q:'주스 두 잔을 마셔요.', s:[['주스는?','셀 수 없어요'],['무엇을 셀까','잔(glass)을 세요'],['-s는 잔에','two <b>glasses</b> of juice']]},
+ pick:[null, ['bag','bags']]
+},
+
+'ebs1-11':{
+ steps:[
+  ['There는 해석하지 않아요','여기 There는 ‘거기’가 아니라 문장을 열어 주는 <b>자리지기</b>예요.<br>There is a map on the wall. → “벽에 지도가 <b>하나 있어</b>.”'],
+  ['뒤에 오는 말에 맞춰요','하나·셀 수 없는 것 → There <b>is</b><br>둘 이상 → There <b>are</b> (뒤에는 꼭 복수형!)<br>There가 아니라 <b>뒤의 말</b>을 보고 골라요.'],
+  ['부정·물음은 be동사 규칙 그대로','There <b>isn’t</b> a cow. / <b>Is there</b> a map? → Yes, <b>there is</b>.<br>대답에도 there를 그대로 써요.']
+ ],
+ flow:{q:'연못에 오리가 세 마리 있어.', s:[['몇 마리?','셋 → 여럿'],['is? are?','<b>are</b>'],['복수형도','There are three <b>ducks</b>.']]},
+ pick:[['are','is'], null]
+},
+
+/* ---------- Chapter 4 대명사 ---------- */
+'ebs1-12':{
+ steps:[
+  ['우리말은 조사, 영어는 낱말이 바뀌어요','우리말 — <b>나</b>는 · <b>나</b>의 · <b>나</b>를 (‘나’는 그대로)<br>영어 — <b>I</b> · <b>my</b> · <b>me</b> (낱말이 통째로 바뀜)<br>그래서 <b>셋을 한 묶음</b>으로 외워요.'],
+  ['어느 자리인지 보는 법','맨 앞에서 ‘누가’ → <b>~은는 자리</b> (I)<br>바로 뒤에 <b>이름</b>이 붙음 → <b>~의 자리</b> (my bag)<br>동사나 with·for·to 뒤 → <b>~을를 자리</b> (me)'],
+  ['헷갈리는 둘만 조심해요','<b>her</b>는 두 자리에 다 써요 → 뒤에 이름이 있으면 ‘그녀의’<br><b>its</b>(그것의)와 <b>it’s</b>(it is)는 아주 다른 말이에요.']
+ ],
+ flow:{q:'I trust ___. (그를)', s:[['어디 자리?','trust 뒤'],['무슨 자리','~을를 자리'],['고르기','I trust <b>him</b>.']]},
+ pick:[['their','them'], ['them','they'], null]
+},
+
+'ebs1-13':{
+ steps:[
+  ['네 모양만 외우면 돼요','가까이 하나 <b>this</b> · 가까이 여럿 <b>these</b><br>멀리 하나 <b>that</b> · 멀리 여럿 <b>those</b>'],
+  ['수를 끝까지 맞춰요','this·that + <b>is</b> / these·those + <b>are</b><br>뒤에 이름이 오면 그 이름도 복수형: these <b>socks</b>'],
+  ['사람에게도 쓰고, 대답은 it·they로','This is my cousin. → “이 아이는 내 사촌이야.”<br>Is this your lunch? → Yes, <b>it</b> is. (this is 아니에요)']
+ ],
+ flow:{q:'저분들은 우리 부모님이셔.', s:[['멀어? 가까워?','저기 → 멀어요'],['몇 분?','두 분 → 여럿'],['고르기','<b>Those are</b> my parents.']]},
+ pick:[['That','Those'], null]
+},
+
+'ebs1-14':{
+ steps:[
+  ['또 하나의 자리지기 it','Unit 11의 There처럼 <b>뜻 없이 자리만</b> 지켜요.<br>영어 문장은 주어가 꼭 있어야 하거든요.<br>It is cold. → “추워.” (“그것은 춥다” ×)'],
+  ['시간·날씨·계절·요일·밝기에 써요','It is seven o’clock. · It is sunny. · It is winter. · It is dark.'],
+  ['뜻이 없어도 빼면 안 돼요','It is cold. (○) / Is cold. (×)<br>물을 때도 <b>Is it</b> rainy? → Yes, <b>it</b> is.']
+ ],
+ flow:{q:'밖이 어두워.', s:[['누가 어두워?','말할 ‘누가’가 없어요'],['자리지기 세우기','It'],['쓰기','<b>It’s</b> dark outside.']]},
+ pick:[null, null]
+},
+
+/* ---------- Chapter 5 형용사와 부사 ---------- */
+'ebs1-15':{
+ steps:[
+  ['형용사는 ‘어떤지’를 말해요','짠, 빈, 밝은, 매운, 게으른 — 모두 형용사예요.'],
+  ['설 수 있는 자리는 둘뿐이에요','① <b>이름 앞</b>에서 꾸며요 — a <b>spicy</b> dish<br>② <b>be동사 뒤</b>에서 설명해요 — This kimchi is <b>spicy</b>.<br>우리말도 ‘<b>매운</b> 음식’처럼 앞에 와요. 순서가 같아요.'],
+  ['-s를 붙이지 않아요','수를 따지는 건 이름뿐이에요.<br>two <b>lazy</b> cats (○) / two lazys cats (×)<br>be동사 뒤에서는 a도 안 붙여요: The box is <b>empty</b>.']
+ ],
+ flow:{q:'I like ___ food. (매운)', s:[['어디 자리?','food(이름) 앞'],['모양은?','그대로, -s 없음'],['쓰기','I like <b>spicy</b> food.']]},
+ pick:[['bright','brights'], null]
+},
+
+'ebs1-16':{
+ steps:[
+  ['부사는 ‘어떻게’를 말해요','<b>이름</b>을 꾸미면 형용사 — a <b>quick</b> rabbit<br><b>움직임(동사)</b>을 꾸미면 부사 — She types <b>quickly</b>.'],
+  ['대부분 -ly를 붙여요','slow → slow<b>ly</b> · kind → kind<b>ly</b><br>y로 끝나면 y를 i로: happy → happ<b>ily</b>'],
+  ['모양이 안 바뀌는 말과 well','<b>fast · hard · late · early</b>는 그대로예요. fastly라는 말은 <b>없어요</b>.<br>good은 통째로 바뀌어요: good → <b>well</b>']
+ ],
+ flow:{q:'She dances ___. (잘)', s:[['무엇을 꾸며?','dances = 움직임'],['그럼 부사','good이 아니라'],['쓰기','She dances <b>well</b>.']]},
+ pick:[['hard','hardly'], null]
+},
+
+'ebs1-17':{
+ steps:[
+  ['How 뒤에 말을 붙이면 ‘얼마나’','How <b>old</b> ~? 몇 살 · How <b>tall</b> ~? 키<br>How <b>long</b> ~? 길이 · How <b>far</b> ~? 거리 · How <b>often</b> ~? 얼마나 자주'],
+  ['How 뒤는 반드시 묻는 순서','How old <b>are you</b>? (○) / How old you are? (×)'],
+  ['be동사로 물을지 do로 물을지','뒤가 <b>어떠하다</b>(형용사)면 → <b>be동사</b>: How tall <b>is</b> he?<br>뒤가 <b>무엇을 한다</b>(동사)면 → <b>do·does</b>: How often <b>do</b> you exercise?']
+ ],
+ flow:{q:'네 동생은 키가 얼마니?', s:[['무엇을 물어?','키 → How tall'],['어떠하다? 한다?','어떠하다 → be동사'],['주어에 맞춰','<b>How tall is your brother?</b>']]},
+ pick:[['many','much'], null]
+},
+
+'ebs1-18':{
+ steps:[
+  ['감각 동사 다섯을 외워요','<b>look · feel · sound · taste · smell</b><br>눈·귀·코·혀·몸으로 느끼는 동사예요. 뒤에 <b>형용사</b>가 와요.'],
+  ['왜 형용사예요?','이 동사들은 움직임이 아니라 <b>주어가 어떤지</b>를 말해요.<br>She looks <b>calm</b>. ≈ She is <b>calm</b>.'],
+  ['헷갈리면 is를 넣어 봐요','말이 되면 형용사 — You look happy. → You <b>are</b> happy. (○)<br>안 되면 부사 — He behaves <b>well</b>. / He drives <b>carefully</b>.']
+ ],
+ flow:{q:'This cake tastes ___. (맛있어)', s:[['어떤 동사?','taste = 감각 동사'],['is를 넣어 봐','The cake is good. (○)'],['그럼 형용사','tastes <b>good</b>']]},
+ pick:[['sweet','sweetly'], null]
+},
+
+/* ---------- Chapter 6 조동사 ---------- */
+'ebs1-19':{
+ steps:[
+  ['조동사는 동사를 돕는 말이에요','I swim. → I <b>can</b> swim. (수영<b>할 수 있다</b>)<br>동사 앞에 붙어서 뜻을 보태 줘요.'],
+  ['철칙 둘만 지키면 돼요','① 뒤에는 반드시 <b>동사원형</b> — She can <b>speak</b>. (speaks ×, to speak ×)<br>② 조동사에는 <b>-s를 붙이지 않아요</b> — She <b>can</b>. (cans ×)<br>be동사도 원형 <b>be</b>로: It may <b>be</b> expensive.'],
+  ['can과 may는 뜻이 둘씩이에요','<b>can</b> ~할 수 있다(능력) / ~해도 된다(허락)<br><b>may</b> ~해도 된다(허락) / ~일지도 모른다(추측)']
+ ],
+ flow:{q:'She ___ speak English.', s:[['주어','She'],['조동사에 -s?','안 붙여요'],['쓰기','She <b>can</b> speak English.']]},
+ pick:[['can','cans'], null]
+},
+
+'ebs1-20':{
+ steps:[
+  ['바로 뒤에 not만 붙여요','조동사는 <b>자기가 이미 도우미</b>라서 don’t를 또 부르지 않아요.<br>I <b>can’t</b> reach it. (○) / I don’t can reach it. (×)'],
+  ['뒤는 여전히 동사원형','He can’t <b>climb</b> the tree. (climbs ×)'],
+  ['줄임말 두 가지만 조심해요','can not은 붙여서 <b>cannot</b>, 줄이면 <b>can’t</b><br><b>may not</b>은 줄이지 않아요. mayn’t라는 말은 없어요.']
+ ],
+ flow:{q:'펭귄은 날 수 없어.', s:[['조동사','can'],['not 붙이기','cannot'],['줄이기','Penguins <b>can’t</b> fly.']]},
+ pick:[['can’t','don’t can'], null]
+},
+
+'ebs1-21':{
+ steps:[
+  ['조동사를 맨 앞으로 보내요','You can ski. → <b>Can</b> you ski?<br>Do를 데려오지 않아요. (Do you can ski? ×)'],
+  ['뒤는 동사원형','Can she <b>cross</b> the street? (crosses ×)'],
+  ['대답은 물어본 조동사로','Can you ski? → Yes, I <b>can</b>. / No, I <b>can’t</b>.<br>May I ~?는 어른께 여쭐 때 쓰는 <b>공손한</b> 말이에요.']
+ ],
+ flow:{q:'질문해도 될까요? (공손하게)', s:[['어떤 조동사?','May'],['맨 앞에','May I'],['동사원형','<b>May I ask a question?</b>']]},
+ pick:[['Can','Do'], null]
+},
+
+'ebs1-22':{
+ steps:[
+  ['must는 세고, should는 부드러워요','<b>must</b> 반드시 해야 해요 (규칙)<br><b>should</b> 하는 게 좋아요 (충고)<br>“꼭!”이면 must, “그러는 게 좋겠어”면 should예요.'],
+  ['모양은 절대 안 바뀌어요','He <b>should</b> wear a hat. (shoulds ×)'],
+  ['뒤는 동사원형, to도 없어요','You must <b>wear</b> a uniform. (wears ×, to wear ×)']
+ ],
+ flow:{q:'나는 일찍 자는 게 좋겠어.', s:[['규칙? 충고?','충고예요'],['그럼','should'],['동사원형','I <b>should go</b> to bed early.']]},
+ pick:[['should','must'], null]
+},
+
+'ebs1-23':{
+ steps:[
+  ['공손하게 부탁할 때 써요','Can you help me? → <b>Could</b> you help me? (도와주시겠어요?)<br>Would you도 거의 같은 뜻이에요.'],
+  ['like가 있는지 보고 가려요','Would you <b>take</b> a break? → 뒤에 <b>동사원형</b><br>Would you <b>like</b> a window seat? → 뒤에 <b>이름</b>'],
+  ['I would like = 내가 원해요','I <b>would like</b> a new backpack. = <b>I’d like</b> ~<br>I want보다 점잖아서 가게·식당에서 많이 써요.']
+ ],
+ flow:{q:'펜 좀 주시겠어요?', s:[['부탁이에요','Would you'],['뒤에 무엇?','동사원형 give'],['쓰기','<b>Would you give me a pen?</b>']]},
+ pick:[['help','helps'], null]
+},
+
+'ebs1-24':{
+ steps:[
+  ['자리는 늘 조동사 바로 뒤예요','must <b>not</b> · should <b>not</b> · would <b>not</b> · could <b>not</b><br>도우미(don’t)는 여기서도 필요 없어요.'],
+  ['줄임말을 외워요','mustn’t · shouldn’t · wouldn’t · couldn’t<br>(may not만 줄이지 않아요)'],
+  ['세기가 달라요','<b>must not</b> 절대 하면 안 돼요 (금지)<br><b>should not</b> 안 하는 게 좋아요 (충고)']
+ ],
+ flow:{q:'아이들은 불장난을 하면 절대 안 돼.', s:[['세기는?','절대 금지'],['그럼','must not'],['동사원형','Kids <b>must not play</b> with fire.']]},
+ pick:[['must not','should not'], null]
+},
+
+'ebs1-25':{
+ steps:[
+  ['짜임은 하나뿐이에요','<b>조동사 + 주어 + 동사원형 ~?</b><br>Should I pay in cash? · Could you follow me?<br>Do를 데려오지 않아요.'],
+  ['Should I ~?는 조언을 구하는 말','“내가 ~하는 게 좋을까?” — Should I cancel the class?'],
+  ['Chapter 6를 한 줄로','뒤는 <b>동사원형</b> · <b>-s 없음</b> · not은 <b>바로 뒤</b> · 물음은 <b>맨 앞으로</b>.']
+ ],
+ flow:{q:'지도를 따라가는 게 좋을까?', s:[['조언 구하기','Should'],['주어 뒤로','Should I'],['동사원형','<b>Should I follow the map?</b>']]},
+ pick:[['Should','Do'], null]
+},
+
+/* ---------- Chapter 7 전치사 ---------- */
+'ebs1-26':{
+ steps:[
+  ['전치사는 이름 앞에 놓여요','우리말은 ‘3시<b>에</b>’처럼 뒤에 붙지만<br>영어는 ‘<b>at</b> 3 o’clock’처럼 앞에 놓아요. 순서가 반대예요.'],
+  ['크기 순서로 기억해요','<b>at</b> 콕 집는 한 점 — at 3 o’clock, at noon<br><b>on</b> 하루 — on Monday, on May 5th<br><b>in</b> 넓은 덩어리 — in May, in summer, in the morning'],
+  ['예외는 딱 하나','아침·오후·저녁은 in인데 <b>밤만 at night</b>이에요.<br>before(~ 전에) · after(~ 후에)도 같이 외워요.']
+ ],
+ flow:{q:'경기는 토요일이야.', s:[['무엇이야?','요일'],['크기는?','하루 → on'],['쓰기','The match is <b>on</b> Saturday.']]},
+ pick:[['in','on'], ['on','in']]
+},
+
+'ebs1-27':{
+ steps:[
+  ['머릿속에 자리를 그려요','<b>in</b> ~ 안에 · <b>on</b> ~에 붙어서 · <b>under</b> ~ 아래에'],
+  ['on은 ‘위’가 아니라 ‘붙어 있음’','벽에 걸린 그림도 <b>on</b> the wall이에요. 위가 아닌데도요.<br>‘닿아 있다’로 생각하면 틀리지 않아요.'],
+  ['통째로 외우는 말들','<b>next to</b> ~ 옆에 · <b>behind</b> ~ 뒤에 · <b>in front of</b> ~ 앞에<br><b>between A and B</b> — 꼭 <b>and</b>와 짝이에요.<br><b>at</b>은 ‘그 지점에서’: at the gym · at school']
+ ],
+ flow:{q:'우리 집은 도서관 옆에 있어.', s:[['어떤 자리?','옆'],['통째로','next to'],['쓰기','My house is <b>next to</b> the library.']]},
+ pick:[['at','on'], null]
+},
+
+'ebs1-28':{
+ steps:[
+  ['이번엔 움직이는 방향이에요','Unit 27은 <b>가만히 있는 자리</b>, 이번엔 <b>움직임</b>이에요.<br>The cat is <b>in</b> the box. / The cat goes <b>into</b> the box.'],
+  ['짝으로 외워요','<b>up</b> 위로 ↔ <b>down</b> 아래로<br><b>into</b> ~ 안으로 ↔ <b>out of</b> ~ 밖으로 (of를 빼면 안 돼요)<br><b>to</b> ~으로 ↔ <b>from</b> ~에서'],
+  ['건너서와 따라서','<b>across</b> ~을 가로질러 — walk <b>across</b> the bridge<br><b>along</b> ~을 따라 — walk <b>along</b> the stream']
+ ],
+ flow:{q:'나는 컵에 우유를 부어.', s:[['움직여?','부으니까 움직여요'],['안으로','in이 아니라 into'],['쓰기','I pour milk <b>into</b> the cup.']]},
+ pick:[['into','in'], null]
+}
+
+};
+/* 새 설명을 원래 설명 위에 덮어써요 */
+try { Object.keys(EBSLES2).forEach(function (k) { if (EBSLES[k]) Object.assign(EBSLES[k], EBSLES2[k]); }); } catch (e) {}
+
 /* 자세히 알아보기 화면 만들기
    GXSTEP 2026-12-01: 그냥 쭉 넘기지 않게, 1차시에서는 한 덩어리씩 '다음'을 눌러 나아가요.
+   GXSTEP2 2026-12-02: 단계는 셋, 생각 순서는 세로 세 줄, 보기는 칸으로 떼어 놓아요.
    틀린 문장은 바로 답을 보여 주지 않고, 눌러서 스스로 고쳐 보게 해요. */
+function gxChips(c) {
+  /* 'read → reads · help → helps' 처럼 가운데 점으로 이어 붙인 보기는 칸으로 떼어 놓아요 */
+  if (typeof c !== 'string' || c.indexOf(' · ') < 0 || c.indexOf('→') < 0) return c;
+  return '<span class="gxcw">' + c.split(' · ').map(function (x) { return '<span class="gxchip">' + x.trim() + '</span>'; }).join('') + '</span>';
+}
 function EBSLESH(u, open) {
   const L = EBSLES[u.id]; if (!L) return '';
   const B = [];                       /* 한 덩어리씩 */
   if (L.big) B.push('<div class="gxbig">' + L.big + '</div>');
-  (L.steps || []).forEach((s, i) => { B.push('<div class="gxstep"><b><i>' + (i + 1) + '</i>' + s[0] + '</b><div>' + s[1] + '</div></div>'); });
+  (L.steps || []).slice(0, 3).forEach((s, i) => { B.push('<div class="gxstep"><b><i>' + (i + 1) + '</i>' + s[0] + '</b><div>' + s[1] + '</div></div>'); });
+  if (L.flow) B.push('<div class="gxflow"><p class="gxcap">이 순서로 생각해요</p><p class="gxfq">' + L.flow.q + '</p>'
+    + (L.flow.s || []).map((x, i) => '<div class="gxfr"><i>' + (i + 1) + '</i><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>');
   (L.tbls || []).forEach(t => { B.push('<div class="gxtw">' + (t.cap ? '<p class="gxcap">' + t.cap + '</p>' : '')
     + '<div class="gxscroll"><table class="gxt"><thead><tr>' + t.h.map(x => '<th>' + x + '</th>').join('') + '</tr></thead><tbody>'
-    + t.r.map(r => '<tr>' + r.map((c, j) => '<td' + (j === 0 ? ' class="gxk"' : '') + '>' + c + '</td>').join('') + '</tr>').join('')
+    + t.r.map(r => '<tr>' + r.map((c, j) => '<td' + (j === 0 ? ' class="gxk"' : '') + '>' + gxChips(c) + '</td>').join('') + '</tr>').join('')
     + '</tbody></table></div></div>'); });
   if (L.mis && L.mis.length) B.push('<div class="gxmis"><b>이렇게 자주 틀려요</b><span class="gxnote">먼저 어디가 틀렸는지 찾아보고 눌러요.</span>'
     + L.mis.map(m => '<div class="gxm"><span class="gxbad">❌ <s>' + m[0] + '</s></span>'
       + '<button type="button" class="gxrev">어떻게 고칠까요?</button>'
       + '<span class="gxok gxoff">⭕ ' + m[1] + '</span><small class="gxoff">' + m[2] + '</small></div>').join('') + '</div>');
-  if (L.chk && L.chk.length) B.push('<div class="gxchk"><b>스스로 확인해요</b><span class="gxnote">먼저 생각해 보고 눌러서 답을 봐요.</span>'
-    + L.chk.map(c => '<details><summary>' + c[0] + '</summary><p>' + c[1] + '</p></details>').join('') + '</div>');
+  if (L.chk && L.chk.length) B.push('<div class="gxchk"><b>스스로 확인해요</b><span class="gxnote">먼저 생각해 보고 고르거나 눌러요.</span>'
+    + L.chk.map((c, i) => { const p = (L.pick || [])[i];
+        if (!p || p.length < 2) return '<details><summary>' + c[0] + '</summary><p>' + c[1] + '</p></details>';
+        const ord = Math.random() < .5 ? [0, 1] : [1, 0];
+        return '<div class="gxq"><p class="gxqq">' + c[0] + '</p><div class="gxqb">'
+          + ord.map(k => '<button type="button" class="gxpick" data-ok="' + (k === 0 ? 1 : 0) + '">' + p[k] + '</button>').join('')
+          + '</div><p class="gxqa gxoff">' + c[1] + '</p></div>'; }).join('') + '</div>');
+  B.push('<p class="gxend">여기까지가 이 단원 설명이에요. 이제 문제를 풀어 봐요!</p>');
   if (!open) return '<details class="gxfold"><summary>📖 규칙 다시 보기</summary><div class="gx">' + B.join('') + '</div></details>';
   const body = B.map((h, i) => '<div class="gxb' + (i ? ' gxoff' : '') + '">' + h + '</div>').join('');
   return '<p class="lead gxlead">📖 교재보다 더 자세히 알아봐요. 한 칸씩 천천히 봐요.</p>'
@@ -17499,6 +17812,13 @@ function EBSLESH(u, open) {
 document.addEventListener('click', function (e) {
   const r = e.target.closest && e.target.closest('.gxrev');
   if (r) { const m = r.closest('.gxm'); if (m) { m.querySelectorAll('.gxoff').forEach(x => x.classList.remove('gxoff')); r.remove(); } return; }
+  const p = e.target.closest && e.target.closest('.gxpick');
+  if (p) { const box = p.closest('.gxq'); if (!box) return;
+    if (p.dataset.ok === '1') { box.querySelectorAll('.gxpick').forEach(b => { b.disabled = true; if (b.dataset.ok === '1') b.classList.add('ok'); });
+      box.querySelector('.gxqa').classList.remove('gxoff'); }
+    else { p.classList.add('no'); p.disabled = true;
+      const q = box.querySelector('.gxqq'); if (q && !box.dataset.hint) { box.dataset.hint = 1; q.insertAdjacentHTML('afterend', '<p class="gxretry">다시 한 번 생각해 봐요 🙂</p>'); } }
+    return; }
   const n = e.target.closest && e.target.closest('.gxnext');
   if (n) { const w = n.closest('.gxwalk'); if (!w) return;
     const all = [...w.querySelectorAll('.gxb')], tot = all.length; let i = +w.dataset.i || 1;
@@ -17529,20 +17849,31 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
 + '.gxlead{margin-top:22px;font-weight:800}'
 + '.gx{border:2px solid #CBB6F5;border-radius:16px;background:#FBF8FF;padding:12px 12px 14px;margin-top:8px}'
 + '.gxbig{background:#fff;border:1.5px solid #E3D8FA;border-radius:12px;padding:10px 12px;line-height:1.85;font-size:1.03rem}'
-+ '.gxb+.gxb{margin-top:0}'
 + '.gxstep{margin-top:12px}'
-+ '.gxb:first-child .gxstep,.gxb:first-child .gxtw,.gxb:first-child .gxmis,.gxb:first-child .gxchk{margin-top:0}'
++ '.gxb:first-child .gxstep,.gxb:first-child .gxtw,.gxb:first-child .gxmis,.gxb:first-child .gxchk,.gxb:first-child .gxflow{margin-top:0}'
 + '.gxstep>b{display:flex;align-items:center;gap:7px;font-size:1.05rem;color:#4B2A8A}'
 + '.gxstep>b>i{flex:0 0 auto;width:1.5em;height:1.5em;border-radius:50%;background:#8A5CF0;color:#fff;font-style:normal;font-size:.82em;display:grid;place-items:center}'
 + '.gxstep>div{margin:5px 0 0 calc(1.5em + 7px);line-height:1.85}'
++ '.gxp{font-style:normal;font-weight:800;border-radius:999px;padding:1px 9px;font-size:.93em;white-space:nowrap;display:inline-block}'
++ '.gxp.a{background:#E8F0FF;color:#1D4ED8;border:1.5px solid #B9CCF5}'
++ '.gxp.b{background:#FFF0DB;color:#9A5B00;border:1.5px solid #F0C68A}'
++ '.gxflow{margin-top:14px;background:#fff;border:1.5px solid #E3D8FA;border-radius:12px;padding:10px 12px}'
++ '.gxfq{margin:0 0 8px;font-weight:800;color:#2B2250;line-height:1.6}'
++ '.gxfr{display:grid;grid-template-columns:1.6em 1fr;gap:4px 8px;padding:7px 0;border-top:1px dashed #E8E0F8}'
++ '.gxfr:first-of-type{border-top:0}'
++ '.gxfr>i{grid-row:span 2;width:1.6em;height:1.6em;border-radius:50%;background:#EDE4FD;color:#4B2A8A;font-style:normal;font-weight:800;font-size:.85rem;display:grid;place-items:center}'
++ '.gxfr>b{color:#4B2A8A;font-size:.95rem}'
++ '.gxfr>span{line-height:1.7}'
 + '.gxtw{margin-top:14px}'
 + '.gxcap{margin:0 0 5px;font-weight:800;color:#4B2A8A;font-size:.96rem}'
 + '.gxscroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:12px;border:1.5px solid #E3D8FA;background:#fff}'
 + '.gxt{border-collapse:collapse;width:100%;min-width:0;margin-top:0;font-size:.9rem}'
-+ '.gxt th,.gxt td{border-bottom:1px solid #EFE9FB;padding:6px 7px;text-align:left;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}'
++ '.gxt th,.gxt td{border-bottom:1px solid #EFE9FB;padding:6px 7px;text-align:left;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;vertical-align:top}'
 + '.gxt thead th{background:#F1E9FE;color:#4B2A8A;font-size:.85rem}'
 + '.gxt tbody tr:last-child td{border-bottom:0}'
 + '.gxt .gxk{font-weight:800;color:#2B2250}'
++ '.gxcw{display:flex;flex-direction:column;gap:4px}'
++ '.gxchip{display:inline-block;border:1.5px solid #DCD0F6;background:#FAF7FF;border-radius:9px;padding:3px 8px;line-height:1.5}'
 + '.gxmis{margin-top:14px;background:#FFF6F7;border:1.5px solid #F6C9D2;border-radius:12px;padding:10px 12px}'
 + '.gxmis>b{display:block;color:#A3283F}'
 + '.gxm{padding:8px 0;border-top:1px dashed #F0D3DA}'
@@ -17558,6 +17889,16 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
 + '.gxchk details{background:#fff;border:1.5px solid #D6EEDF;border-radius:10px;padding:8px 10px;margin-top:6px}'
 + '.gxchk summary{cursor:pointer;font-weight:700;line-height:1.6}'
 + '.gxchk p{margin:7px 0 0;line-height:1.8;color:#2B2250}'
++ '.gxq{background:#fff;border:1.5px solid #D6EEDF;border-radius:10px;padding:9px 10px;margin-top:6px}'
++ '.gxqq{margin:0;font-weight:700;line-height:1.6}'
++ '.gxqb{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}'
++ '.gxpick{flex:1 1 40%;min-width:110px;font:inherit;font-weight:800;font-size:1.02rem;padding:11px 10px;border-radius:12px;border:2px solid #BCE5CB;background:#F7FDF9;color:#17603A;cursor:pointer}'
++ '.gxpick.ok{background:#1C7A47;border-color:#1C7A47;color:#fff}'
++ '.gxpick.no{background:#FFEBEE;border-color:#F3B6C0;color:#A3283F;text-decoration:line-through}'
++ '.gxpick:disabled{cursor:default}'
++ '.gxretry{margin:6px 0 0;color:#A3283F;font-weight:700;font-size:.92rem}'
++ '.gxqa{margin:8px 0 0;line-height:1.8;color:#2B2250}'
++ '.gxend{margin:14px 0 0;padding-top:12px;border-top:1.5px dashed #D9C9F7;font-weight:800;color:#4B2A8A}'
 + '.gxnav{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:14px;padding-top:12px;border-top:1.5px dashed #D9C9F7}'
 + '.gxnext{font:inherit;font-weight:800;font-size:1.02rem;padding:11px 18px;border-radius:14px;border:0;background:#8A5CF0;color:#fff;cursor:pointer;flex:1 1 60%;min-width:160px}'
 + '.gxnext>i{font-style:normal;font-weight:700;opacity:.85;font-size:.9em;margin-left:4px}'
@@ -17570,6 +17911,7 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
 + '</style>');
 </script>
 <!-- ===== 영어 문법: 자세히 알아보기 (2026-12-01) 끝 ===== -->
+
 
 <!-- ===== 영어 단어: 그날 배운 낱말 (2026-10-25) 시작 ===== -->
 <script>
@@ -20157,5 +20499,65 @@ setTimeout(function () {
   setTimeout(fix, 300); setTimeout(fix, 1200); setTimeout(fix, 2500);
 })();
 </script>
+<!-- ===== 영어 목소리 알림 (2026-12-02) 시작 ===== -->
+<script>
+/* ===== ENVOICE 2026-12-02: 폰에 '영어 목소리'가 없으면 한국어 목소리가 영어를 읽어요 =====
+   그래서 "I read books."가 '아이 레드 북스'처럼, "She cleans her room."이 엉뚱하게 들려요.
+   예전에도 알림은 있었지만 15초짜리 띠가 한 번만 떠서 놓치기 쉬웠어요.
+   이제 영어 소리 단추가 있는 화면에서는 고칠 때까지 띠가 계속 보이고, 설치 방법도 접어서 담아요.
+   굵은 글씨(b)는 공부방의 '가려진 낱말' 기능이 집어 가므로 쓰지 않아요. */
+(function () {
+  if (typeof canSpeak === 'undefined' || !canSpeak) return;
+  var AND = /Android/i.test(navigator.userAgent), IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+  var E = function (t) { return '<i class="envb">' + t + '</i>'; };
+  function voices() { try { loadVoices(); } catch (e) {} try { return VOICES || []; } catch (e) { return []; } }
+  /* 목록이 아직 비어 있으면 '없다'고 단정하지 않아요 (안드로이드는 늦게 채워져요) */
+  function missing() { var V = voices(); if (!V.length) return false;
+    return !V.some(function (v) { return String(v.lang || '').replace('_', '-').toLowerCase().slice(0, 2) === 'en'; }); }
+  var HOW = AND
+    ? '📱 ' + E('설정') + ' → ' + E('일반') + '(또는 추가 설정) → ' + E('텍스트 음성 변환(TTS)') + ' → ' + E('Google 음성 인식 및 합성') + ' → ' + E('음성 데이터 설치') + ' → ' + E('English (United States)') + '를 받아요.'
+    : IOS ? '📱 ' + E('설정') + ' → ' + E('손쉬운 사용') + ' → ' + E('음성 콘텐츠') + ' → ' + E('음성') + ' → ' + E('영어') + '에서 목소리를 받아요.'
+    : '💻 기기 설정의 ' + E('음성(텍스트 음성 변환)') + '에서 ' + E('영어(미국)') + ' 목소리를 설치해요.';
+  var css = document.createElement('style');
+  css.textContent = '.envbar{margin:8px 0 10px;border:2px solid #E0A800;border-radius:14px;background:#FFF8E1;color:#5C4300;padding:0 12px}'
+    + '.envbar>summary{cursor:pointer;font-weight:800;line-height:1.55;padding:10px 0;list-style:none}'
+    + '.envbar>summary::-webkit-details-marker{display:none}'
+    + '.envbar>summary::after{content:" ▾";opacity:.6}.envbar[open]>summary::after{content:" ▴"}'
+    + '.envbar p{margin:0 0 10px;line-height:1.75;font-size:.93rem}'
+    + '.envbar .envb{font-style:normal;font-weight:800;color:#8A5A00}';
+  document.head.appendChild(css);
+  function bar() {
+    return '<details class="envbar"><summary>🔈 이 폰에는 영어 목소리가 없어요 · 눌러서 보기</summary>'
+      + '<p>지금은 한국어 목소리가 영어를 읽고 있어요. 그래서 I read books.가 “아이 레드 북스”처럼 들려요. 뜻을 익히는 데에는 괜찮지만, 따라 말하기에는 맞지 않아요.</p>'
+      + '<p>' + HOW + '</p>'
+      + '<p>설치한 뒤 이 쪽을 새로 고침하면 바로 영어 목소리로 읽어 줘요. 이 띠도 사라져요.</p></details>';
+  }
+  /* 영어를 소리 내어 읽는 화면인가요? (한글이 아닌 소리 단추가 있으면 영어 소리를 쓰는 중이에요) */
+  function needHere(app) {
+    var b = app.querySelectorAll('[data-say]');
+    for (var i = 0; i < b.length; i++) { var t = b[i].dataset.say || '';
+      if (/[A-Za-z]/.test(t) && !/[가-힣]/.test(t)) return true; }
+    return false;
+  }
+  function paint() {
+    try {
+      var app = document.getElementById('app'); if (!app) return;
+      var old = app.querySelector('.envbar');
+      if (!needHere(app) || !missing()) { if (old) old.remove(); return; }
+      if (old) return;
+      var first = app.firstElementChild; if (!first) return;
+      first.insertAdjacentHTML('beforebegin', bar());
+    } catch (e) {}
+  }
+  try { if (speechSynthesis.addEventListener) speechSynthesis.addEventListener('voiceschanged', function () { try { loadVoices(); } catch (e) {} paint(); }); } catch (e) {}
+  var qd = 0;
+  (function go() { var a = document.getElementById('app'); if (!a) return setTimeout(go, 300);
+    new MutationObserver(function () { if (qd) return; qd = 1; setTimeout(function () { qd = 0; paint(); }, 120); }).observe(a, { childList: true, subtree: true });
+    paint(); })();
+  [800, 2000, 4000].forEach(function (ms) { setTimeout(paint, ms); });
+  window.__envoice = { missing: missing, paint: paint };
+})();
+</script>
+<!-- ===== 영어 목소리 알림 (2026-12-02) 끝 ===== -->
 </body>
 </html>
