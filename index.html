@@ -16600,7 +16600,7 @@ const EBSBOOKS = [
    · 교재 진도(차례)는 그대로예요. 설명만 더 자세해져요.
    · 1차시(규칙 알아보기)에는 펼쳐진 채로, 2·3차시에는 '규칙 다시 보기'로 접어서 보여 줘요.
    · 한 단원마다: ① 큰 그림(왜 배우나) ② 단계별 설명 ③ 표 ④ 자주 틀리는 것 ⑤ 스스로 확인
-   · 지금은 1권 Chapter 1~3(Unit 01~11)까지 들어 있어요. 진도에 맞춰 이어서 넣어요. */
+   · 지금은 1권 Chapter 1~4(Unit 01~14)까지 들어 있어요. 진도에 맞춰 이어서 넣어요. */
 const EBSLES = {
 
 /* ---------- Chapter 1 be동사 ---------- */
@@ -16931,6 +16931,103 @@ const EBSLES = {
  chk:[
   ['“옷장에 옷이 있어.”를 영어로?','<b>There are clothes in the closet.</b> — clothes는 여럿이라 are예요.'],
   ['There is와 There are는 무엇을 보고 골라요?','There가 아니라 <b>바로 뒤에 오는 말</b>이 하나인지 여럿인지를 보고 골라요.']
+ ]
+}
+,
+
+/* ---------- Chapter 4 대명사 ---------- */
+'ebs1-12':{
+ big:'같은 사람을 가리키는데도 문장 안의 <b>자리</b>에 따라 모양이 달라지는 말이에요.<br>우리말은 ‘<b>나</b>는 · <b>나</b>의 · <b>나</b>를’처럼 ‘나’는 그대로 두고 뒤에 <b>조사</b>만 바꿔요.<br>그런데 영어는 <b>낱말 자체가 바뀌어요</b>: <b>I</b> · <b>my</b> · <b>me</b><br>그래서 외울 때 ‘I – my – me’처럼 <b>세 개를 한 묶음</b>으로 외워요.',
+ steps:[
+  ['자리는 세 개예요','① <b>~은/는</b> 자리 (주어) — <b>I</b> trust him.<br>② <b>~의</b> 자리 (소유) — This is <b>my</b> bag.<br>③ <b>~을/를, ~에게</b> 자리 (목적어) — She calls <b>me</b>.'],
+  ['어느 자리인지 알아보는 법','· 문장 <b>맨 앞</b>에서 ‘누가’를 말하면 → ① 자리<br>· 바로 <b>뒤에 이름(명사)</b>이 붙어 있으면 → ② 자리 (my <u>bag</u>, their <u>homework</u>)<br>· <b>동사 뒤</b>나 <b>with · for · to</b> 같은 말 뒤면 → ③ 자리'],
+  ['②번 자리는 혼자 못 서요','my, your, his, her, its, our, their 뒤에는 <b>반드시 이름(명사)</b>이 와요.<br>This is my bag. (○) / This is my. (×)'],
+  ['her는 두 자리에 다 써요','③ 자리: I like <b>her</b>. (그녀<b>를</b>)<br>② 자리: This is <b>her</b> bag. (그녀<b>의</b>)<br>모양이 같으니 <b>뒤에 이름이 있는지</b>를 보고 가려요.'],
+  ['its와 it’s는 아주 다른 말이에요','<b>its</b> = 그것의 (② 자리) — The cat licks <b>its</b> paw.<br><b>it’s</b> = it is (그것은 ~이다) — <b>It’s</b> cold.<br>아포스트로피(’) 하나로 뜻이 완전히 달라져요.']
+ ],
+ tbls:[
+  {cap:'세 개를 한 묶음으로 외워요',h:['① ~은/는','② ~의','③ ~을/를'],r:[
+   ['I 나는','my 나의','me 나를'],
+   ['you 너는','your 너의','you 너를'],
+   ['he 그는','his 그의','him 그를'],
+   ['she 그녀는','her 그녀의','her 그녀를'],
+   ['it 그것은','its 그것의','it 그것을'],
+   ['we 우리는','our 우리의','us 우리를'],
+   ['they 그들은','their 그들의','them 그들을']]}
+ ],
+ mis:[
+  ['I trust he.','I trust him.','trust(동사) 뒤는 ③ 자리라서 he가 아니라 him이에요.'],
+  ['She calls I every day.','She calls me every day.','calls 뒤는 ③ 자리예요. I는 ① 자리에만 써요.'],
+  ['This is she bag.','This is her bag.','바로 뒤에 bag(이름)이 있으니 ② 자리예요. she → her'],
+  ['The cat licks it’s paw.','The cat licks its paw.','‘그것의’는 its예요. it’s는 it is라서 뜻이 통하지 않아요.'],
+  ['Us exercise in the morning.','We exercise in the morning.','문장 맨 앞 ‘우리는’은 ① 자리라서 We예요.'],
+  ['He spends time with we.','He spends time with us.','with 뒤는 ③ 자리라서 us예요.']
+ ],
+ chk:[
+  ['“They finish ___ homework.” 빈칸은?','<b>their</b>예요. 뒤에 homework(이름)가 붙어 있으니 ② 자리예요.'],
+  ['“Do you trust ___?” 빈칸은?','<b>them</b>이에요. trust 뒤는 ③ 자리예요.'],
+  ['her가 ②인지 ③인지 어떻게 알아요?','<b>바로 뒤에 이름이 있으면 ②(그녀의)</b>, 없으면 ③(그녀를)이에요.']
+ ]
+},
+
+'ebs1-13':{
+ big:'손가락으로 <b>가리키며</b> 말하는 말이에요.<br><b>가까우면 this</b>(이것) · <b>멀면 that</b>(저것)<br>영어는 늘 수를 따지니까 <b>여럿일 때 모양이 또 바뀌어요</b>: these(이것들) · those(저것들)<br>그래서 외울 것은 네 개뿐이에요.',
+ steps:[
+  ['네 모양을 자리에 맞춰 외워요','가까이 하나 → <b>this</b> · 가까이 여럿 → <b>these</b><br>멀리 하나 → <b>that</b> · 멀리 여럿 → <b>those</b>'],
+  ['뒤에 오는 be동사도 따라가요','하나니까 this / that + <b>is</b><br>여럿이니까 these / those + <b>are</b>'],
+  ['뒤에 이름이 오면 그 이름도 복수형','Unit 09에서 배운 복수형을 여기서 써요.<br>these <b>socks</b> (○) / these sock (×)<br>those <b>parents</b> (○) / those parent (×)'],
+  ['사람을 소개할 때도 써요','This is my cousin. → “이 아이는 내 사촌이야.”<br>이때 this는 ‘이것’이 아니라 <b>‘이 사람’</b>이에요. 사람한테도 쓸 수 있어요.'],
+  ['대답할 때는 it / they로 바꿔요','Is this your lunch? → Yes, <b>it</b> is. (this is 아니에요)<br>Are these your socks? → Yes, <b>they</b> are.']
+ ],
+ tbls:[
+  {cap:'네 모양',h:['','하나','여럿'],r:[
+   ['가까이','this (이것)','these (이것들)'],
+   ['멀리','that (저것)','those (저것들)']]},
+  {cap:'함께 오는 말',h:['가리키는 말','be동사','뒤의 이름'],r:[
+   ['this / that','is','하나 — this sock'],
+   ['these / those','are','여럿 — these sock<b>s</b>']]}
+ ],
+ mis:[
+  ['These is my socks.','These are my socks.','These는 여럿이라서 is가 아니라 are예요.'],
+  ['Are these your sock?','Are these your socks?','these 뒤의 이름도 복수형으로 써요.'],
+  ['That are my parents.','Those are my parents.','부모님은 두 분이라 That이 아니라 Those예요.'],
+  ['Is this your lunch? Yes, this is.','Is this your lunch? Yes, it is.','대답할 때는 this를 it으로 바꿔요.']
+ ],
+ chk:[
+  ['“___ is my cousin over there.” 빈칸은?','<b>That</b>이에요. over there(저기)니까 멀고, 한 사람이에요.'],
+  ['these 뒤의 이름은 왜 복수형이어야 해요?','these가 이미 ‘이것들’이라서 여럿이거든요. 수를 서로 맞춰 줘요.']
+ ]
+},
+
+'ebs1-14':{
+ big:'Unit 11의 There처럼, <b>뜻 없이 자리만 지키는 it</b>이 있어요.<br>영어 문장은 <b>주어가 반드시 있어야</b> 해서, 시간이나 날씨처럼 ‘누가’가 없는 말을 할 때도 빈자리를 그냥 둘 수 없어요. 그래서 it을 세워 둬요.<br><b>이때 it은 ‘그것’이라고 옮기지 않아요.</b> It is cold. → “추워.” (“그것은 춥다” ×)',
+ steps:[
+  ['이럴 때 it을 써요','<b>시간</b> — It is seven o’clock.<br><b>날씨</b> — It is warm. / It is rainy.<br><b>계절</b> — It is summer.<br><b>요일·날짜</b> — It is Monday.<br><b>밝기</b> — It is dark.<br><b>거리</b> — It is far from here.'],
+  ['우리말로 옮길 때 it은 버려요','It is dark outside. → “밖이 <b>어두워</b>.”<br>“그것은 밖이 어둡다”처럼 옮기면 이상하죠? it은 자리지기일 뿐이에요.'],
+  ['그래도 빼면 안 돼요','뜻이 없다고 없애면 틀려요. 영어에는 주어 없는 문장이 없어요.<br>It is cold. (○) / Is cold. (×)<br>It is dark. (○) / Is dark. (×)'],
+  ['‘그것’인 it과 구별하는 법','앞에 가리킬 물건이 있으면 → 진짜 ‘그것’<br>시간·날씨·계절 이야기면 → 자리지기 it<br>I like this book. <b>It</b> is fun. (그것 = 책)<br><b>It</b> is Monday. (자리지기)'],
+  ['부정과 물음도 be동사 그대로','It is <b>not</b> warm. / It <b>isn’t</b> warm.<br><b>Is it</b> rainy? → Yes, <b>it</b> is. / No, <b>it isn’t</b>.<br>대답에도 it을 그대로 써요.']
+ ],
+ tbls:[
+  {cap:'자리지기 it이 하는 말',h:['무엇을','보기','우리말'],r:[
+   ['시간','It is seven o’clock.','7시 정각이야'],
+   ['날씨','It is sunny.','화창해'],
+   ['계절','It is winter.','겨울이야'],
+   ['요일','It is Monday.','월요일이야'],
+   ['밝기','It is dark.','어두워']]},
+  {cap:'두 가지 it',h:['어떤 it','보기','‘그것’이라고 옮겨요?'],r:[
+   ['진짜 그것','I have a cat. It is cute.','네'],
+   ['자리지기','It is cold today.','아니요']]}
+ ],
+ mis:[
+  ['Is cold today.','It is cold today.','주어 it을 빼면 안 돼요. 뜻이 없어도 자리는 지켜요.'],
+  ['It are warm today.','It is warm today.','it은 하나라서 are가 아니라 is예요.'],
+  ['Its dark outside.','It’s dark outside.','‘어둡다’는 it is니까 it’s예요. its는 ‘그것의’라서 달라요.'],
+  ['Is it Monday? Yes, this is.','Is it Monday? Yes, it is.','it으로 물으면 it으로 답해요.']
+ ],
+ chk:[
+  ['“It is summer.”를 우리말로 옮기면?','“<b>지금은 여름이야.</b>” — it은 옮기지 않아요.'],
+  ['왜 “Is cold.”는 틀렸을까요?','영어 문장에는 주어가 꼭 있어야 해서요. 뜻이 없어도 it을 세워 둬요.']
  ]
 }
 
