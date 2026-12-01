@@ -16600,7 +16600,7 @@ const EBSBOOKS = [
    · 교재 진도(차례)는 그대로예요. 설명만 더 자세해져요.
    · 1차시(규칙 알아보기)에는 펼쳐진 채로, 2·3차시에는 '규칙 다시 보기'로 접어서 보여 줘요.
    · 한 단원마다: ① 큰 그림(왜 배우나) ② 단계별 설명 ③ 표 ④ 자주 틀리는 것 ⑤ 스스로 확인
-   · 지금은 1권 Chapter 1~4(Unit 01~14)까지 들어 있어요. 진도에 맞춰 이어서 넣어요. */
+   · 지금은 1권 Chapter 1~5(Unit 01~18)까지 들어 있어요. 진도에 맞춰 이어서 넣어요. */
 const EBSLES = {
 
 /* ---------- Chapter 1 be동사 ---------- */
@@ -17028,6 +17028,128 @@ const EBSLES = {
  chk:[
   ['“It is summer.”를 우리말로 옮기면?','“<b>지금은 여름이야.</b>” — it은 옮기지 않아요.'],
   ['왜 “Is cold.”는 틀렸을까요?','영어 문장에는 주어가 꼭 있어야 해서요. 뜻이 없어도 it을 세워 둬요.']
+ ]
+}
+,
+
+/* ---------- Chapter 5 형용사와 부사 ---------- */
+'ebs1-15':{
+ big:'이름(명사)이 ‘<b>무엇</b>인지’를 알려 준다면, <b>형용사</b>는 그것이 ‘<b>어떤지</b>’를 알려 줘요.<br>짠, 빈, 밝은, 매운, 게으른 — 모두 형용사예요.<br>형용사가 설 수 있는 자리는 <b>딱 두 군데</b>뿐이라 어렵지 않아요.',
+ steps:[
+  ['자리 ① 이름 앞에서 꾸며요','a <b>bright</b> room (밝은 방) · a <b>spicy</b> dish (매운 음식)<br>우리말도 ‘<b>밝은</b> 방’처럼 꾸미는 말이 앞에 와요. 순서가 같아요!<br>a dish spicy (×) — 뒤로 가면 안 돼요.'],
+  ['자리 ② be동사 뒤에서 설명해요','The soup <b>is salty</b>. (수프가 짜다)<br>Unit 02에서 배운 <b>보어</b> 자리예요. 주어가 어떤지 말해 줘요.'],
+  ['형용사에는 -s를 붙이지 않아요','수를 따지는 건 <b>이름(명사)</b>뿐이에요. 형용사는 몇 개든 모양이 그대로예요.<br>two <b>lazy</b> cats (○) / two lazys cats (×)'],
+  ['a / an은 형용사 앞에 붙여요','a <b>bright</b> day · an <b>empty</b> box<br>a와 an은 <b>바로 뒤에 오는 말의 첫소리</b>에 맞춰요. empty는 ‘에’ 소리로 시작하니까 an이에요.'],
+  ['be동사 뒤의 형용사에는 a를 안 붙여요','The box is <b>empty</b>. (○) / The box is <b>an</b> empty. (×)<br>‘하나’를 세는 게 아니라 <b>어떤지</b>를 말하는 거니까요.']
+ ],
+ tbls:[
+  {cap:'형용사가 서는 두 자리',h:['자리','보기','뜻'],r:[
+   ['이름 앞','a <b>spicy</b> dish','매운 음식'],
+   ['be동사 뒤','This kimchi is <b>spicy</b>.','이 김치는 맵다'],
+   ['이름 앞 (여럿)','two <b>lazy</b> cats','게으른 고양이 두 마리']]}
+ ],
+ mis:[
+  ['I like a dish spicy.','I like a spicy dish.','형용사는 이름 <b>앞</b>에 와요. 뒤로 보내면 안 돼요.'],
+  ['My cat is a lazy.','My cat is lazy.','be동사 뒤에서 ‘어떤지’를 말할 때는 a를 붙이지 않아요.'],
+  ['I see two lazys cats.','I see two lazy cats.','-s는 이름에만 붙여요. 형용사는 그대로예요.'],
+  ['It is a empty box.','It is an empty box.','empty는 ‘에’ 소리로 시작해서 a가 아니라 an이에요.']
+ ],
+ chk:[
+  ['“She has ___ eyes.” (bright) 빈칸은?','<b>bright</b>예요. eyes(이름) 앞이라 그대로 써요. brights도 brightly도 아니에요.'],
+  ['형용사가 설 수 있는 자리 두 곳은?','<b>이름 앞</b>과 <b>be동사 뒤</b>예요.']
+ ]
+},
+
+'ebs1-16':{
+ big:'형용사가 ‘<b>어떤</b>’을 말한다면, <b>부사</b>는 ‘<b>어떻게</b>’를 말해요.<br>· 형용사는 <b>이름</b>을 꾸며요 — a <b>quick</b> rabbit (빠른 토끼)<br>· 부사는 <b>움직임(동사)</b>을 꾸며요 — She types <b>quickly</b>. (빨리 친다)<br>대부분 형용사 끝에 <b>-ly</b>를 붙이면 부사가 돼요.',
+ steps:[
+  ['기본은 형용사 + -ly','quick → quick<b>ly</b> · slow → slow<b>ly</b> · kind → kind<b>ly</b> · careful → careful<b>ly</b>'],
+  ['y로 끝나면 -ily','y를 i로 바꾸고 -ly를 붙여요. Unit 09의 복수형과 비슷해요.<br>happy → happ<b>ily</b> · lucky → luck<b>ily</b> · easy → eas<b>ily</b>'],
+  ['모양이 그대로인 부사도 있어요','<b>fast</b>(빨리) · <b>hard</b>(열심히) · <b>late</b>(늦게) · <b>early</b>(일찍)<br>이 말들은 형용사와 부사의 모양이 같아요. fastly라는 말은 <b>없어요</b>.'],
+  ['good은 모양이 아예 바뀌어요','good(좋은) → <b>well</b>(잘)<br>She dances <b>well</b>. (○) / She dances good. (×)<br>Unit 05의 have → has처럼 따로 외워 두는 말이에요.'],
+  ['문장 맨 앞에서 문장 전체를 꾸미기도 해요','<b>Luckily</b>, I have an umbrella. (다행히, ~)<br><b>Suddenly</b>, the room is dark. (갑자기, ~)<br>이때는 뒤에 쉼표(,)를 찍어요.']
+ ],
+ tbls:[
+  {cap:'부사 만드는 법',h:['끝 모양','붙이는 법','보기'],r:[
+   ['대부분','-ly','slow → slow<b>ly</b>'],
+   ['y로 끝남','y를 i로 + ly','happy → happ<b>ily</b>'],
+   ['모양 그대로','그대로','fast · hard · late · early'],
+   ['good','아예 바뀜','good → <b>well</b>']]},
+  {cap:'형용사와 부사 견주어 보기',h:['형용사 (어떤)','부사 (어떻게)'],r:[
+   ['a <b>slow</b> turtle 느린 거북','He speaks <b>slowly</b>. 천천히 말해'],
+   ['a <b>happy</b> baby 행복한 아기','The baby smiles <b>happily</b>. 행복하게 웃어'],
+   ['a <b>good</b> dancer 좋은 무용수','She dances <b>well</b>. 잘 춰']]}
+ ],
+ mis:[
+  ['She types quick.','She types quickly.','types(동사)를 꾸미니까 부사 quickly를 써요.'],
+  ['She dances good.','She dances well.','good은 형용사예요. 동사를 꾸밀 때는 well이에요.'],
+  ['Tom runs fastly.','Tom runs fast.','fast는 모양이 그대로예요. fastly라는 말은 없어요.'],
+  ['The baby smiles happyly.','The baby smiles happily.','y로 끝나면 y를 i로 바꾸고 -ly를 붙여요.']
+ ],
+ chk:[
+  ['“We study ___.” (hard) 빈칸은?','<b>hard</b>예요. ‘열심히’라는 부사도 모양이 그대로예요.'],
+  ['형용사와 부사는 무엇을 보고 가려요?','<b>이름</b>을 꾸미면 형용사, <b>움직임(동사)</b>을 꾸미면 부사예요.']
+ ]
+},
+
+'ebs1-17':{
+ big:'<b>How</b>는 혼자 쓰면 ‘<b>어떻게</b>’지만, 뒤에 형용사나 부사를 붙이면 ‘<b>얼마나 ~하니?</b>’가 돼요.<br>How <b>old</b> ~? 얼마나 나이 든 → 몇 살<br>How <b>tall</b> ~? 얼마나 키가 큰<br>How <b>often</b> ~? 얼마나 자주<br>How 뒤에 무엇을 붙이느냐로 묻는 내용이 달라져요.',
+ steps:[
+  ['짜임을 외워요','<b>How + 형용사/부사 + 묻는 순서 + ?</b><br>How old <b>are you</b>? · How often <b>do you</b> skate?<br>How 뒤는 <b>반드시 묻는 순서</b>예요. 평서문 순서로 쓰면 틀려요.<br>How old are you? (○) / How old you are? (×)'],
+  ['be동사로 물을지 do로 물을지','· 뒤가 <b>어떠하다</b>(형용사)면 → <b>be동사</b><br>  How tall <b>is</b> he? · How long <b>is</b> the blanket?<br>· 뒤가 <b>무엇을 한다</b>(일반동사)면 → <b>do / does</b><br>  How often <b>do</b> you exercise?<br>Unit 04와 Unit 07에서 배운 그대로예요.'],
+  ['be동사·do는 주어에 맞춰요','How old <b>is</b> your sister? (한 사람)<br>How old <b>are</b> your sisters? (여럿)<br>How often <b>does</b> he skate? (한 사람)'],
+  ['대답은 묻는 말에 맞춰요','How old are you? → I’m nine.<br>How far is it? → It’s two kilometers.<br>How often do you skate? → Every Sunday.']
+ ],
+ tbls:[
+  {cap:'자주 쓰는 How + 말',h:['물음','무엇을 묻나','대답 보기'],r:[
+   ['How <b>old</b> ~?','나이','I’m nine.'],
+   ['How <b>tall</b> ~?','키','He is 130 cm.'],
+   ['How <b>long</b> ~?','길이·시간','It is very long.'],
+   ['How <b>far</b> ~?','거리','Two kilometers.'],
+   ['How <b>often</b> ~?','얼마나 자주','Every Sunday.'],
+   ['How <b>many</b> ~?','개수 (셀 수 있는 것)','Three books.'],
+   ['How <b>much</b> ~?','양·값 (셀 수 없는 것)','Five thousand won.']]}
+ ],
+ mis:[
+  ['How old you are?','How old are you?','How 뒤는 묻는 순서예요. are를 주어 앞으로 보내요.'],
+  ['How often are you exercise?','How often do you exercise?','exercise는 일반동사라서 are가 아니라 do로 물어요.'],
+  ['How tall are your brother?','How tall is your brother?','your brother는 한 사람이라 is예요.'],
+  ['How much books do you have?','How many books do you have?','책은 셀 수 있으니 many예요. much는 셀 수 없는 것에 써요.']
+ ],
+ chk:[
+  ['“네 동생은 키가 얼마니?”를 영어로?','<b>How tall is your brother?</b> — 형용사 tall이라 be동사, 한 사람이라 is예요.'],
+  ['How many와 How much는 무엇으로 가려요?','세는 것이면 <b>many</b>, 셀 수 없는 것이면 <b>much</b>예요. (Unit 10 참고)']
+ ]
+},
+
+'ebs1-18':{
+ big:'동사 뒤에 <b>형용사</b>가 올 때와 <b>부사</b>가 올 때를 가리는 단원이에요. Chapter 5에서 가장 헷갈리는 곳이니 천천히 봐요.<br>· <b>look, feel, sound, taste, smell</b> 뒤 → <b>형용사</b><br>· 그 밖의 일반동사 뒤 → <b>부사</b>',
+ steps:[
+  ['먼저 다섯 동사를 외워요','<b>look</b>(~해 보이다) · <b>feel</b>(~하게 느끼다) · <b>sound</b>(~하게 들리다) · <b>taste</b>(~한 맛이 나다) · <b>smell</b>(~한 냄새가 나다)<br>눈·귀·코·혀·몸으로 느끼는 <b>감각</b> 동사예요.'],
+  ['왜 이 다섯은 형용사예요?','이 동사들은 움직임이 아니라 <b>주어가 어떤지</b>를 말해 줘요. be동사가 하는 일과 같아요.<br>She looks <b>calm</b>. ≈ She is <b>calm</b>. (그녀는 침착하다)<br>주어를 설명하니까 <b>형용사</b>가 와요.'],
+  ['헷갈리면 is를 넣어 봐요','동사 자리에 <b>is</b>를 넣어서 말이 되면 → 형용사<br>You look happy. → You <b>are</b> happy. (말이 돼요 ○)<br>He behaves well. → He <b>is</b> well. (뜻이 달라져요 ✗) → 부사'],
+  ['그 밖의 동사는 부사로 꾸며요','He behaves <b>well</b>. (바르게 행동해)<br>He drives <b>carefully</b>. (조심해서 운전해)<br>She greets us <b>kindly</b>. (친절하게 맞이해)<br>이건 ‘어떻게 하는지’라서 Unit 16의 부사예요.'],
+  ['taste good과 behave well','This cake tastes <b>good</b>. — 케이크가 <b>어떤지</b> (형용사)<br>He behaves <b>well</b>. — <b>어떻게</b> 행동하는지 (부사)<br>good과 well을 바꿔 쓰면 틀려요.']
+ ],
+ tbls:[
+  {cap:'동사 뒤에 무엇이 올까요',h:['동사','뒤에 오는 말','보기'],r:[
+   ['look / feel / sound','형용사','You look <b>happy</b>.'],
+   ['taste / smell','형용사','It tastes <b>good</b>.'],
+   ['그 밖의 일반동사','부사','He drives <b>carefully</b>.']]},
+  {cap:'짝지어 견주어 보기',h:['형용사가 오는 말','부사가 오는 말'],r:[
+   ['She looks <b>calm</b>.','She speaks <b>calmly</b>.'],
+   ['It tastes <b>good</b>.','He behaves <b>well</b>.'],
+   ['I feel <b>tired</b>.','He drives <b>carefully</b>.']]}
+ ],
+ mis:[
+  ['You look happily.','You look happy.','look은 감각 동사라서 뒤에 형용사가 와요.'],
+  ['He behaves good.','He behaves well.','behaves는 ‘어떻게 행동하는지’라서 부사 well이에요.'],
+  ['This cake tastes well.','This cake tastes good.','tastes 뒤는 형용사예요. 케이크가 어떤지를 말해요.'],
+  ['He drives careful.','He drives carefully.','drives를 꾸미니까 부사 carefully예요.']
+ ],
+ chk:[
+  ['“The flowers smell ___.” (sweet) 빈칸은?','<b>sweet</b>이에요. smell은 감각 동사라 형용사가 와요.'],
+  ['형용사인지 부사인지 헷갈릴 때 쓰는 방법은?','동사 자리에 <b>is</b>를 넣어 봐요. 말이 되면 형용사, 안 되면 부사예요.']
  ]
 }
 
