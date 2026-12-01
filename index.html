@@ -8674,6 +8674,9 @@ function bubbleGame(){
   requestAnimationFrame(frame);
 }
 
+/* RESFIX 2026-12-02: 되살리기가 늦게 올라오는 과목보다 먼저 끝나서 엉뚱한 과목이 열렸어요.
+   저장된 화면을 따로 적어 두고, 자료가 다 올라온 뒤 한 번 더 되살려요. */
+try{ window.__viewSaved=JSON.parse(sessionStorage.getItem('e3-view')||'null'); }catch(e){}
 restoreView();
 initCloud();
 </script>
@@ -16600,7 +16603,7 @@ const EBSBOOKS = [
    · 교재 진도(차례)는 그대로예요. 설명만 더 자세해져요.
    · 1차시(규칙 알아보기)에는 펼쳐진 채로, 2·3차시에는 '규칙 다시 보기'로 접어서 보여 줘요.
    · 한 단원마다: ① 큰 그림(왜 배우나) ② 단계별 설명 ③ 표 ④ 자주 틀리는 것 ⑤ 스스로 확인
-   · 지금은 1권 Chapter 1~5(Unit 01~18)까지 들어 있어요. 진도에 맞춰 이어서 넣어요. */
+   · 지금은 1권 Chapter 1~7(Unit 01~28), 곧 1권 전체가 들어 있어요. 2권은 진도에 맞춰 넣어요. */
 const EBSLES = {
 
 /* ---------- Chapter 1 be동사 ---------- */
@@ -17150,6 +17153,319 @@ const EBSLES = {
  chk:[
   ['“The flowers smell ___.” (sweet) 빈칸은?','<b>sweet</b>이에요. smell은 감각 동사라 형용사가 와요.'],
   ['형용사인지 부사인지 헷갈릴 때 쓰는 방법은?','동사 자리에 <b>is</b>를 넣어 봐요. 말이 되면 형용사, 안 되면 부사예요.']
+ ]
+}
+,
+
+/* ---------- Chapter 6 조동사 ---------- */
+'ebs1-19':{
+ big:'<b>조동사</b>는 ‘<b>동사를 돕는 말</b>’이에요. 동사 앞에 붙어서 뜻을 보태 줘요.<br>I swim. (나는 수영한다) → I <b>can</b> swim. (나는 수영<b>할 수 있다</b>)<br>조동사에는 <b>철칙 세 가지</b>가 있어요. 이 셋만 지키면 Chapter 6 전체가 쉬워요.',
+ steps:[
+  ['철칙 ① 뒤에는 반드시 동사원형','조동사 뒤의 동사는 <b>아무것도 붙지 않은 원래 모양</b>이에요.<br>She can <b>speak</b>. (○) / She can speaks. (×) / She can to speak. (×)<br>be동사도 원형 <b>be</b>로 써요: It may <b>be</b> expensive. (○) / It may is ~ (×)'],
+  ['철칙 ② 조동사에는 -s를 붙이지 않아요','주어가 he, she, it이라도 조동사 모양은 그대로예요.<br>She <b>can</b> jump rope. (○) / She cans ~ (×)<br>Unit 05의 -s는 <b>일반동사</b>에만 붙는 거였어요.'],
+  ['철칙 ③ 한 문장에 조동사는 하나','can과 may를 나란히 쓰지 않아요.<br>He can may go. (×)'],
+  ['can은 뜻이 두 가지예요','<b>능력</b> — I can swim. (수영할 수 있다)<br><b>허락</b> — You can use my pencil. (써도 된다)<br>어느 쪽인지는 문장을 보고 가려요.'],
+  ['may도 뜻이 두 가지예요','<b>허락</b> — You may go now. (가도 된다)<br><b>추측</b> — It may be expensive. (비쌀지도 모른다)<br>may는 can보다 조금 더 <b>점잖은</b> 말이에요.']
+ ],
+ tbls:[
+  {cap:'can과 may',h:['조동사','뜻','보기'],r:[
+   ['can','~할 수 있다 (능력)','Birds <b>can</b> fly.'],
+   ['can','~해도 된다 (허락)','You <b>can</b> use my pencil.'],
+   ['may','~해도 된다 (허락)','You <b>may</b> go now.'],
+   ['may','~일지도 모른다 (추측)','She <b>may</b> be late.']]},
+  {cap:'일반동사와 견주어 보기',h:['','주어가 She일 때'],r:[
+   ['일반동사만','She speak<b>s</b> English.'],
+   ['조동사 + 동사','She <b>can speak</b> English.']]}
+ ],
+ mis:[
+  ['She cans speak English.','She can speak English.','조동사에는 -s를 붙이지 않아요.'],
+  ['She can speaks English.','She can speak English.','조동사 뒤는 동사원형이에요. -s는 빼요.'],
+  ['It may is expensive.','It may be expensive.','be동사도 원형으로 써요. is가 아니라 be예요.'],
+  ['He can to run fast.','He can run fast.','조동사 뒤에는 to를 붙이지 않아요.']
+ ],
+ chk:[
+  ['“My dog ___ swim.” 빈칸은?','<b>can</b>이에요. 주어가 My dog(하나)여도 cans가 아니에요.'],
+  ['조동사 철칙 세 가지를 말해 볼까요?','① 뒤는 동사원형 ② 조동사에 -s 없음 ③ 한 문장에 조동사는 하나']
+ ]
+},
+
+'ebs1-20':{
+ big:'조동사 문장을 ‘<b>~할 수 없다 · ~하면 안 된다</b>’로 바꾸는 법이에요.<br>Unit 06에서 일반동사는 <b>도우미(don’t·doesn’t)</b>를 데려왔지요? 조동사는 <b>자기가 이미 도우미</b>라서 또 데려올 필요가 없어요. <b>바로 뒤에 not</b>만 붙이면 끝이에요.',
+ steps:[
+  ['not은 조동사 바로 뒤에','I can <b>not</b> reach it. → I <b>cannot</b> reach it. → I <b>can’t</b> reach it.<br>You may <b>not</b> eat the cake.'],
+  ['don’t·doesn’t를 같이 쓰지 않아요','조동사가 있으면 도우미는 필요 없어요.<br>I can’t reach it. (○) / I don’t can reach it. (×)<br>Visitors may not go inside. (○) / Visitors don’t may ~ (×)'],
+  ['not이 붙어도 뒤는 동사원형','철칙 ①은 그대로예요.<br>He can’t <b>climb</b> the tree. (○) / He can’t climbs ~ (×)'],
+  ['cannot은 붙여 써요','can not보다 <b>cannot</b>이 보통이에요. 줄이면 <b>can’t</b>예요.<br>조동사 중에 이렇게 붙여 쓰는 건 can뿐이에요.'],
+  ['may not은 줄이지 않아요','mayn’t라는 말은 <b>없어요</b>. 늘 may not으로 써요.'],
+  ['뜻이 조금 달라요','can’t = ~할 수 없다 (못 함) / ~하면 안 된다 (금지)<br>may not = ~하면 안 된다 (금지) / ~이 아닐지도 모른다 (추측)']
+ ],
+ tbls:[
+  {cap:'부정문 만들기',h:['원래 문장','아니라고 할 때','줄임'],r:[
+   ['I can reach it.','I cannot reach it.','I can’t'],
+   ['You may eat it.','You may not eat it.','(줄이지 않아요)'],
+   ['Penguins can fly.','Penguins cannot fly.','can’t']]},
+  {cap:'일반동사와 견주어 보기',h:['어떤 동사','아니라고 할 때'],r:[
+   ['일반동사','도우미를 데려와요 — She <b>doesn’t</b> swim.'],
+   ['조동사','바로 뒤에 not — She <b>can’t</b> swim.']]}
+ ],
+ mis:[
+  ['I don’t can reach the shelf.','I can’t reach the shelf.','조동사에는 don’t를 쓰지 않아요. 바로 뒤에 not을 붙여요.'],
+  ['I can’t reaches it.','I can’t reach it.','not이 붙어도 뒤는 동사원형이에요.'],
+  ['Visitors don’t may go inside.','Visitors may not go inside.','may 뒤에 not을 붙이면 돼요.'],
+  ['It mayn’t be true.','It may not be true.','may not은 줄여 쓰지 않아요.']
+ ],
+ chk:[
+  ['“Penguins ___ fly.” (날 수 없다) 빈칸은?','<b>can’t</b>예요. don’t can이라고 쓰지 않아요.'],
+  ['왜 조동사에는 don’t를 안 써요?','조동사가 이미 도우미 노릇을 해서요. 도우미를 두 번 부를 필요가 없어요.']
+ ]
+},
+
+'ebs1-21':{
+ big:'조동사로 <b>물어보는</b> 법이에요.<br>Unit 04의 be동사처럼, <b>조동사를 주어 앞으로</b> 보내기만 하면 돼요. Do나 Does를 데려오지 않아요.',
+ steps:[
+  ['조동사를 맨 앞으로','You can ski. → <b>Can</b> you ski?<br>I may ask. → <b>May</b> I ask?<br>자리를 바꾸고 끝에 물음표를 찍는 것뿐이에요.'],
+  ['Do를 데려오지 않아요','Can you ski? (○) / Do you can ski? (×)<br>조동사가 이미 맨 앞에 설 수 있어요.'],
+  ['여기서도 뒤는 동사원형','Can she <b>cross</b> the street? (○) / Can she crosses ~ (×)'],
+  ['대답은 물어본 조동사로','Can you ski? → Yes, I <b>can</b>. / No, I <b>can’t</b>.<br>May I use your phone? → Yes, you <b>may</b>. / No, you may not.<br>do나 am으로 답하지 않아요.'],
+  ['May I ~?는 아주 공손한 말이에요','<b>May I</b> ask a question? — 어른께 여쭐 때 쓰면 좋아요.<br><b>Can I</b> ask a question? — 친구나 편한 사이에 써요.']
+ ],
+ tbls:[
+  {cap:'물음과 대답',h:['물음','Yes 대답','No 대답'],r:[
+   ['Can you ~?','Yes, I can.','No, I can’t.'],
+   ['Can he ~?','Yes, he can.','No, he can’t.'],
+   ['May I ~?','Yes, you may.','No, you may not.']]},
+  {cap:'세 가지 물음 견주어 보기',h:['동사 종류','물어볼 때'],r:[
+   ['be동사','<b>Is</b> he tired?'],
+   ['일반동사','<b>Does</b> he run?'],
+   ['조동사','<b>Can</b> he run?']]}
+ ],
+ mis:[
+  ['Do you can ski?','Can you ski?','조동사는 혼자 맨 앞에 서요. Do를 데려오지 않아요.'],
+  ['Can you skis?','Can you ski?','조동사 뒤는 동사원형이에요.'],
+  ['Can you ski? Yes, I do.','Can you ski? Yes, I can.','물어본 조동사로 답해요.'],
+  ['Can your dog swim? Yes, it’s can.','Can your dog swim? Yes, it can.','it’s는 it is라서 여기에 쓰지 않아요.']
+ ],
+ chk:[
+  ['“질문해도 될까요?”를 공손하게 영어로?','<b>May I ask a question?</b>'],
+  ['조동사 의문문은 어떻게 만들어요?','조동사를 <b>주어 앞</b>으로 보내고 물음표를 찍어요.']
+ ]
+},
+
+'ebs1-22':{
+ big:'이번에는 <b>해야 한다</b>를 말하는 조동사예요.<br><b>must</b> — 반드시 해야 해요 (꼭 지켜야 하는 규칙)<br><b>should</b> — 하는 게 좋아요 (충고·권유)<br>둘 다 조동사라서 <b>철칙 세 가지</b>가 그대로예요.',
+ steps:[
+  ['must는 세고, should는 부드러워요','must = 안 지키면 큰일 나는 것 (규칙·법)<br>  You <b>must</b> wear a uniform at school.<br>should = 그러는 편이 좋은 것 (충고)<br>  You <b>should</b> go to bed early.<br>엄마가 “꼭!” 하면 must, “그러는 게 좋겠어” 하면 should예요.'],
+  ['모양은 절대 안 바뀌어요','주어가 he, she여도 그대로예요.<br>He <b>should</b> wear a hat. (○) / He shoulds ~ (×)'],
+  ['뒤는 동사원형, to도 없어요','You must <b>wear</b> a uniform. (○)<br>You must wears ~ (×) / You must to wear ~ (×)'],
+  ['자주 쓰는 모습','규칙을 알려 줄 때: Students <b>must</b> be quiet in the library.<br>충고할 때: You <b>should</b> say sorry.<br>준비물을 챙길 때: We <b>must</b> bring our passports.']
+ ],
+ tbls:[
+  {cap:'must와 should',h:['조동사','세기','보기'],r:[
+   ['must','꼭! 반드시','You <b>must</b> wear a uniform.'],
+   ['should','그러는 게 좋아','You <b>should</b> return the book.']]},
+  {cap:'지금까지 배운 조동사',h:['조동사','뜻'],r:[
+   ['can','~할 수 있다 / ~해도 된다'],
+   ['may','~해도 된다 / ~일지도 모른다'],
+   ['must','반드시 ~해야 한다'],
+   ['should','~하는 게 좋다']]}
+ ],
+ mis:[
+  ['You must wears a uniform.','You must wear a uniform.','조동사 뒤는 동사원형이에요.'],
+  ['You must to wear a uniform.','You must wear a uniform.','조동사 뒤에는 to를 붙이지 않아요.'],
+  ['He shoulds wear a hat.','He should wear a hat.','조동사에는 -s를 붙이지 않아요.'],
+  ['Students are must be quiet.','Students must be quiet.','be동사와 조동사를 같이 쓰지 않아요.']
+ ],
+ chk:[
+  ['“I ___ go to bed early.” 충고라면?','<b>should</b>예요. 꼭 지켜야 하는 규칙이 아니라 그러는 게 좋다는 말이니까요.'],
+  ['must와 should는 무엇이 달라요?','<b>must</b>는 반드시 지켜야 하는 것, <b>should</b>는 그러는 편이 좋다는 충고예요.']
+ ]
+},
+
+'ebs1-23':{
+ big:'<b>would</b>와 <b>could</b>는 <b>공손하게</b> 말할 때 쓰는 조동사예요.<br>Can you help me? (도와줄래?) → <b>Could</b> you help me? (도와주시겠어요?)<br>뜻은 비슷한데 <b>더 점잖게</b> 들려요. 어른께 부탁하거나 가게에서 말할 때 써요.',
+ steps:[
+  ['Could you ~? / Would you ~? = 부탁','<b>Could you</b> open the window? (창문을 열어 주시겠어요?)<br><b>Would you</b> help me? (도와주시겠어요?)<br>둘 다 거의 같은 뜻이에요.'],
+  ['Would you like + 이름(명사) = 권하기','<b>Would you like</b> a window seat? (창가 자리를 원하세요?)<br>뒤에 <b>이름(명사)</b>이 와요. like 뒤에 동사원형을 쓰지 않아요.'],
+  ['I would like = 내가 원해요','<b>I would like</b> a new backpack. = <b>I’d like</b> a new backpack.<br>I want보다 점잖은 말이라 가게나 식당에서 많이 써요.<br>줄이면 <b>I’d</b>예요. (I’d = I would)'],
+  ['Would you ~?와 Would you like ~? 구별','Would you <b>take</b> a break? → 뒤에 <b>동사원형</b> (해 주시겠어요?)<br>Would you like <b>a window seat</b>? → 뒤에 <b>이름</b> (원하세요?)<br><b>like</b>가 있느냐 없느냐로 가려요.'],
+  ['여기서도 철칙은 그대로','Could you <b>help</b> me? (○)<br>Could you helps me? (×) / Could you to help me? (×)']
+ ],
+ tbls:[
+  {cap:'공손하게 말하기',h:['하는 말','짜임','보기'],r:[
+   ['부탁','Could/Would you + 동사원형 ~?','<b>Could you</b> clean the screen?'],
+   ['권하기','Would you like + 이름?','<b>Would you like</b> a window seat?'],
+   ['원하기','I would like (I’d like) + 이름','<b>I’d like</b> a new backpack.']]},
+  {cap:'점잖은 정도',h:['보통','점잖게'],r:[
+   ['Can you help me?','Could you help me?'],
+   ['Do you want a seat?','Would you like a seat?'],
+   ['I want a backpack.','I’d like a backpack.']]}
+ ],
+ mis:[
+  ['Could you helps me?','Could you help me?','조동사 뒤는 동사원형이에요.'],
+  ['Would you like a window seats?','Would you like a window seat?','a는 ‘하나’라서 뒤에 여럿이 올 수 없어요.'],
+  ['She woulds like a window seat.','She would like a window seat.','조동사에는 -s를 붙이지 않아요.'],
+  ['Would you like take a break?','Would you take a break?','동사원형을 쓸 때는 like를 빼요. like 뒤에는 이름이 와요.']
+ ],
+ chk:[
+  ['“펜 좀 주시겠어요?”를 영어로?','<b>Would you give me a pen?</b> (Could you ~도 돼요)'],
+  ['Would you ~?와 Would you like ~?는 무엇으로 가려요?','뒤에 <b>동사원형</b>이면 like 없이, <b>이름(명사)</b>이면 like를 넣어요.']
+ ]
+},
+
+'ebs1-24':{
+ big:'must · should · would · could를 ‘<b>아니다</b>’로 바꾸는 법이에요.<br>Unit 20에서 배운 그대로 <b>조동사 바로 뒤에 not</b>만 붙이면 돼요. 조동사가 바뀌어도 방법은 똑같아요.',
+ steps:[
+  ['자리는 늘 같아요','must <b>not</b> · should <b>not</b> · would <b>not</b> · could <b>not</b><br>You must not waste water.<br>You should not skip breakfast.'],
+  ['줄임말을 외워요','must not → <b>mustn’t</b><br>should not → <b>shouldn’t</b><br>would not → <b>wouldn’t</b> · could not → <b>couldn’t</b><br>(may not만 줄이지 않는다고 했지요?)'],
+  ['must not과 should not은 세기가 달라요','<b>must not</b> = 절대 하면 안 돼요 (금지)<br>  Kids <b>must not</b> play with fire.<br><b>should not</b> = 안 하는 게 좋아요 (충고)<br>  You <b>shouldn’t</b> drink too much soda.'],
+  ['would not · could not의 뜻','<b>wouldn’t</b> = ~하려고 하지 않았다 (고집)<br>  My cat <b>wouldn’t</b> eat this food.<br><b>couldn’t</b> = ~할 수 없었다'],
+  ['여기서도 도우미는 필요 없어요','You must not waste water. (○)<br>You don’t must waste water. (×)']
+ ],
+ tbls:[
+  {cap:'줄임말 모음',h:['원래 말','줄임','뜻'],r:[
+   ['must not','mustn’t','절대 ~하면 안 된다'],
+   ['should not','shouldn’t','~하지 않는 게 좋다'],
+   ['would not','wouldn’t','~하려 하지 않는다'],
+   ['could not','couldn’t','~할 수 없었다'],
+   ['cannot','can’t','~할 수 없다'],
+   ['may not','(줄이지 않아요)','~하면 안 된다']]}
+ ],
+ mis:[
+  ['You don’t must waste water.','You must not waste water.','조동사에는 도우미를 쓰지 않아요. 바로 뒤에 not을 붙여요.'],
+  ['You shouldn’t to skip breakfast.','You shouldn’t skip breakfast.','조동사 뒤에는 to를 붙이지 않아요.'],
+  ['She doesn’t should trust strangers.','She shouldn’t trust strangers.','should 뒤에 not을 붙여 shouldn’t로 써요.'],
+  ['We mustn’t texts in class.','We mustn’t text in class.','not이 붙어도 뒤는 동사원형이에요.']
+ ],
+ chk:[
+  ['“아이들은 불장난을 하면 절대 안 돼.”를 영어로?','<b>Kids must not play with fire.</b> — 절대 금지라서 should가 아니라 must not이에요.'],
+  ['줄일 수 없는 조동사 부정은 무엇이었죠?','<b>may not</b>이에요. mayn’t라는 말은 없어요.']
+ ]
+},
+
+'ebs1-25':{
+ big:'Chapter 6의 <b>마무리</b>예요. must · should · would · could로 물어보는 법인데, 방법은 Unit 21과 똑같아요.<br><b>조동사를 주어 앞으로 보내기.</b> 조동사가 무엇이든 이 하나로 끝나요.',
+ steps:[
+  ['짜임은 하나뿐이에요','<b>조동사 + 주어 + 동사원형 ~?</b><br><b>Should I</b> pay in cash? (현금으로 내는 게 좋을까요?)<br><b>Could you</b> follow me? (따라와 주시겠어요?)<br><b>Must I</b> follow the rules? (꼭 따라야 하나요?)'],
+  ['Do를 데려오지 않아요','Should I pay in cash? (○)<br>Do I should pay in cash? (×)'],
+  ['Should I ~?는 물어보는 말이에요','‘내가 ~하는 게 좋을까?’ 하고 <b>조언을 구할 때</b> 써요.<br>Should I cancel the class? (수업을 취소하는 게 좋을까?)'],
+  ['대답도 조동사로','Should I practice more? → Yes, you <b>should</b>. / No, you <b>shouldn’t</b>.<br>Could you help me? → <b>Sure.</b> / <b>Sorry, I can’t.</b><br>부탁에는 Yes, I could보다 Sure.가 더 자연스러워요.'],
+  ['Chapter 6 전체를 한 줄로','조동사는 <b>뒤에 동사원형</b>, <b>-s 없음</b>, 아니라고 할 땐 <b>바로 뒤에 not</b>, 물어볼 땐 <b>맨 앞으로</b>. 이 네 가지가 전부예요.']
+ ],
+ tbls:[
+  {cap:'물음과 대답',h:['물음','Yes 대답','No 대답'],r:[
+   ['Should I ~?','Yes, you should.','No, you shouldn’t.'],
+   ['Could you ~?','Sure.','Sorry, I can’t.'],
+   ['Must I ~?','Yes, you must.','No, you don’t have to.']]},
+  {cap:'조동사 네 가지 쓰임 한눈에',h:['','짜임'],r:[
+   ['그렇다','주어 + 조동사 + 동사원형'],
+   ['아니다','주어 + 조동사 + not + 동사원형'],
+   ['묻는다','조동사 + 주어 + 동사원형 ~?']]}
+ ],
+ mis:[
+  ['Do I should pay in cash?','Should I pay in cash?','조동사는 혼자 맨 앞에 서요.'],
+  ['Should I to cancel the class?','Should I cancel the class?','조동사 뒤에는 to를 붙이지 않아요.'],
+  ['Should she practices every day?','Should she practice every day?','조동사 뒤는 동사원형이에요.'],
+  ['Should I practice more? Yes, you do.','Should I practice more? Yes, you should.','물어본 조동사로 답해요.']
+ ],
+ chk:[
+  ['“지도를 따라가는 게 좋을까?”를 영어로?','<b>Should I follow the map?</b>'],
+  ['Chapter 6를 한 줄로 말해 볼까요?','조동사 뒤는 동사원형, -s 없음, not은 바로 뒤, 물음은 맨 앞으로.']
+ ]
+},
+
+/* ---------- Chapter 7 전치사 ---------- */
+'ebs1-26':{
+ big:'<b>전치사</b>는 이름(명사) <b>앞에 놓여</b> 때나 자리를 알려 주는 말이에요.<br>우리말은 ‘3시<b>에</b>’처럼 <b>뒤</b>에 붙이는데, 영어는 ‘<b>at</b> 3 o’clock’처럼 <b>앞</b>에 놓아요. 순서가 반대라 처음엔 어색해요.<br>이번 단원은 <b>때</b>를 말하는 전치사 at · on · in이에요.',
+ steps:[
+  ['크기로 기억하면 쉬워요','<b>at</b> — 콕 집는 <b>한 점</b> (시각)<br><b>on</b> — <b>하루</b> (요일·날짜)<br><b>in</b> — <b>넓은 덩어리</b> (달·계절·해)<br>at → on → in 순서로 점점 커져요.'],
+  ['at + 시각','at 7 o’clock · at noon(정오) · at night(밤에)<br>We meet <b>at</b> 3 o’clock.'],
+  ['on + 요일·날짜','on Monday · on May 5th · on my birthday<br>The match is <b>on</b> Saturday.'],
+  ['in + 달·계절·해, 그리고 아침·오후·저녁','in May · in summer · in 2026<br>in the morning · in the afternoon · in the evening<br>I stretch <b>in</b> the morning.'],
+  ['딱 하나 외울 예외','아침·오후·저녁은 in인데, <b>밤만 at night</b>이에요.<br>in the morning (○) / on the morning (×)<br>at night (○) / in the night (잘 안 써요)'],
+  ['before와 after','<b>before</b> ~ 전에 · <b>after</b> ~ 후에<br>I wash my hands <b>before</b> dinner. · We eat snacks <b>after</b> lunch.']
+ ],
+ tbls:[
+  {cap:'때를 말하는 전치사',h:['전치사','무엇 앞에','보기'],r:[
+   ['at','시각·특정한 때','at 3 o’clock · at noon · at night'],
+   ['on','요일·날짜','on Monday · on May 5th'],
+   ['in','달·계절·해·때의 덩어리','in May · in summer · in the morning'],
+   ['before / after','~ 전/후','before dinner · after lunch']]}
+ ],
+ mis:[
+  ['I stretch on the morning.','I stretch in the morning.','아침·오후·저녁은 in이에요.'],
+  ['The match is in Saturday.','The match is on Saturday.','요일은 on이에요.'],
+  ['We meet on 3 o’clock.','We meet at 3 o’clock.','시각은 콕 집는 한 점이라 at이에요.'],
+  ['The stars are bright in night.','The stars are bright at night.','밤만 at night으로 외워 둬요.']
+ ],
+ chk:[
+  ['“내 생일은 5월이야.”는 in일까요 on일까요?','<b>in May</b>예요. 달은 넓은 덩어리라서 in이에요.'],
+  ['“내 생일에”는요?','<b>on</b> my birthday — 날짜(하루)니까 on이에요.']
+ ]
+},
+
+'ebs1-27':{
+ big:'이번에는 <b>어디에 있는지</b>를 알려 주는 전치사예요.<br>그림을 그리듯 머릿속에 자리를 떠올리면 쉬워요. 상자 <b>안</b>인지, <b>위</b>인지, <b>아래</b>인지, <b>옆</b>인지.',
+ steps:[
+  ['먼저 세 가지만','<b>in</b> — ~ 안에 (둘러싸여 있어요) · The coin is <b>in</b> my pocket.<br><b>on</b> — ~ 위에 (<b>붙어</b> 있어요) · The bag is <b>on</b> the floor.<br><b>under</b> — ~ 아래에 · The cat is <b>under</b> the table.'],
+  ['on은 ‘위’가 아니라 ‘붙어 있음’','벽에 걸린 그림도 <b>on</b>이에요. 위가 아니라 옆면인데도요.<br>A picture hangs <b>on</b> the wall.<br>‘닿아 있다’로 생각하면 틀리지 않아요.'],
+  ['둘레를 말하는 말','<b>next to</b> ~ 옆에 · <b>behind</b> ~ 뒤에 · <b>in front of</b> ~ 앞에<br>세 낱말을 <b>통째로</b> 외워요. next만 쓰거나 in front만 쓰면 틀려요.'],
+  ['between A and B','A와 B <b>사이에</b>. 꼭 <b>and</b>와 짝이에요.<br>The bank is <b>between</b> the park <b>and</b> the school.'],
+  ['at은 ‘그 지점에서’','건물이나 장소를 하나의 점처럼 말할 때 써요.<br>We play basketball <b>at</b> the gym. · <b>at</b> school · <b>at</b> home']
+ ],
+ tbls:[
+  {cap:'자리를 말하는 전치사',h:['전치사','뜻','보기'],r:[
+   ['in','~ 안에','A shell is <b>in</b> the box.'],
+   ['on','~에 붙어서','A picture hangs <b>on</b> the wall.'],
+   ['under','~ 아래에','The cat is <b>under</b> the table.'],
+   ['next to','~ 옆에','My house is <b>next to</b> the library.'],
+   ['behind','~ 뒤에','The tree is <b>behind</b> the house.'],
+   ['in front of','~ 앞에','He is <b>in front of</b> the door.'],
+   ['between A and B','A와 B 사이에','<b>between</b> the park <b>and</b> the school'],
+   ['at','~에서 (지점)','<b>at</b> the gym · <b>at</b> school']]}
+ ],
+ mis:[
+  ['My house is next the library.','My house is next to the library.','next to는 두 낱말을 통째로 써요.'],
+  ['He is in front the door.','He is in front of the door.','in front of는 세 낱말이 한 묶음이에요.'],
+  ['The bank is between the park the school.','The bank is between the park and the school.','between은 반드시 and와 짝이에요.'],
+  ['A picture hangs in the wall.','A picture hangs on the wall.','벽에 <b>붙어</b> 있으니 on이에요.']
+ ],
+ chk:[
+  ['“우리는 체육관에서 농구를 해.”는?','<b>We play basketball at the gym.</b> — 장소를 한 점처럼 말하니 at이에요.'],
+  ['on은 ‘위’라고만 외우면 왜 위험해요?','벽에 걸린 그림처럼 <b>붙어 있기만</b> 해도 on을 쓰거든요.']
+ ]
+},
+
+'ebs1-28':{
+ big:'1권의 <b>마지막 단원</b>이에요! 이번에는 <b>움직이는 방향</b>을 알려 주는 전치사예요.<br>Unit 27의 전치사는 <b>가만히 있는 자리</b>를 말했지만, 이번 것들은 <b>움직임</b>이 있어요.<br>The cat is <b>in</b> the box. (가만히 있음) / The cat goes <b>into</b> the box. (들어감)',
+ steps:[
+  ['위아래로 움직여요','<b>up</b> 위로 · <b>down</b> 아래로<br>He goes <b>up</b> the stairs. · The ball rolls <b>down</b> the hill.'],
+  ['안팎으로 움직여요','<b>into</b> ~ 안으로 · <b>out of</b> ~ 밖으로<br>The bear goes <b>into</b> the cave. · The bats fly <b>out of</b> the cave.'],
+  ['in과 into의 차이','<b>in</b> = 안에 있다 (멈춤) / <b>into</b> = 안으로 들어간다 (움직임)<br>움직이는 문장에는 into를 써요.<br>I pour milk <b>into</b> the cup. (붓는 움직임)'],
+  ['out of는 of를 빼면 안 돼요','out <b>of</b> the cave (○) / out the cave (×)<br>in front of처럼 <b>통째로</b> 외우는 말이에요.'],
+  ['가로질러·따라서','<b>across</b> ~을 가로질러 (건너서) · <b>along</b> ~을 따라 (나란히)<br>They walk <b>across</b> the bridge. (다리를 건너요)<br>We walk <b>along</b> the stream. (개울을 따라가요)'],
+  ['어디로·어디에서','<b>to</b> ~으로 (가는 곳) · <b>from</b> ~에서 (온 곳)<br>I walk <b>to</b> school. · This letter is <b>from</b> my grandma.']
+ ],
+ tbls:[
+  {cap:'방향을 말하는 전치사',h:['전치사','뜻','보기'],r:[
+   ['up / down','위로 / 아래로','go <b>up</b> the stairs'],
+   ['into','~ 안으로','go <b>into</b> the cave'],
+   ['out of','~ 밖으로','fly <b>out of</b> the cave'],
+   ['across','~을 가로질러','walk <b>across</b> the bridge'],
+   ['along','~을 따라','walk <b>along</b> the stream'],
+   ['to / from','~으로 / ~에서','walk <b>to</b> school · <b>from</b> my grandma']]},
+  {cap:'멈춤과 움직임',h:['가만히 (Unit 27)','움직임 (Unit 28)'],r:[
+   ['The cat is <b>in</b> the box.','The cat goes <b>into</b> the box.'],
+   ['He is <b>at</b> school.','He walks <b>to</b> school.']]}
+ ],
+ mis:[
+  ['The bats fly out the cave.','The bats fly out of the cave.','out of는 of까지 붙여서 통째로 써요.'],
+  ['I pour milk in the cup.','I pour milk into the cup.','붓는 움직임이라서 into예요.'],
+  ['We walk into the stream.','We walk along the stream.','개울을 <b>따라</b> 걷는 거니까 along이에요.'],
+  ['They walk into the bridge.','They walk across the bridge.','다리를 <b>건너</b>가는 거니까 across예요.']
+ ],
+ chk:[
+  ['in과 into는 무엇이 달라요?','<b>in</b>은 안에 있는 것(멈춤), <b>into</b>는 안으로 들어가는 것(움직임)이에요.'],
+  ['1권을 다 배웠어요! 가장 기억에 남는 규칙은 무엇인가요?','be동사와 일반동사를 같이 쓰지 않는 것, 조동사 뒤는 동사원형인 것 — 이 둘만 지켜도 문장이 많이 바르게 돼요. 2권에서 또 만나요!']
  ]
 }
 
@@ -19816,6 +20132,30 @@ setTimeout(function () {
     if (n) { try { if (typeof VIEW !== "undefined" && (VIEW === "start" || VIEW === "home")) start(CURSUBJ); } catch (e) {} }
   } catch (e) {}
 }, 1400);
+</script>
+<script>
+/* RESFIX 2026-12-02: 자료가 다 올라온 뒤 저장된 화면을 다시 한 번 열어요.
+   영어 문법처럼 파일 뒤쪽에서 만들어지는 과목은 첫 되살리기 때 아직 없어서,
+   같은 번호를 가진 다른 과목의 단원이 열렸어요. */
+(function () {
+  var o = null; try { o = window.__viewSaved; } catch (e) {}
+  if (!o || !o.v || o.v === 'start' || o.g == null) return;
+  if (['grade','home','quiz','resume','game','unit','lesson','gram','say','wrap'].indexOf(o.v) < 0) return;
+  var done = 0;
+  function fix() {
+    if (done) return;
+    try {
+      var G = GRADES[o.g]; if (!G || !G.units || !G.units.length) return;
+      if (+GRADE === +o.g && UNITS === G.units) { done = 1; return; }   /* 이미 바르게 열렸어요 */
+      if (!G.units[+o.a] && o.v !== 'grade' && o.v !== 'home') return;
+      done = 1;
+      try { sessionStorage.setItem('e3-view', JSON.stringify(o)); } catch (e) {}
+      restoreView();
+    } catch (e) {}
+  }
+  addEventListener('load', function () { setTimeout(fix, 0); });
+  setTimeout(fix, 300); setTimeout(fix, 1200); setTimeout(fix, 2500);
+})();
 </script>
 </body>
 </html>
