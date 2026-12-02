@@ -20632,5 +20632,93 @@ setTimeout(function () {
 })();
 </script>
 <!-- ===== 영어 목소리 알림 (2026-12-02) 끝 ===== -->
+<!-- ===== 소리가 안 날 때 알림 (2026-12-02) 시작 ===== -->
+<script>
+/* ===== SNDHELP 2026-12-02: 소리가 통째로 안 나면 앱이 먼저 알려 줘요 =====
+   안드로이드 크롬은 가끔 소리 장치가 멈춰서 말소리도 효과음도 전부 안 나와요.
+   크롬을 완전히 닫았다 다시 열면 돌아오는데, 아이는 그걸 알 수 없어서 그냥 조용한 채로 공부해요.
+   (11월 9일에도 같은 일이 있었고 크롬을 닫았다 열어서 돌아왔어요)
+
+   여기서 하는 일
+   · 소리 단추를 눌렀는데 2.5초가 지나도 말이 시작되지 않으면 '안 났다'고 세요
+   · 소리 장치가 가짜이거나 잠든 채로 깨어나지 않으면 '안 났다'고 세요
+   · 두 번 잇따라 그러면 띠를 띄워요 (한 번은 그냥 느린 걸 수 있어서 두 번부터예요)
+   · 소리가 한 번이라도 나면 세던 것을 지우고 띠도 사라져요
+
+   조심한 것
+   · 원래 소리 코드는 손대지 않아요. speechSynthesis.speak은 감싸기만 하고 반드시 그대로 불러요
+   · 앱이 붙여 둔 onstart는 지우지 않고 이어서 불러요
+   · 화면이 가려져 있을 때나 아직 아무것도 누르지 않았을 때는 세지 않아요 */
+(function () {
+  if (typeof speechSynthesis === 'undefined') return;
+  var tapped = false, bad = 0, shown = false, BOX = null;
+  try { ['pointerdown', 'touchstart', 'mousedown', 'keydown', 'click'].forEach(function (t) {
+    document.addEventListener(t, function () { tapped = true; }, true); }); } catch (e) {}
+
+  var css = document.createElement('style');
+  css.textContent = '.sndbar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:99999;'
+    + 'background:#1B2750;color:#fff;border-radius:16px;padding:12px 14px;line-height:1.6;box-shadow:0 8px 22px rgba(0,0,0,.3);font-size:.95rem}'
+    + '.sndbar b{color:#FFD43B}'
+    + '.sndbar ol{margin:8px 0 0;padding-left:20px}.sndbar li{margin:3px 0}'
+    + '.sndbar .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}'
+    + '.sndbar button{font:inherit;font-weight:800;border:0;border-radius:12px;padding:9px 14px;cursor:pointer}'
+    + '.sndbar .try{background:#FFD43B;color:#4A3800}.sndbar .cl{background:#3A4670;color:#fff}';
+  document.head.appendChild(css);
+
+  function hide() { try { if (BOX) BOX.remove(); } catch (e) {} BOX = null; shown = false; }
+  function show() {
+    if (shown) return; shown = true;
+    try {
+      BOX = document.createElement('div'); BOX.className = 'sndbar'; BOX.setAttribute('role', 'status');
+      BOX.innerHTML = '<div>🔈 <b>소리가 안 나와요.</b> 폰은 멀쩡해요. 크롬을 완전히 닫았다 다시 열면 돌아와요.</div>'
+        + '<ol><li>화면 아래 네모(최근 앱) 단추를 눌러요</li>'
+        + '<li>크롬 카드를 위로 올려서 끝내요</li>'
+        + '<li>크롬을 다시 열고 공부방으로 와요</li></ol>'
+        + '<div style="margin-top:8px;opacity:.85">폰 옆의 소리 크기(미디어 음량)도 한 번 올려 봐요.</div>'
+        + '<div class="row"><button type="button" class="try">🔊 다시 해 보기</button><button type="button" class="cl">닫기</button></div>';
+      BOX.querySelector('.cl').onclick = hide;
+      BOX.querySelector('.try').onclick = function () {
+        bad = 0; hide();
+        try { if (typeof say === 'function') say('소리가 잘 나나요?'); } catch (e) {}
+      };
+      document.body.appendChild(BOX);
+    } catch (e) { shown = false; }
+  }
+  function good() { bad = 0; hide(); }
+  function fail() { if (!tapped || document.hidden) return; bad++; if (bad >= 2) show(); }
+
+  /* 말소리: 시작되는지 지켜봐요 (원래 동작은 그대로 둬요) */
+  try {
+    var _speak = speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.speak = function (u) {
+      try {
+        var started = false, was = u.onstart;
+        u.onstart = function (e) { started = true; good(); if (was) { try { was.call(this, e); } catch (x) {} } };
+        setTimeout(function () { try { if (!started && !speechSynthesis.speaking) fail(); } catch (x) {} }, 2500);
+      } catch (e) {}
+      return _speak(u);
+    };
+  } catch (e) {}
+
+  /* 효과음: 소리 장치가 가짜이거나 잠든 채로 안 깨면 '안 났다'고 세요 */
+  function ctxCheck() {
+    try {
+      /* 소리 장치를 하나만 쓰도록 한 안전망(MGAUDIO)이 있을 때만 봐요.
+         없으면 여기서 장치를 새로 만들게 되어 도리어 소리를 망가뜨려요. */
+      if (!window.__mgwake) return;
+      var A = window.AudioContext || window.webkitAudioContext; if (!A) return;
+      var c = new A();
+      if (c && c.__quiet) return fail();
+      if (c && c.state === 'suspended') {
+        try { c.resume(); } catch (e) {}
+        setTimeout(function () { try { if (c.state === 'suspended') fail(); else good(); } catch (x) {} }, 900);
+      }
+    } catch (e) { fail(); }
+  }
+  try { document.addEventListener('click', function () { if (tapped) setTimeout(ctxCheck, 300); }, true); } catch (e) {}
+  window.__sndhelp = { show: show, hide: hide, fail: fail, good: good, state: function () { return { bad: bad, shown: shown }; } };
+})();
+</script>
+<!-- ===== 소리가 안 날 때 알림 (2026-12-02) 끝 ===== -->
 </body>
 </html>
