@@ -12193,6 +12193,11 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
 (function(){
   const COL='#C2410C';
   const SCHOOL=[
+    /* ===== 해율음악학원 12~1월 일정 (2026-12-03) ===== */
+    {id:'haeyul-pixel-2026', date:'2026-12-02', cat:'학원', icon:'🧩', title:'겨울 픽셀아트 이론 특강', place:'해율음악학원',
+     note:'작은 네모(픽셀)를 하나씩 채워서 그림을 만드는 법을 배우는 특강이었어요.'},
+    {id:'haeyul-xmas-2026', date:'2026-12-22', cat:'학원', icon:'🎄', remind:1, title:'맛있는 크리스마스 파티', place:'해율음악학원',
+     note:'학원에서 크리스마스 파티를 해요! 친구들과 함께 맛있는 것을 나누어 먹어요. 🎅'},
     {id:'wee-happy-2026', date:'2026-11-18', also:'2026-11-20', range:['2026-11-16','2026-11-20'], cat:'행사', icon:'🍬', remind:1, detail:'happy', act:'행복 영수증·2행시 미리 쓰기',
      title:'Wee클래스 행복 주간', sub:'행복 계산 완료! 달콤함은 덤!!', place:'Wee클래스', time:'점심시간 · 하교 시간', who:'학년별 선착순 100명',
      note:'3학년은 11월 18일(수)에 가요. 그날 못 가면 11월 20일(금) ‘미참여자’ 날에 갈 수 있어요.'},
@@ -12215,7 +12220,7 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
      title:'(R)주사 4차', sub:'R = 오른쪽',
      note:'한 달에 한 번 맞는 주사, 이번이 4번째예요. 이번에는 오른쪽(R)에 맞아요. 따끔해도 금방 지나가요. 지금까지 세 번 잘 해낸 채이, 이번에도 씩씩하게! 💪'}
   ];
-  const CATC={'행사':'#C2410C','학사':'#2C6E8C','방학':'#2E8B57','체험':'#7A3E6A','시험':'#B7791F','준비':'#5B5BD6','공연':'#8E44AD','병원':'#0F8B8D'};
+  const CATC={'행사':'#C2410C','학사':'#2C6E8C','방학':'#2E8B57','체험':'#7A3E6A','시험':'#B7791F','준비':'#5B5BD6','공연':'#8E44AD','병원':'#0F8B8D','학원':'#B45309'};
   const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
   const today=()=>dk(new Date());
   const pd=s=>new Date(+s.slice(0,4),+s.slice(5,7)-1,+s.slice(8,10));
