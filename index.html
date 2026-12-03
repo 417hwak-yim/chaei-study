@@ -9752,8 +9752,13 @@ const todayN=()=>{ const n=new Date(), i=Math.max(0,Math.round((new Date(n.getFu
   if(!base){ const E=NEWS.filter(v=>!NTIL[v.id]); base=E[i%E.length]||NEWS[0]; }
   /* NEWSLOCK 2026-11-23: 오늘 이슈는 하루 동안 그대로예요. 읽으면 ✅ 읽음으로 남고, 새 이슈는 내일 나와요 */
   const pk2=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');
-  /* 오늘 걸어 둔 글이 이미 읽은 주제라면 잠금을 풀고 다시 골라요 (NDUP) */
-  try{ const L=STATE.newsDay; if(L&&L.d===pk2){ const f=NEWS.find(x=>x.id===L.id); if(f&&!NREAD(NREADSET(),f)) return f; } }catch(e){}
+  /* NDUPFIX 2026-12-03: 어제(12-02) 넣은 겹침 방지가 이 잠금을 너무 세게 풀었어요.
+     오늘 글을 읽고 나면 그 글이 '읽은 주제'가 되어 잠금이 풀리고, 다른 글로 바뀌어 버렸어요.
+     그래서 다 읽어도 ✅ 읽음이 안 남았어요 — 11월 23일 NEWSLOCK이 막으려던 바로 그 일이에요.
+     이제는 내가 직접 읽은 글이면 그대로 두고(✅ 읽음으로 보여요),
+     '다른 글로 이미 읽은 주제'일 때만 건너뛰어요. */
+  try{ const L=STATE.newsDay; if(L&&L.d===pk2){ const f=NEWS.find(x=>x.id===L.id), R=NREADSET();
+    if(f&&(R[f.id]||!NREAD(R,f))) return f; } }catch(e){}
   let out=base;
   try{ const R=NREADSET();
     if(base&&NREAD(R,base)){ let got=null;
