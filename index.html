@@ -1891,7 +1891,7 @@ const V1=[
 "Pengsoo Wants New Shoes|옷|👟|wear=입다, 쓰다, 신다/cap=야구 모자=🧢/hat=모자=👒/coat=외투=🧥/pants=바지=👖/shoes=신발=👟/skirt=치마/socks=양말=🧦/T-shirt=티셔츠=👕/expensive=비싼=💎|I want new [shoes].=나는 새 신발을 원해./Put on your [coat].=외투를 입어./I [wear] a cap.=나는 모자를 써./These [socks] are warm.=이 양말은 따뜻해./It is too [expensive].=그것은 너무 비싸.",
 "Welcome to My House|집 안의 물건|🏠|cup=컵=☕/dish=접시=🍽️/fork=포크=🍴/spoon=숟가락=🥄/album=앨범, 사진첩/brush=붓, 솔=🖌️/clock=시계=🕰️/watch=손목시계=⌚/mirror=거울=🪞/thing=물건, 것|Look in the [mirror].=거울을 봐./I eat with a [spoon].=나는 숟가락으로 먹어./The [clock] is on the wall.=시계가 벽에 있어./This is my new [watch].=이것은 내 새 손목시계야./Wash the [dishes], please.=설거지를 해 주세요.",
 "Where Are Pengsoo's Things?|위치를 나타내는 낱말|📍|here=여기에/there=거기에/where=어디에/in=~ 안에/on=~ 위에/under=~ 아래에/behind=~ 뒤에/between=~ 사이에/next to=~ 옆에/in front of=~ 앞에|[Where] is my bag?=내 가방은 어디에 있니?/It's [on] the desk.=그것은 책상 위에 있어./The cat is [under] the chair.=고양이가 의자 아래에 있어./The ball is [in] the box.=공이 상자 안에 있어./Come [here], please.=여기로 와 주세요.",
-"It's Time for Breakfast|음식과 끼니|🍚|eat=먹다=🍽️/rice=밥, 쌀=🍚/bread=빵=🍞/salad=샐러드=🥗/steak=스테이크=🥩/cheese=치즈=🧀/breakfast=아침 식사=🍳/lunch=점심 식사=🍱/dinner=저녁 식사=🍲/delicious=맛있는=😋|It's time for [breakfast].=아침 먹을 시간이야./I [eat] rice every day.=나는 매일 밥을 먹어./This [bread] is delicious.=이 빵은 맛있어./What's for [lunch]?=점심은 뭐예요?/I like [cheese].=나는 치즈를 좋아해.",
+"It's Time for Breakfast|음식과 끼니|🍚|eat=먹다=😋/rice=밥, 쌀=🍚/bread=빵=🍞/salad=샐러드=🥗/steak=스테이크=🥩/cheese=치즈=🧀/breakfast=아침 식사=🍳/lunch=점심 식사=🍱/dinner=저녁 식사=🍲/delicious=맛있는=😍|It's time for [breakfast].=아침 먹을 시간이야./I [eat] rice every day.=나는 매일 밥을 먹어./This [bread] is delicious.=이 빵은 맛있어./What's for [lunch]?=점심은 뭐예요?/I like [cheese].=나는 치즈를 좋아해.",
 "What's Your Favorite Drink?|마실 것|🥤|drink=마시다=🥤/hot=뜨거운=🔥/cold=차가운=🧊/tea=차=🍵/milk=우유=🥛/water=물=💧/juice=주스=🧃/coffee=커피=☕/thirsty=목마른/coin=동전=🪙|I'm very [thirsty].=나는 목이 아주 말라./I [drink] milk every morning.=나는 매일 아침 우유를 마셔./The tea is [hot].=차가 뜨거워./Can I have some [water]?=물 좀 마셔도 될까요?/I like orange [juice].=나는 오렌지주스를 좋아해.",
 "Look at the Sky!|자연|🌈|nature=자연=🌳/sky=하늘=🌌/star=별=⭐/sun=해=☀️/moon=달=🌙/river=강/cloud=구름=☁️/mountain=산=⛰️/rainbow=무지개=🌈/look at=~을 보다=👀|[Look at] the sky!=하늘을 봐!/The [sun] is hot.=해는 뜨거워./I can see a [rainbow].=무지개가 보여./The [moon] is bright tonight.=오늘 밤은 달이 밝아./Let's climb the [mountain].=산에 오르자.",
 "I Have Five Classes|과목|📚|class=수업, 반=🏫/art=미술=🎨/P.E.=체육=⚽/math=수학=➗/science=과학=🔬/music=음악=🎵/history=역사=🏛️/Korean=국어, 한국어=📗/English=영어=🔤/interesting=재미있는, 흥미로운|I have five [classes] today.=나는 오늘 수업이 다섯 개 있어./My favorite subject is [math].=내가 가장 좋아하는 과목은 수학이야./[Science] is interesting.=과학은 재미있어./I like [music] class.=나는 음악 수업을 좋아해./We study [English] at school.=우리는 학교에서 영어를 공부해.",
@@ -7663,10 +7663,10 @@ function lessonIntro(u,l){
     h+='</div><div class="tip"><b>이 단원 쓰기 비밀</b> '+u.tip3+'</div>';
   }else{
     h+='<p class="lead">'+KID.name+'가 하고 싶은 놀이를 골라요. 놀이 '+gameKinds(u).length+'개 가운데 <b>'+gameNeed(u)+'개 이상</b>을 끝내면 도장이 찍혀요. (놀이마다 절반 넘게 맞히면 끝낸 거예요. 지금 '+gameDone(u).length+'개 끝냄)'+(gameReq(u).length?'<br>⭐ <b>'+gameReq(u).map(k=>GREQN[k]).join('</b>, <b>')+'</b>는 꼭 해야 하는 필수 놀이예요.':'')+'</p><div class="games">'
-     +(u.kq?'<button hidden>':'<button class="game" data-go="game:'+i+':mem">')+'<span class="pic">🃏</span><b>짝 맞추기</b><span>그림 카드와 낱말 카드를 짝지어요</span></button>'
+     +(u.kq||u.nopicgame?'<button hidden>':'<button class="game" data-go="game:'+i+':mem">')+'<span class="pic">🃏</span><b>짝 맞추기</b><span>그림 카드와 낱말 카드를 짝지어요</span></button>'
      +(!hasMix(u)?'<button hidden>':'<button class="game'+(gameReq(u).indexOf('mix')>=0?' greq':'')+'" data-go="game:'+i+':mix">')+'<span class="pic">🔤</span><b>글자 섞기</b><span>'+(isEnU(u)?'배운 낱말 '+mixWords(u).length+'개의 철자를 모두 맞혀요':'뒤섞인 글자를 바르게 놓아요')+'</span></button>'
      +(hasOrd(u)?'<button class="game greq" data-go="game:'+i+':ord"><span class="pic">🧩</span><b>문장 순서 정하기</b><span>낱말을 순서대로 놓아 문장을 만들어요</span></button>':'')
-     +'<button class="game" data-go="game:'+i+':ox"><span class="pic">⏱️</span><b>빨리 OX</b><span>그림과 낱말이 맞는지 빠르게 골라요</span></button>'+GAMES(u).map(g=>'<button class="game" data-go="game:'+i+':'+g[0]+'"><span class="pic">'+g[1]+'</span><b>'+g[2]+'</b><span>'+g[3]+'</span></button>').join('')+'</div>';
+     +(u.nopicgame?'<button hidden>':'<button class="game" data-go="game:'+i+':ox">')+'<span class="pic">⏱️</span><b>빨리 OX</b><span>그림과 낱말이 맞는지 빠르게 골라요</span></button>'+GAMES(u).map(g=>'<button class="game" data-go="game:'+i+':'+g[0]+'"><span class="pic">'+g[1]+'</span><b>'+g[2]+'</b><span>'+g[3]+'</span></button>').join('')+'</div>';
   }
   const rz=resumeInfo(), canRes=rz&&rz.u===u&&rz.r.l===l&&rz.r.i>0&&rz.r.i<rz.r.qs.length;
   /* 한자 익히기 차시는 마지막 글자까지 본 다음에 퀴즈가 나와요 (이미 끝낸 차시나 풀던 퀴즈가 있으면 바로 보여요) */
@@ -7894,7 +7894,7 @@ function hasOrd(u){ if(!isEnU(u)||ordSents(u).length<3) return false; const s=GS
 function gameReq(u){ return isEnU(u)?(hasMix(u)?['mix']:[]).concat(hasOrd(u)?['ord']:[]):[]; }
 function gameReqLeft(u){ const d=gameDone(u); return gameReq(u).filter(k=>d.indexOf(k)<0); }
 const GREQN={mix:'글자 섞기',ord:'문장 순서 정하기'};
-function gameKinds(u){ return (u.kq?[]:['mem']).concat(hasMix(u)?['mix']:[],hasOrd(u)?['ord']:[],['ox'],GAMES(u).map(g=>g[0])); }
+function gameKinds(u){ return ((u.kq||u.nopicgame)?[]:['mem']).concat(hasMix(u)?['mix']:[],hasOrd(u)?['ord']:[],(u.nopicgame?[]:['ox']),GAMES(u).map(g=>g[0])); }
 function gameDone(u){ return ((STATE.gdone||{})[u.id])||[]; }
 /* ENGGAME 2026-11-30: 영어 계열(영어·영어 단어·영어독해·영어듣기·영어 문법)은 하루 다섯 차시라서
    놀이까지 서너 개를 끝내야 도장이 찍히는 건 과했어요. 꼭 해야 하는 놀이(글자 섞기·문장 순서 정하기)를
@@ -18818,6 +18818,58 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
     (u.words||[]).forEach(function(w){ if(L.indexOf(w.en)>=0){ delete w.p; w.nopic=1; } }); }); });
 }catch(e){} })();
 </script>
+<script id="picone">
+/* ===== PICONE 2026-12-06: 한 그림은 한 뜻만 =====
+   한 그림이 앱 전체에서 여러 뜻으로 쓰이면(📖 책·공부하다·과목·이야기…) 아이가 뭐라고 불러야 할지 모르게 돼요.
+   그래서 가장 그 그림다운 낱말 하나만 그림을 갖고, 나머지는 뜻(한글)으로 보여 줘요.
+   · 뜻이 겹치는 낱말(숙제·숙제하다, 캠핑·캠핑하러 가다)은 한 패로 봐서 같이 그림을 가져요.
+   · MIN 을 낮추면 더 넓게 적용돼요. 지금은 '서로 다른 뜻 네 가지 이상'인 그림부터.
+   · WIN 은 손으로 정한 주인이에요. 기계가 엉뚱한 낱말을 고른 그림만 여기에 적어요(그림=영어 낱말).
+   점검은 주소 끝에 ?picchk=1 */
+(function(){ try{
+  if(typeof GRADES==='undefined') return;
+  var MIN=4;
+  var WIN={"🛏":"bed","💡":"lamp"};   /* 기계가 엉뙡한 낱말을 골라서 손으로 정함: 🛏 침대, 💡 등 */
+  try{ var m=/[?&]picone=(\d+)/.exec(location.search); if(m) MIN=+m[1]; }catch(e){}
+  var nm=function(s){ return String(s||'').replace(/️/g,''); };
+  var key=function(s){ return String(s||'').replace(/[\s()~,.]/g,''); };
+  var near=function(a,b){ var x=key(a),y=key(b); return !!x&&!!y&&(x===y||x.indexOf(y)>=0||y.indexOf(x)>=0); };
+  var nouny=function(w){ var en=String(w.en||''), ko=String(w.ko||'').trim();
+    return !/\s/.test(en) && !/(ed|ing)$/.test(en) && /[^다]$/.test(ko); };
+  var by={};
+  Object.keys(GRADES).forEach(function(g){ (GRADES[g].units||[]).forEach(function(u){ (u.words||[]).forEach(function(w){
+    if(!w.p||w.nopic) return; var k=nm(w.p); (by[k]=by[k]||[]).push(w); }); }); });
+  var log=[];
+  Object.keys(by).forEach(function(k){
+    var ws=by[k], fam=[];
+    ws.forEach(function(w){ var f=null;
+      for(var i=0;i<fam.length;i++){ if(fam[i].some(function(x){ return near(x.ko,w.ko); })){ f=fam[i]; break; } }
+      if(f) f.push(w); else fam.push([w]); });
+    if(fam.length<MIN) return;
+    var best=null;
+    if(WIN[k]) best=fam.filter(function(F){ return F.some(function(w){ return w.en===WIN[k]; }); })[0]||null;
+    if(!best){
+      var score=function(F){ var n=F.filter(nouny).length;
+        var L=Math.min.apply(null,F.map(function(w){ return String(w.ko||'').length; }));
+        return n*10000 + F.length*100 - L; };
+      best=fam[0]; fam.forEach(function(F){ if(score(F)>score(best)) best=F; });
+    }
+    log.push(k+' → '+best.map(function(w){ return w.en; }).join('/')+'  (뗌: '+fam.filter(function(F){ return F!==best; }).map(function(F){ return F.map(function(w){ return w.en+'('+w.ko+')'; }).join('/'); }).join(' , ')+')');
+    fam.forEach(function(F){ if(F===best) return; F.forEach(function(w){ delete w.p; w.nopic=1; }); });
+  });
+  window.__picone={MIN:MIN,log:log};
+}catch(e){} })();
+</script>
+<script id="picgameoff">
+/* ===== PICGAMEOFF 2026-12-06: 그림으로는 가릴 수 없는 단원은 그림 놀이를 빼요 =====
+   아래 단원들은 낱말이 다 책·시계·건물처럼 같은 모양이라 그림으로 가릴 수가 없어요.
+   짝 맞추기(그림↔낱말)와 빨리 OX(그림이 맞나)를 빼고, 글자 섞기 · 문장 순서 · 듣고 고르기 · 번개 낱말만 남겨요.
+   영어 단원은 놀이 2개만 끝내면 도장이 찍혀서 도장에는 지장이 없어요. */
+(function(){ try{
+  var OFF={'g5-routine':1,'v1-18':1,'v2-05':1,'v2-10':1,'v2-11':1,'ls1-1':1,'ls1-2':1};
+  Object.keys(GRADES).forEach(function(g){ (GRADES[g].units||[]).forEach(function(u){ if(OFF[u.id]) u.nopicgame=1; }); });
+}catch(e){} })();
+</script>
 <!-- ===== 채이의 그림 공방 (2026-11-04) 시작 ===== -->
 <style id="drw-css">
 /* 그림 공방: '잘 그리기'가 아니라 '자주, 즐겁게, 늘어나는 걸 보기'. 공부방 위에 따로 창으로 열려요 */
@@ -20924,7 +20976,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-06 (20)';
+const APPBUILD = '2026-12-06 (21)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -21105,5 +21157,182 @@ const APPBUILD = '2026-12-06 (20)';
   }catch(e){}
 })();
 </script>
+<!-- ===== 그림 점검기 (2026-12-06) 시작 ===== -->
+<script id="picchk">
+/* ===== 🔍 그림 점검기 =====
+   주소 끝에 ?picchk=1 을 붙이면 나와요. 아이 화면에는 절대 안 나와요.
+   새 단원·새 낱말을 넣은 뒤 한 번 돌려서 '그림이 그 낱말 하나를 가리키는지'를 눈으로 보고 넘어가요.
+   보는 것 세 가지:
+     ① 같은 그림  - 한 단원(또는 한 게임 모둠) 안에서 뜻이 다른 낱말이 같은 그림을 씀
+     ② 같은 무리  - 접시·건물·책·얼굴·옷·탈것처럼 생김새가 비슷한 무리가 둘 이상
+     ③ 혼자 못 가리킴 - 동사·여러 낱말·추상 낱말인데 그림이 붙어 있음 (eat 먹다, do my homework)
+   짝 맞추기·빨리 OX는 다른 단원 낱말을 섞어 쓰므로 '모둠(POOL)' 기준으로도 봐요. */
+(function(){
+ if(!/[?&]picchk=1/.test(location.search)) return;
+ if(typeof GRADES==='undefined') return;
+
+ /* 생김새가 비슷한 무리. 새로 겪은 것이 생기면 여기에 더해요. */
+ var GROUPS={
+  '그릇·음식':'🍱 🍽 🍲 🍚 🥣 🍛 🥘 🍜 🍳 🍝 🥫',
+  '건물':'🏫 🏢 🏬 🏥 🏦 🏣 🏠 🏘 🏪 🏛 🏤 🏨',
+  '책·종이':'📕 📗 📘 📙 📔 📓 📒 📚 📖 📄 📃 📝 🗒 📋 📰',
+  '시계':'⏰ ⌚ 🕐 ⏱ ⏲ 🕰 🕒 ⏳ 🕛',
+  '공':'⚽ 🏀 🏐 ⚾ 🎾 🏈 🥎',
+  '얼굴':'😋 🤤 😍 😊 😃 😄 🙂 😁 😢 😟 😫 🤩 😲 🤒 😠 😥 😭 🥲 😆',
+  '화면 기기':'📱 💻 📺 🖥 ⌨ 🖱',
+  '탈것':'🚌 🚍 🚙 🚗 🚕 🚐 🚲 🚄 🚅 🚈 🚃',
+  '필기구':'✏ 🖊 🖍 ✒ 🖋 🖌',
+  '가방·옷':'🎒 👜 💼 👝 👖 👕 👗 🧥 🩳 👚 🧣',
+  '자연':'🏝 🏖 🏕 ⛰ 🌊 🏞 🗻',
+  '돈':'💰 💵 💴 💶 💷 🪙',
+  '소리·음악':'🎵 🎶 🎼 🎧 🔊 📢'
+ };
+ var ABS=/(식사|과목|여행|시간|방법|생각|마음|기분|계절|나이|이름|장소|문제|가격|숙제|수업|차례|까닭|내용|약속)/;
+
+ var inG={}, nm=function(s){ return String(s||'').replace(/️/g,''); };
+ Object.keys(GROUPS).forEach(function(g){ GROUPS[g].split(' ').forEach(function(e){ inG[nm(e)]=g; }); });
+
+ var isVerb=function(w){ return /다$/.test(String(w.ko||'').trim()); };
+ var isPhrase=function(w){ return /\s/.test(String(w.en||'').trim()); };
+ var isAbs=function(w){ return ABS.test(String(w.ko||'')); };
+ /* 얼굴 그림은 감정을 말하는 낱말에만 써요. eat 먹다=😋, hungry 배고픈=😋 같은 게 문제였어요.
+ 동작을 사람이 보여 주는 그림(run 🏃, dance 💃)은 동사라도 좋은 그림이라 빼요. 물건 그림이 붙은 동사만 봐요 */
+ var lone=function(w){ var k=nm(w.p);
+   if(inG[k]==='얼굴') return '얼굴 그림';
+   if(isAbs(w)) return '추상 낱말';
+   /* 여러 낱말(ride a bike 🚲, chicken sandwich 🥪)은 그림이 잘 맞아서 2026-12-06에 검사에서 뺐어요 */
+   if(isVerb(w)&&inG[k]) return '동사인데 물건 그림';
+   return ''; };
+
+ /* 한 묶음(단원이나 모둠) 안을 봐요 */
+ function check(ws){
+  var same={}, grp={}, out={same:[],grp:[],lone:[]};
+  ws.forEach(function(w){
+   if(!w.p||w.nopic) return;
+   var k=nm(w.p);
+   (same[k]=same[k]||[]).push(w);
+   var g=inG[k]; if(g) (grp[g]=grp[g]||[]).push(w);
+   var L=lone(w); if(L) out.lone.push({w:w,why:L});
+  });
+  Object.keys(same).forEach(function(k){
+   var L=same[k]; if(L.length<2) return;
+   var kos={}; L.forEach(function(w){ kos[w.ko]=1; });
+   if(Object.keys(kos).length>1) out.same.push({p:k,ws:L});
+  });
+  Object.keys(grp).forEach(function(g){ if(grp[g].length>1) out.grp.push({g:g,ws:grp[g]}); });
+  return out;
+ }
+
+ var esc2=function(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); };
+ var nameOf=function(w){ return esc2(w.en||w.ko)+'('+esc2(w.ko)+')'; };
+
+ /* 모든 단원을 모아요. UNITS 를 잠깐 바꿔 쓰고 끝나면 되돌려 놔요 (아이 설정은 안 건드려요) */
+ function gather(){
+  var keep=(typeof UNITS!=='undefined')?UNITS:null, rows=[];
+  Object.keys(GRADES).forEach(function(g){
+   var us=(GRADES[g]||{}).units||[]; if(!us.length) return;
+   try{ UNITS=us; }catch(e){}
+   us.forEach(function(u){
+    var ws=(u.words||[]).filter(function(w){ return w.p&&!w.nopic; });
+    if(!ws.length) return;
+    var pool=null; try{ pool=POOL(u); }catch(e){}
+    rows.push({ g:g, u:u, ws:(u.words||[]), unit:check(u.words||[]), pool:pool?check(pool):null, poolN:pool?pool.length:0 });
+   });
+  });
+  try{ if(keep) UNITS=keep; }catch(e){}
+  return rows;
+ }
+
+ function warnCount(r){
+  var n=r.unit.same.length+r.unit.grp.length+r.unit.lone.length;
+  if(r.pool) n+=r.pool.same.length;
+  return n;
+ }
+
+ function cardRow(ws){
+  return '<div class="pckgrid">'+ws.map(function(w){
+   var f='';
+   try{ f=(w.p&&!w.nopic)?pic(w):'<span class="pckof">'+esc2(w.ko)+'</span>'; }catch(e){ f=esc2(w.p||''); }
+   return '<div class="pckcell"><div class="mcard" style="--u:#fff">'+f+'</div><small>'+esc2(w.en||'')+'</small></div>';
+  }).join('')+'</div>';
+ }
+
+ /* 한 그림이 여러 뜻으로 쓰이면(🤒 감기·아픈·열) 아이가 뭐라고 불러야 할지 모르게 돼요.
+    게임 모둠은 PICPOOL이 막아 두었지만, 뜻이 흐려지지 않았는지 여기서 봐요 */
+ function crossUse(rows){
+  var m={}, out=[];
+  rows.forEach(function(r){ (r.u.words||[]).forEach(function(w){ if(!w.p||w.nopic) return; var k=nm(w.p); (m[k]=m[k]||{})[String(w.ko)]=1; }); });
+  Object.keys(m).forEach(function(k){ var kos=Object.keys(m[k]);
+   if(kos.length<2) return;
+   var key=function(s){ return s.replace(/[\s()~,.]/g,''); };
+   var same=kos.every(function(a){ return kos.every(function(b){ var x=key(a),y=key(b); return x===y||x.indexOf(y)>=0||y.indexOf(x)>=0; }); });
+   if(!same) out.push({p:k,kos:kos}); });
+  return out; }
+ function render(rows,onlyBad){
+  var cross=crossUse(rows);
+  var bad=rows.filter(function(r){ return warnCount(r)>0; });
+  var show=onlyBad?bad:rows;
+  var tot={same:0,grp:0,lone:0,pool:0};
+  rows.forEach(function(r){ tot.same+=r.unit.same.length; tot.grp+=r.unit.grp.length; tot.lone+=r.unit.lone.length; if(r.pool) tot.pool+=r.pool.same.length; });
+  var h='<div class="pckbar"><b>🔍 그림 점검기</b>'
+   +'<span>단원 '+rows.length+'개 · 살펴볼 곳 있는 단원 <b>'+bad.length+'</b>개</span>'
+   +'<button type="button" id="pckmode">'+(onlyBad?'전부 보기':'살펴볼 곳만')+'</button>'
+   +'<button type="button" id="pckclose">닫기</button></div>'
+   +'<div class="pcksum">'
+   +'<span>① 같은 그림(단원) <b>'+tot.same+'</b></span>'
+   +'<span>① 같은 그림(게임 모둠) <b>'+tot.pool+'</b></span>'
+   +'<span>② 같은 무리 <b>'+tot.grp+'</b></span>'
+   +'<span>③ 혼자 못 가리킴 <b>'+tot.lone+'</b></span>'
+   +'<span>④ 다른 단원에서 다른 뜻 <b>'+cross.length+'</b></span>'
+   +'</div>';
+  if(cross.length) h+='<section class="pckunit"><h3>④ 다른 단원에서 다른 뜻으로 쓰인 그림</h3><p class="pckok">게임 모둠에서 같이 나오지는 않지만, 뜻이 흐려지지 않았는지 봐요.</p><ul class="pckwarn">'+cross.map(function(c){ return '<li class="e4">'+c.p+' : '+c.kos.join(' , ')+'</li>'; }).join('')+'</ul></section>';
+  show.forEach(function(r){
+   var u=r.u, w1=[];
+   r.unit.same.forEach(function(x){ w1.push('<li class="e1">① 같은 그림 '+x.p+' : '+x.ws.map(nameOf).join(' , ')+'</li>'); });
+   if(r.pool) r.pool.same.forEach(function(x){ w1.push('<li class="e1">① 같은 그림(게임 모둠 '+r.poolN+'개) '+x.p+' : '+x.ws.map(nameOf).join(' , ')+'</li>'); });
+   r.unit.grp.forEach(function(x){ w1.push('<li class="e2">② 같은 무리 ['+esc2(x.g)+'] '+x.ws.map(function(w){ return w.p+' '+nameOf(w); }).join(' , ')+'</li>'); });
+   r.unit.lone.forEach(function(x){ w1.push('<li class="e3">③ 혼자 못 가리킴 ('+x.why+') '+x.w.p+' '+nameOf(x.w)+'</li>'); });
+   h+='<section class="pckunit"><h3>'+esc2(u.title||u.id)+' <small>'+esc2(u.ko||'')+' · '+r.g+'단계</small></h3>'
+    +(w1.length?'<ul class="pckwarn">'+w1.join('')+'</ul>':'<p class="pckok">살펴볼 곳 없음</p>')
+    +cardRow(u.words||[])+'</section>';
+  });
+  return h;
+ }
+
+ function open(onlyBad){
+  var rows=gather();
+  var el=document.getElementById('pckbox');
+  if(!el){ el=document.createElement('div'); el.id='pckbox'; document.body.appendChild(el); }
+  el.innerHTML=render(rows,onlyBad);
+  document.body.style.overflow='hidden';
+  el.querySelector('#pckclose').onclick=function(){ el.remove(); document.body.style.overflow=''; };
+  el.querySelector('#pckmode').onclick=function(){ open(!onlyBad); el.scrollTop=0; };
+ }
+
+ var css=document.createElement('style');
+ css.textContent='#pckbox{position:fixed;inset:0;z-index:9500;background:#fff;color:#1B2750;overflow:auto;-webkit-overflow-scrolling:touch;font-family:"Gowun Dodum",sans-serif;padding:0 10px 40px}'
+  +'.pckbar{position:sticky;top:0;z-index:2;background:#1B2750;color:#fff;margin:0 -10px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:.9rem}'
+  +'.pckbar b{font-size:1rem}.pckbar span{opacity:.9}'
+  +'.pckbar button{margin-left:auto;background:#fff;color:#1B2750;border:0;border-radius:999px;padding:5px 12px;font:inherit;font-weight:700}'
+  +'.pckbar button+button{margin-left:6px}'
+  +'.pcksum{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}'
+  +'.pcksum span{background:#F1F3F7;border-radius:999px;padding:4px 10px;font-size:.84rem}'
+  +'.pckunit{border-top:2px dashed #DDE2EC;padding:12px 0}'
+  +'.pckunit h3{margin:0 0 6px;font-size:1.05rem}.pckunit h3 small{font-weight:400;color:#6A7490;font-size:.8rem}'
+  +'.pckwarn{margin:0 0 8px;padding-left:18px;font-size:.86rem;line-height:1.6}'
+  +'.pckwarn .e1{color:#C62828}.pckwarn .e2{color:#B26A00}.pckwarn .e3{color:#4B5EAA}.pckwarn .e4{color:#7B1FA2}'
+  +'.pckok{margin:0 0 8px;font-size:.84rem;color:#2E8B57}'
+  +'.pckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:8px}'
+  +'.pckcell{text-align:center}.pckcell small{display:block;font-size:.7rem;color:#5A668C;margin-top:2px;word-break:break-word}'
+  +'.pckcell .mcard{aspect-ratio:1;display:grid;place-items:center;border:2px solid #1B2750;border-radius:12px;background:#fff;font-size:1.6rem}'
+  +'.pckof{font-size:.72rem;color:#5A668C;padding:2px}';
+ document.head.appendChild(css);
+
+ var go=function(){ if(typeof GRADES==='undefined'||typeof pic!=='function') return setTimeout(go,300); open(true); };
+ setTimeout(go,900);
+ window.__picchk=open;
+})();
+</script>
+<!-- ===== 그림 점검기 (2026-12-06) 끝 ===== -->
 </body>
 </html>
