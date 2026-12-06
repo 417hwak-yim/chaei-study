@@ -7663,7 +7663,7 @@ function lessonIntro(u,l){
     h+='</div><div class="tip"><b>이 단원 쓰기 비밀</b> '+u.tip3+'</div>';
   }else{
     h+='<p class="lead">'+KID.name+'가 하고 싶은 놀이를 골라요. 놀이 '+gameKinds(u).length+'개 가운데 <b>'+gameNeed(u)+'개 이상</b>을 끝내면 도장이 찍혀요. (놀이마다 절반 넘게 맞히면 끝낸 거예요. 지금 '+gameDone(u).length+'개 끝냄)'+(gameReq(u).length?'<br>⭐ <b>'+gameReq(u).map(k=>GREQN[k]).join('</b>, <b>')+'</b>는 꼭 해야 하는 필수 놀이예요.':'')+'</p><div class="games">'
-     +(u.kq||u.nopicgame?'<button hidden>':'<button class="game" data-go="game:'+i+':mem">')+'<span class="pic">🃏</span><b>짝 맞추기</b><span>그림 카드와 낱말 카드를 짝지어요</span></button>'
+     +(u.kq||u.nopicgame||u.nomemgame?'<button hidden>':'<button class="game" data-go="game:'+i+':mem">')+'<span class="pic">🃏</span><b>짝 맞추기</b><span>그림 카드와 낱말 카드를 짝지어요</span></button>'
      +(!hasMix(u)?'<button hidden>':'<button class="game'+(gameReq(u).indexOf('mix')>=0?' greq':'')+'" data-go="game:'+i+':mix">')+'<span class="pic">🔤</span><b>글자 섞기</b><span>'+(isEnU(u)?'배운 낱말 '+mixWords(u).length+'개의 철자를 모두 맞혀요':'뒤섞인 글자를 바르게 놓아요')+'</span></button>'
      +(hasOrd(u)?'<button class="game greq" data-go="game:'+i+':ord"><span class="pic">🧩</span><b>문장 순서 정하기</b><span>낱말을 순서대로 놓아 문장을 만들어요</span></button>':'')
      +(u.nopicgame?'<button hidden>':'<button class="game" data-go="game:'+i+':ox">')+'<span class="pic">⏱️</span><b>빨리 OX</b><span>그림과 낱말이 맞는지 빠르게 골라요</span></button>'+GAMES(u).map(g=>'<button class="game" data-go="game:'+i+':'+g[0]+'"><span class="pic">'+g[1]+'</span><b>'+g[2]+'</b><span>'+g[3]+'</span></button>').join('')+'</div>';
@@ -7894,7 +7894,7 @@ function hasOrd(u){ if(!isEnU(u)||ordSents(u).length<3) return false; const s=GS
 function gameReq(u){ return isEnU(u)?(hasMix(u)?['mix']:[]).concat(hasOrd(u)?['ord']:[]):[]; }
 function gameReqLeft(u){ const d=gameDone(u); return gameReq(u).filter(k=>d.indexOf(k)<0); }
 const GREQN={mix:'글자 섞기',ord:'문장 순서 정하기'};
-function gameKinds(u){ return ((u.kq||u.nopicgame)?[]:['mem']).concat(hasMix(u)?['mix']:[],hasOrd(u)?['ord']:[],(u.nopicgame?[]:['ox']),GAMES(u).map(g=>g[0])); }
+function gameKinds(u){ return ((u.kq||u.nopicgame||u.nomemgame)?[]:['mem']).concat(hasMix(u)?['mix']:[],hasOrd(u)?['ord']:[],(u.nopicgame?[]:['ox']),GAMES(u).map(g=>g[0])); }
 function gameDone(u){ return ((STATE.gdone||{})[u.id])||[]; }
 /* ENGGAME 2026-11-30: 영어 계열(영어·영어 단어·영어독해·영어듣기·영어 문법)은 하루 다섯 차시라서
    놀이까지 서너 개를 끝내야 도장이 찍히는 건 과했어요. 꼭 해야 하는 놀이(글자 섞기·문장 순서 정하기)를
@@ -18868,6 +18868,23 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
 (function(){ try{
   var OFF={'g5-routine':1,'v1-18':1,'v2-05':1,'v2-10':1,'v2-11':1,'ls1-1':1,'ls1-2':1};
   Object.keys(GRADES).forEach(function(g){ (GRADES[g].units||[]).forEach(function(u){ if(OFF[u.id]) u.nopicgame=1; }); });
+  /* NOMEM 2026-12-06: 그림 카드가 4장이 안 되는 교과서 영어 단원은 짝 맞추기를 빼요.
+     '한 그림 한 뜻' 규칙을 넓히면서 그림이 0~3개만 남은 단원이 생겼어요.
+     그런 단원의 짝 맞추기는 거의 다 한글 뜻 카드라서 '그림 카드와 낱말 카드를 짝지어요'가 아니게 돼요.
+     빨리 OX는 뜻으로도 풀리니 그대로 두고, 짝 맞추기만 빼서
+     글자 섞기 · 문장 순서 · 듣고 고르기 · 번개 낱말로 돌려요(놀이 2개면 도장이 찍혀요).
+     3~8학년 교과서 단원만 봐요. 영단어장(ew)·프랑스어·일본어·한자·수학·문법은
+     처음부터 그림 없이 낱말↔뜻으로 짝을 맞추던 곳이라 건드리지 않아요.
+     숫자로 판단하니 앞으로 낱말이나 그림이 바뀌어도 저절로 맞춰져요. */
+  Object.keys(GRADES).forEach(function(g){
+    if(!(+g>=3 && +g<=8)) return;
+    (GRADES[g].units||[]).forEach(function(u){
+      if(u.nopicgame||u.kq) return;
+      var src=u.gameWords||u.words||[];
+      var np=src.filter(function(w){ return w.p && !w.nopic; }).length;
+      if(np<4) u.nomemgame=1;
+    });
+  });
 }catch(e){} })();
 </script>
 <!-- ===== 채이의 그림 공방 (2026-11-04) 시작 ===== -->
@@ -20976,7 +20993,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-06 (22)';
+const APPBUILD = '2026-12-06 (23)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
