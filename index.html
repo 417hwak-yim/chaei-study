@@ -18828,8 +18828,8 @@ document.addEventListener('click', e => { const b = e.target.closest && e.target
    점검은 주소 끝에 ?picchk=1 */
 (function(){ try{
   if(typeof GRADES==='undefined') return;
-  var MIN=4;
-  var WIN={"🛏":"bed","💡":"lamp"};   /* 기계가 엉뙡한 낱말을 골라서 손으로 정함: 🛏 침대, 💡 등 */
+  var MIN=3;
+  var WIN={"🛏":"bed","💡":"lamp","👗":"dress","🚶":"walk","🏪":"shop","🎬":"go to the movies","🏋":"exercise"};   /* 기계가 엉뙡한 낱말을 골라서 손으로 정함 */
   try{ var m=/[?&]picone=(\d+)/.exec(location.search); if(m) MIN=+m[1]; }catch(e){}
   var nm=function(s){ return String(s||'').replace(/️/g,''); };
   var key=function(s){ return String(s||'').replace(/[\s()~,.]/g,''); };
@@ -20976,7 +20976,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-06 (21)';
+const APPBUILD = '2026-12-06 (22)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
