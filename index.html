@@ -4270,7 +4270,7 @@ function histIntro(u,l){
   const lines=[u.rule,u.how,u.how2][l].split('<br>');
   const lead=['먼저 큰 흐름을 알아봐요.','누가 무슨 일을 했는지 알아봐요.','사진으로 문화유산을 만나요.'][l];
   let h='<p class="lead">'+KID.call+' '+lead+' 색 네모를 눌러 가려진 낱말을 열어 봐요.'+(canSpeak?' <b>읽어 주기</b>를 누르면 소리로 들을 수 있어요.':'')+'</p>';
-  h+='<div class="tip mathtip hread"><header class="hreadtop"><strong>'+u.title+'</strong>'+(canSpeak?'<button class="say hreadbtn" onclick="histRead(this)">🔊 읽어 주기</button>':'')+'</header><div class="hbody">'+lines.join('<br>')+'</div></div>';
+  h+='<div class="tip mathtip hread"><header class="hreadtop"><strong>'+u.title+'</strong>'+(canSpeak?'<button class="say hreadbtn" onclick="histRead(this)">🔊 읽어 주기</button>':'')+'</header><div class="hbody">'+lines.map(x=>'<span class="rvs">'+x+'</span>').join('<br>')+'</div></div>';
   h+='<div class="hgal">'+u.gal[l].map(s=>HFIG(s,u.icon)).join('')+'</div><p class="hsrc">사진을 누르면 크게 볼 수 있어요. 사진 출처: 위키백과·위키미디어 공용 (‘실제 사진 보러 가기’에서 사진 정보를 볼 수 있어요)</p>';
   return h;
 }
@@ -8871,10 +8871,10 @@ function lisQuiz(u,l){
   const box=(lines,top)=>(top||'')+'<div class="lisbox"><div class="row center"><button class="btn sun lisplay" type="button">🔊 '+(test?'들려주기 (두 번)':'들려주기')+'</button><button class="back lisscriptbtn" type="button">📄 대본 보기</button></div>'+lisCast(lines)+lisScript(lines)+'</div>';
   const Q1=(inst,lines,ch,ex,top)=>({t:'c',inst,stim:box(lines,top),dl:lines,ch,ex});
   const T={
-    wPic:w=>Q1('다음을 듣고, 알맞은 그림을 고르시오.',one(w.en),four(w,W,x=>x.p,x=>pk(x.p)),w.en+' : '+w.ko),
+    wPic:w=>{ /* 2026-12-11: 그림(p)이 있는 낱말만 보기로 써요. 그림이 모자라면 뜻 고르기로 바꿔요. */ const P=W.filter(x=>x.p); return (!w.p||P.length<4)?T.wKo(w):Q1('다음을 듣고, 알맞은 그림을 고르시오.',one(w.en),four(w,P,x=>x.p,x=>pk(x.p)),w.en+' : '+w.ko); },
     wKo:w=>Q1('다음을 듣고, 낱말의 뜻으로 알맞은 것을 고르시오.',one(w.en),four(w,W,x=>x.ko,x=>x.ko),w.en+' : '+w.ko),
     wEn:w=>Q1('다음을 듣고, 들려주는 낱말을 고르시오.',one(w.en),four(w,W,x=>x.en,x=>en(x.en)),w.en+' : '+w.ko),
-    sPic:s=>Q1('다음을 듣고, 알맞은 그림을 고르시오.',one(s.en),four(s,S,x=>x.p,x=>pk(x.p)),s.en+' : '+s.ko),
+    sPic:s=>{ /* 2026-12-11: 같은 대비 */ const P=S.filter(x=>x.p); return (!s.p||P.length<4)?T.sKo(s):Q1('다음을 듣고, 알맞은 그림을 고르시오.',one(s.en),four(s,P,x=>x.p,x=>pk(x.p)),s.en+' : '+s.ko); },
     sKo:s=>Q1('다음을 듣고, 우리말 뜻으로 알맞은 것을 고르시오.',one(s.en),four(s,S,x=>x.ko,x=>x.ko),s.en+' : '+s.ko),
     match:s=>{ const ot=shuffle(G.filter(x=>x!==u).flatMap(x=>x.sents).filter(x=>x.p!==s.p)).slice(0,2), all=shuffle([s,...ot]), k=all.indexOf(s), N='①②③';
       return Q1('다음을 듣고, 그림의 내용과 일치하는 것을 고르시오.',all.map((x,j)=>[N[j],x.en]),[0,1,2].map(j=>({h:'<b style="font-size:1.5rem">'+N[j]+'</b>',ok:j===k})),'정답 '+N[k]+' '+s.en+' : '+s.ko,'<div class="stimpic" style="font-size:4.2rem;text-align:center">'+s.p+'</div>'); },
@@ -21796,7 +21796,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-11 (1)';
+const APPBUILD = '2026-12-11 (2)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
