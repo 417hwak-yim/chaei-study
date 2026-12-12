@@ -21804,7 +21804,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-12 (4)';
+const APPBUILD = '2026-12-12 (5)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -22785,5 +22785,240 @@ setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(
 })();
 </script>
 <!-- ===== 최상위 수학 4-1 끝 ===== -->
+<script>
+/* ===== 영어 동화책 (2026-12-12) =====
+   국어독해(MKR) 틀을 그대로 써요. 1차시 이야기 읽기 · 2차시 낱말 · 3차시 내용 확인 · 4차시 놀이.
+   다른 점은 글을 보여 주는 화면뿐이에요: 쪽마다 그림 한 장, 영어 글, 누르면 뜻이 뜨는 낱말,
+   「한글로 보기」를 누르면 카드가 뒤집혀 우리말만 보여요. 그림은 img/pino/ 에 따로 있어요. */
+(function(){
+if(typeof GRADES==='undefined'||typeof rdText!=='function') return;
+var SGL={ago:'(오래) 전에',strange:'이상한',piece:'조각, 한 토막',carved:'깎아 다듬었다',
+ puppet:'(줄) 인형',puppets:'(줄) 인형들',stiff:'뻣뻣한',almost:'거의, 하마터면',
+ held:'잡았다 (hold의 과거)',learned:'배웠다',waved:'손을 흔들었다',goodbye:'안녕 (헤어질 때)',
+ town:'마을',wood:'나무, 목재',toys:'장난감들',poster:'(벽에 붙이는) 알림 그림',stage:'무대',
+ forgot:'잊어버렸다',selling:'팔고 있는',ticket:'표 한 장',tickets:'표(여러 장)',cried:'외쳤다',
+ brother:'형제',seat:'자리, 의자',huge:'아주 커다란',beard:'턱수염',master:'주인, 부리는 사람',
+ angry:'화가 난',shake:'(몸을) 떨다',kind:'마음이 착한',heart:'마음, 심장',
+ laughed:'소리 내어 웃었다',coins:'동전들',gold:'금',heavy:'무거운',thought:'생각했다',
+ skipped:'깡충깡충 뛰어갔다',waiting:'기다리는',stick:'지팡이, 막대기',shut:'감은, 닫은',
+ hundred:'백 (100)',instead:'그 대신',followed:'따라갔다',straight:'곧장',dark:'어두운',
+ began:'시작했다',music:'음악',street:'거리, 길',money:'돈',inside:'안에서, 안쪽',show:'공연'};
+var P1=[
+['Long ago, an old man lived in a little town. His name was Geppetto. He made toys out of wood. One day he found a strange piece of wood.',
+ '옛날에 작은 마을에 할아버지가 살았어요. 이름은 제페토였지요. 나무로 장난감을 만들었어요. 어느 날 이상한 나무 한 토막을 찾았어요.'],
+['Geppetto cut and carved all night long. He made a little boy out of wood and called him Pinocchio. Then the puppet opened his eyes!',
+ '제페토는 밤새 깎고 다듬었어요. 나무로 작은 소년을 만들고 피노키오라고 불렀어요. 그때 인형이 눈을 떴어요!'],
+['Pinocchio jumped off the table. His legs were stiff, so he almost fell. Geppetto held his hand. Step by step, the puppet learned to walk.',
+ '피노키오가 탁자에서 뛰어내렸어요. 다리가 뻣뻣해서 넘어질 뻔했지요. 제페토가 손을 잡아 주었어요. 한 걸음 한 걸음, 인형은 걷는 법을 배웠어요.'],
+['The next morning Geppetto gave Pinocchio a book. GOGO Go to school and learn well, GCGC he said. Pinocchio put on his hat and waved goodbye.',
+ '다음 날 아침 제페토는 피노키오에게 책을 주었어요. GOGO학교에 가서 잘 배우렴.GCGC 피노키오는 모자를 쓰고 손을 흔들었어요.'],
+['On the way to school, Pinocchio saw a big poster. Puppets were dancing on a bright stage. Music came from down the street. He forgot all about school.',
+ '학교에 가는 길에 피노키오는 커다란 포스터를 보았어요. 환한 무대 위에서 인형들이 춤을 추고 있었지요. 길 아래쪽에서 음악 소리가 들렸어요. 학교는 까맣게 잊어버렸어요.'],
+['A boy was selling tickets. Pinocchio had no money, only his new book. GOGO Take it, GCGC he said. He gave away the book and got one ticket.',
+ '한 소년이 표를 팔고 있었어요. 피노키오에게는 돈이 없고 새 책뿐이었지요. GOGO이거 가져.GCGC 책을 주고 표 한 장을 받았어요.'],
+['Inside, the puppets on the stage saw him. GOGO Pinocchio! Our brother! GCGC they cried. Pinocchio jumped up on his seat and waved back at them.',
+ '안에서는 무대 위 인형들이 그를 보았어요. GOGO피노키오! 우리 형제야!GCGC 인형들이 외쳤어요. 피노키오는 의자 위로 벌떡 올라가 손을 흔들었어요.'],
+['The show stopped. A huge man with a black beard came out. He was the puppet master, and he looked very angry. Pinocchio began to shake.',
+ '공연이 멈췄어요. 검은 수염이 덥수룩한 커다란 아저씨가 나왔어요. 인형사였는데, 몹시 화가 나 보였어요. 피노키오는 덜덜 떨기 시작했어요.'],
+['But the puppet master had a kind heart. He laughed out loud. GOGO Take these home to your father, GCGC he said, and gave Pinocchio five gold coins.',
+ '그런데 인형사는 마음이 착했어요. 큰 소리로 웃었지요. GOGO이걸 아버지께 가져다드려라.GCGC 그러고는 금화 다섯 닢을 주었어요.'],
+['Pinocchio ran down the road. The coins were heavy in his hand. GOGO Father will be so happy! GCGC he thought, and he skipped all the way home.',
+ '피노키오는 길을 달렸어요. 손안의 금화가 묵직했지요. GOGO아버지가 정말 기뻐하실 거야!GCGC 그렇게 생각하며 깡충깡충 집으로 갔어요.'],
+['A fox and a cat were waiting by the road. The fox walked with a stick. The cat kept his eyes shut. GOGO Five coins? GCGC said the fox. GOGO We can make them five hundred. GCGC',
+ '길가에 여우와 고양이가 기다리고 있었어요. 여우는 지팡이를 짚고 걸었고, 고양이는 눈을 감고 있었지요. GOGO다섯 닢?GCGC 여우가 말했어요. GOGO우리가 오백 닢으로 만들어 줄 수 있어.GCGC'],
+['Pinocchio should have gone straight home. Instead he followed them. The sun was going down, and the three of them walked into the dark wood.',
+ '피노키오는 곧장 집으로 갔어야 했어요. 그런데 둘을 따라갔지요. 해가 지고 있었고, 셋은 어두운 숲으로 걸어 들어갔어요.']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P1.forEach(function(a){ a[0]=a[0].split('GOGO ').join(QO).split(' GCGC').join(QC).split('GOGO').join(QO).split('GCGC').join(QC);
+                        a[1]=a[1].split('GOGO').join(QO).split('GCGC').join(QC); });
+window.__STORY={gl:SGL, books:{'st-1':{pages:P1, dir:'img/pino/p1-'}}};
+})();
+
+</script>
+<script>
+/* 영어 동화책 2층: 읽기 화면 · 단원 등록 (2026-12-12) */
+(function(){
+if(typeof GRADES==='undefined'||!window.__STORY) return;
+var ST=window.__STORY, Q=String.fromCharCode(39);
+/* --- 쪽 넘김 화면 --- */
+var CSS='.stbk{--stb:#F7F4EC}'
++'.stbk .stpic{background:#fff;border-radius:16px;overflow:hidden;aspect-ratio:1/1;max-height:54vh;margin:0 auto;display:flex;align-items:center;justify-content:center}'
++'.stbk .stpic img{width:100%;height:100%;object-fit:contain;display:block}'
++'.stfw{margin-top:10px;perspective:1200px}'
++'.stin{position:relative;transition:transform .5s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}'
++'.stfw.on .stin{transform:rotateY(180deg)}'
++'.stfa{background:#fff;border-radius:16px;padding:14px 15px 12px;box-shadow:0 2px 10px rgba(90,70,40,.10);backface-visibility:hidden;-webkit-backface-visibility:hidden}'
++'.stfa.stbk2{position:absolute;inset:0;transform:rotateY(180deg);background:#FFFBF2;overflow:auto}'
++'.stfw:not(.on) .stbk2{pointer-events:none}.stfw.on .stfa1{pointer-events:none}'
++'.sten{font-size:19px;line-height:1.7;color:#2E2A24}'
++'.stko{font-size:16px;line-height:1.75;color:#4A3B2A}'
++'.stw{cursor:pointer;border-bottom:2px dotted #D9C9A8}.stw.on{background:#F2E3C4;border-radius:4px}'
++'.stbtn{display:block;margin:12px auto 0;border:0;border-radius:999px;padding:9px 18px;font-size:14px;font-weight:700;background:#EFE6D2;color:#6B5A3F}'
++'.strow{display:flex;gap:8px;margin-top:10px;align-items:center}'
++'.strow button{flex:1;border:0;border-radius:12px;padding:12px 0;font-size:15px;font-weight:700;background:#EFE6D2;color:#5A4A33}'
++'.strow .stgo{background:#E8A33D;color:#fff}.strow button[disabled]{opacity:.45}'
++'.stnum{font-size:13px;color:#8A7A66;text-align:center;margin:8px 0 2px}'
++'.sttip{position:fixed;z-index:9000;background:#3B3026;color:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 6px 20px rgba(0,0,0,.25);font-size:14px;line-height:1.45;word-break:keep-all}'
++'.sttip b{display:block;font-size:13px;color:#F0C98A;margin-bottom:2px}'
++'.sttip i{position:absolute;width:0;height:0;border:7px solid transparent;transform:translateX(-7px)}'
++'.sttip i.dn{bottom:-14px;border-top-color:#3B3026}.sttip i.up{top:-14px;border-bottom-color:#3B3026}';
+var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+/* 낱말 풀이 말풍선 — 화면 밖으로 안 나가게 */
+var TIP=null;
+function stClose(){ if(TIP){ TIP.remove(); TIP=null; } var a=document.querySelectorAll('.stw.on'); for(var i=0;i<a.length;i++) a[i].classList.remove('on'); }
+function stOpen(el){ var k=el.getAttribute('data-k'), m=ST.gl[k]; if(!m) return;
+ stClose(); el.classList.add('on');
+ var t=document.createElement('div'); t.className='sttip';
+ t.appendChild(Object.assign(document.createElement('b'),{textContent:el.textContent}));
+ t.appendChild(document.createTextNode(m));
+ var ar=document.createElement('i'); t.appendChild(ar); document.body.appendChild(t); TIP=t;
+ var vw=document.documentElement.clientWidth, vh=document.documentElement.clientHeight, M=10;
+ t.style.maxWidth=Math.min(280,vw-M*2)+'px';
+ var r=el.getBoundingClientRect(), tr=t.getBoundingClientRect(), tw=tr.width, th=tr.height, cx=r.left+r.width/2;
+ var L=Math.round(Math.min(Math.max(cx-tw/2,M), vw-M-tw));
+ var up=(r.top-th-10)>=M, T=Math.round(up?r.top-th-10:r.bottom+10);
+ T=Math.min(Math.max(T,M), vh-M-th);
+ t.style.left=L+'px'; t.style.top=T+'px';
+ ar.style.left=Math.round(Math.min(Math.max(cx-L,16), tw-16))+'px'; ar.className=up?'dn':'up'; }
+document.addEventListener('click',function(e){
+ if(!e.target.closest) return;
+ var w=e.target.closest('.stw');
+ if(w){ e.stopPropagation(); if(w.classList.contains('on')) stClose(); else stOpen(w); return; }
+ if(e.target.closest('.sttip')) return;
+ stClose(); },true);
+window.addEventListener('resize',stClose); window.addEventListener('scroll',stClose,true);
+function mark(t){ return t.replace(/([A-Za-z]+)/g,function(m){ var k=m.toLowerCase();
+ return ST.gl[k] ? '<span class="stw" data-k="'+k+'">'+m+'</span>' : m; }); }
+window.__stPage=function(id,n){
+ var B=ST.books[id]; if(!B) return;
+ var box=document.getElementById('stbox'); if(!box) return;
+ n=Math.max(0,Math.min(B.pages.length-1,n));
+ var p=B.pages[n], num=('0'+(n+1)).slice(-2);
+ box.innerHTML='<div class="stpic"><img alt="" src="'+B.dir+num+'.webp"></div>'
+ +'<div class="stnum">'+(n+1)+' / '+B.pages.length+'</div>'
+ +'<div class="stfw" id="stfw"><div class="stin">'
+ +'<div class="stfa stfa1"><div class="sten">'+mark(p[0])+'</div>'
+ +'<button type="button" class="stbtn" data-stflip="1">한글로 보기 ↻</button></div>'
+ +'<div class="stfa stbk2"><div class="stko">'+p[1]+'</div>'
+ +'<button type="button" class="stbtn" data-stflip="1">English ↻</button></div>'
+ +'</div></div>'
+ +'<div class="strow"><button type="button" data-stgo="'+(n-1)+'"'+(n?'':' disabled')+'>◀ 앞으로</button>'
+ +'<button type="button" class="stgo" data-stgo="'+(n+1)+'"'+(n<B.pages.length-1?'':' disabled')+'>다음 ▶</button></div>';
+ box.setAttribute('data-n',n);
+ /* 앞뒤 면 중 긴 쪽에 높이를 맞춰 들썩이지 않게 */
+ var fw=document.getElementById('stfw'), inn=fw.firstChild, f1=fw.querySelector('.stfa1'), f2=fw.querySelector('.stbk2');
+ f2.style.position='static'; f2.style.transform='none';
+ var h=Math.max(f1.offsetHeight,f2.offsetHeight);
+ f2.style.position=''; f2.style.transform=''; inn.style.minHeight=h+'px';
+};
+document.addEventListener('click',function(e){
+ if(!e.target.closest) return;
+ var f=e.target.closest('[data-stflip]');
+ if(f){ e.preventDefault(); e.stopPropagation(); stClose(); document.getElementById('stfw').classList.toggle('on'); return; }
+ var g=e.target.closest('[data-stgo]');
+ if(g&&!g.disabled){ e.preventDefault(); stClose();
+  var box=document.getElementById('stbox'); window.__stPage(box.getAttribute('data-book'), +g.getAttribute('data-stgo'));
+  var t=box.getBoundingClientRect().top+window.pageYOffset-8; window.scrollTo(0,Math.max(0,t)); } });
+/* --- rdText 를 감싸서 동화 단원만 쪽 넘김 화면으로 --- */
+var _rd=rdText;
+rdText=function(u){ if(!u||!u.story) return _rd(u);
+ return '<div class="stbk" id="stbox" data-book="'+u.story+'"></div>'
+  ; };
+window.__stBoot=function(){ var b=document.getElementById('stbox');
+ if(b&&!b.getAttribute('data-n')&&window.__stPage) window.__stPage(b.getAttribute('data-book'),0); };
+setInterval(window.__stBoot,300);
+})();
+
+</script>
+<script>
+/* 영어 동화책 3층: 단원 등록 (2026-12-12) — GRADES[32] */
+(function(){
+if(typeof GRADES==='undefined'||!window.__STORY) return;
+var ST=window.__STORY, B=ST.books['st-1'];
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var u={ id:'st-1', story:'st-1', kq:1, cq:1, rd:1, sem:1, ul:'1편',
+ color:'#C2703A', icon:'🪆', title:'피노키오 1편 · 나무 인형이 태어나요',
+ ko:'이야기 읽기 · 12쪽', eri:'', books:[], note:'', tip2:'', tip3:'',
+ expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+ pas: B.pages.map(function(p){ return p[0]; }),
+ kos: B.pages.map(function(p){ return p[1]; }),
+ words: W('puppet=(줄) 인형|coin=동전|stage=무대|beard=턱수염|forget=잊어버리다'),
+ c:[
+  '제페토는 무엇으로 피노키오를 만들었나요?|나무|돌|쇠|흙|제페토는 나무를 깎아 만들었어요.',
+  '제페토가 피노키오에게 책을 주며 한 말은 무엇인가요?|학교에 가서 잘 배우렴|집에 있으렴|나무를 깎으렴|표를 사 오렴|Go to school and learn well. 이라고 했어요.',
+  '피노키오는 표를 얻으려고 무엇을 주었나요?|책|모자|금화|구두|돈이 없어서 새 책을 주고 표를 받았어요.',
+  '인형사는 피노키오에게 무엇을 주었나요?|금화 다섯 닢|책 한 권|표 한 장|모자 하나|마음이 착한 인형사가 금화 다섯 닢을 주었어요.',
+  '마지막에 피노키오는 어디로 갔나요?|여우와 고양이를 따라 어두운 숲으로|곧장 집으로|다시 극장으로|학교로|집으로 갔어야 했는데 둘을 따라갔어요.'],
+ r2:[
+  '피노키오는 왜 학교에 가지 않았을까요?|인형극이 더 재미있어 보여서|책이 무거워서|길을 잃어서|제페토가 가지 말라고 해서|포스터와 음악에 마음을 빼앗겼어요.',
+  '무섭게 보이던 인형사가 사실은 어떤 사람이었나요?|마음이 착한 사람|욕심 많은 사람|겁이 많은 사람|말이 없는 사람|큰 소리로 웃고 금화를 주었어요.',
+  '여우와 고양이의 말은 믿을 만한가요?|믿기 어려워요|꼭 맞아요|알 수 없어요|여우만 맞아요|다섯 닢을 오백 닢으로 만들어 준다는 말은 너무 달콤해요.'],
+ ox:[
+  '제페토는 피노키오를 돌로 만들었어요.|X|나무로 만들었어요.',
+  '피노키오는 처음부터 잘 걸었어요.|X|다리가 뻣뻣해서 넘어질 뻔했어요.',
+  '피노키오는 책을 팔아 표를 얻었어요.|O|새 책을 주고 표 한 장을 받았어요.',
+  '인형사는 끝까지 화를 냈어요.|X|껄껄 웃고 금화를 주었어요.'],
+ names:{0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']} };
+GRADES[32]={ units:[u], color:'#C2703A', icon:'🪆', books:[], subj:'story',
+ label:'1편', short:'피노키오', sems:[[1,'']], cnt:'피노키오 · 그림 동화로 읽는 영어', pick:'편' };
+try{ if(typeof BUDS!=='undefined'&&BUDS&&!BUDS.story) BUDS.story={n:'\xec\x9d\xb4\xec\x95\xbc\xea\xb8\xb0\xec\x94\xa8',sh:'tall',hat:'book',ax:28,ey:48,say:['\xea\xb7\xb8\xeb\xa6\xbc\xec\x9d\x84 \xeb\xa8\xbc\xec\xa0\x80 \xeb\xb3\xb4\xea\xb3\xa0, \xeb\xac\xb4\xec\x8a\xa8 \xec\x9d\xbc\xec\x9d\xb4 \xec\x9d\xbc\xec\x96\xb4\xeb\x82\xa0\xec\xa7\x80 \xec\xa7\x90\xec\x9e\x91\xed\x95\xb4 \xeb\xb4\x90\xec\x9a\x94.','\xeb\xaa\xa8\xeb\xa5\xb4\xeb\x8a\x94 \xeb\x82\xb1\xeb\xa7\x90\xec\x9d\x80 \xeb\xb0\x91\xec\xa4\x84\xec\x9d\x84 \xed\x86\xa1 \xeb\x88\x8c\xeb\x9f\xac \xeb\xb3\xb4\xec\x84\xb8\xec\x9a\x94.','\xeb\xa8\xbc\xec\xa0\x80 \xec\x98\x81\xec\x96\xb4\xeb\xa1\x9c \xec\x9d\xbd\xea\xb3\xa0, \xea\xb7\xb8 \xeb\x8b\xa4\xec\x9d\x8c\xec\x97\x90 \xed\x95\x9c\xea\xb8\x80\xec\x9d\x84 \xeb\xb4\x90\xec\x9a\x94.']}; }catch(e){}
+try{ if(!SUBJ.story) SUBJ.story={name:'영어 동화',title:'영어 동화책',sub:'그림을 보며 영어 이야기를 읽어요',mark:'동',color:'#C2703A',ready:true,pick:'편을'}; }catch(e){}
+})();
+
+</script>
+<script>
+/* 영어 동화책 4층: 1차시는 '책 펼치기' 화면으로 (2026-12-12)
+   동화 쪽 상자(.stbk)가 들어 있는 화면에서만 안내를 감춰요. :has() 를 못 쓰는
+   낡은 폰을 위해 자바스크립트로도 한 번 더 지워요. 다른 과목·차시는 그대로예요. */
+(function(){
+if(!window.__STORY) return;
+var CSS=
+ '.panel:has(.stbk) .budsay,.panel:has(.stbk) .stkline,.panel:has(.stbk) p.lead,'
++'.panel:has(.stbk) .rdhint,.panel:has(.stbk) .hreadtop,.panel:has(.stbk)>h2{display:none!important}'
++'.panel:has(.stbk) .rdbox{border:0;padding:0;background:none;box-shadow:none;margin:0}'
++'.sthead{display:flex;align-items:center;gap:8px;margin:2px 0 8px;font-size:15px;font-weight:700;color:#5A4A33}'
++'.sthead .stn{margin-left:auto;font-weight:600;font-size:13px;color:#8A7A66}'
++'.sthead .stsay{border:0;background:#EFE6D2;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700;color:#5A4A33}'
++'.stdone{background:#FFFBF2;border-radius:14px;padding:14px 15px;margin-top:12px;border:1px solid #EFE2C8}'
++'.stbk .stnum{display:none}';
+var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+var hasHas=false; try{ hasHas=CSS&&window.CSS&&CSS.supports&&CSS.supports('selector(:has(a))'); }catch(e){}
+function tidy(box){
+ var p=box.closest? box.closest('.panel') : null; if(!p) return;
+ if(!hasHas){ ['.budsay','.stkline','p.lead','.rdhint','.hreadtop'].forEach(function(sel){
+   var a=p.querySelectorAll(sel); for(var i=0;i<a.length;i++) a[i].remove(); });
+   var h2=p.querySelector('h2'); if(h2) h2.remove(); }
+ if(p.querySelector('.sthead')) return;
+ var u=null; try{ u=GRADES[32].units[0]; }catch(e){}
+ var hd=document.createElement('div'); hd.className='sthead';
+ hd.innerHTML='<span>🪆 '+((u&&u.title)||'영어 동화')+'</span>'
+  +'<span class="stn" id="stn">1 / '+(u?u.pas.length:12)+'</span>';
+ box.parentNode.insertBefore(hd, box);
+}
+var _boot=window.__stBoot;
+window.__stBoot=function(){ if(_boot) _boot();
+ var b=document.getElementById('stbox'); if(b) tidy(b); };
+setInterval(window.__stBoot,300);
+var _sp=window.__stPage;
+window.__stPage=function(id,n){ _sp(id,n);
+ var B=window.__STORY.books[id], e=document.getElementById('stn');
+ if(e&&B) e.textContent=(n+1)+' / '+B.pages.length;
+ var box=document.getElementById('stbox'); if(!box) return;
+ tidy(box);
+ var old=document.getElementById('stdone'); if(old) old.remove();
+ if(B&&n===B.pages.length-1){
+  var k=document.createElement('div'); k.className='stdone'; k.id='stdone';
+  k.innerHTML='<b>📖 다 읽었어요!</b><div style="margin-top:6px;line-height:1.7;color:#6B5A3F">'
+   +'아래 단추를 눌러 퀴즈를 풀어요. 헷갈리는 곳은 ◀ 로 돌아가 다시 읽어도 돼요.</div>';
+  box.parentNode.insertBefore(k, box.nextSibling);
+ }
+};
+})();
+
+</script>
+
 </body>
 </html>
