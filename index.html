@@ -13533,7 +13533,7 @@ const DADREV = [
     {q:'케이크 1개를 10칸으로 잘랐어요. 10명이 나누면 한 사람은 몇 칸일까요?', ch:['1칸','10칸','5칸','2칸'], a:'1칸', ex:'10 ÷ 10 = 1칸 → [f:1/10] = 0.1'},
     {q:'도전! 숫자 카드 2, 5, 8 중 두 장으로 만든 나눗셈 가운데 답이 가장 큰 것은?', ch:['8 ÷ 2','8 ÷ 5','5 ÷ 2','2 ÷ 8'], a:'8 ÷ 2', ex:'나누어지는 수가 크고 나누는 사람이 적을수록 커요. 8 ÷ 2 = 4'},
     {q:'도전! 숫자 카드 2, 5, 8 중 두 장으로 답이 1보다 크고 2보다 작은 나눗셈을 만들면?', ch:['8 ÷ 5','5 ÷ 2','8 ÷ 2','2 ÷ 5'], a:'8 ÷ 5', ex:'8 ÷ 5 = [f:1 3/5]. 5 ÷ 2 = [f:2 1/2]로 2보다 커요'}]}},
- {id:'frac-12', hold:1, d:'2026-11-30', from:'2026-11-30', after:'frac-11', subj:'math', title:'분수 탐험 12차시 · 몇 배도 분수로 (확인 탐험 ③)', src:'아빠와 학습지',
+ {id:'frac-12', d:'2026-12-11', from:'2026-12-11', after:'frac-11', subj:'math', title:'분수 탐험 12차시 · 몇 배도 분수로 (확인 탐험 ③)', src:'아빠와 학습지',
   concept:[
    {t:'구역 1 · 몇 배도 나눗셈이에요', h:'빨간 끈 6 m는 파란 끈 2 m의 몇 배? 6 ÷ 2 = {{3}}배\n파란 끈 4 m가 기준이고 빨간 끈이 3 m면 3 ÷ 4 = [f:3/4]배 — 1배보다 {{짧아요}}\n「○는 □의 몇 배?」는 ○ ÷ □ 로 구해요\n「의」 앞에 있는 {{기준}}이 나누는 수 → 분수의 {{아래}}(분모)로 가요'},
    {t:'구역 2 · 기준을 찾아 나눗셈으로', h:'10 L는 5 L의 몇 배? 10 ÷ 5 = {{2}}배\n2 m는 5 m의 몇 배? 2 ÷ {{5}} = [f:2/5]배\n9 L는 2 L의 몇 배? 9 ÷ 2 = [f:9/2] = [f:4 1/2]배 — {{대분수}}로도 써요\n기준이 더 {{크면}} 답은 1배보다 작아요'},
@@ -13588,6 +13588,167 @@ const DADREV = [
     {q:'[f:5/6]을 나눗셈으로 쓰면?', ch:['5 ÷ 6','6 ÷ 5','5 ÷ 5','6 ÷ 6'], a:'5 ÷ 6', ex:'분모 6이 나누는 수예요'},
     {q:'3 m는 [f:1/4] m가 몇 개일까요?', ch:['12개','7개','4개','3개'], a:'12개', ex:'1 m에 [f:1/4]이 4개 → 3 m는 4 × 3 = 12개'},
     {q:'12의 [f:2/3]은 얼마일까요?', ch:['8','4','6','18'], a:'8', ex:'12를 3묶음으로 나누면 한 묶음 4, 두 묶음은 8'}]}},
+ {id:'frac-13', d:'2026-12-12', from:'2026-12-12', after:'frac-12', subj:'math', title:'분수 탐험 13차시 · 남김없이 묶어요 (약수와 배수 ① 약수)', src:'아빠와 학습지',
+  concept:[
+   {t:'구역 1 · 남김없이 묶으면 약수', h:'사탕 12개를 2개씩 묶으면 12 ÷ 2 = 6, 나머지 {{0}} → 남김없이 묶여요\n5개씩 묶으면 12 ÷ 5 = 2 … 나머지 {{2}} → 2개가 남아요\n나누어떨어지게(나머지 0) 하는 수를 그 수의 {{약수}}라고 해요\n12의 약수는 1, 2, 3, 4, 6, {{12}}'},
+   {t:'구역 2 · 곱셈 짝꿍으로 빠짐없이', h:'12칸 직사각형의 가로 × 세로가 약수 {{짝꿍}}이에요\n1 × 12, 2 × 6, 3 × {{4}} — 작은 수부터 차례로 찾아요\n4 × 3은 벌써 나온 짝꿍이 {{뒤집힌}} 것 → 여기서 멈춰요\n짝꿍 숫자를 모두 모으면 약수 {{끝}}! 12의 약수는 6개'},
+   {t:'구역 3 · 약수일까, 아닐까', h:'4는 28의 약수일까요? 28 ÷ 4 = 7, 나머지 0 → {{약수예요}}\n6은 40의 약수일까요? 40 ÷ 6 = 6 … 4 → 약수가 {{아니에요}}\n곱셈으로 확인해도 돼요: 4 × {{7}} = 28\n딱 떨어지는 짝꿍이 있으면 약수, 없으면 약수가 아니에요'},
+   {t:'구역 4 · 약수가 쓰이는 곳', h:'쿠키 24개를 봉지에 남김없이 똑같이 담으려면 봉지 수는 24의 {{약수}}\n24의 약수: 1, 2, 3, 4, 6, 8, 12, {{24}} — 모두 8개\n한 봉지에 3개보다 많고 10개보다 적게 담으려면 4개, 6개, {{8}}개\n남김없이 나누는 문제는 거의 늘 약수 문제예요'},
+   {t:'구역 5 · 약수의 비밀', h:'어떤 수의 약수에도 늘 들어 있는 수: {{1}}과 그 수 자신\n가장 큰 약수는 늘 그 수 {{자신}}이에요\n약수가 딱 2개인 수: 2, 3, 5, 7, {{11}} — 1과 자기 자신뿐이에요\n약수는 짝꿍끼리 생겨서 보통 짝수 개인데, 1, 4, 9, 16처럼 {{홀수}} 개인 수도 있어요'}],
+  day1:{
+   p:[
+    {q:'12 ÷ 5의 나머지는 얼마일까요?', ch:['2','0','1','3'], a:'2', ex:'12 ÷ 5 = 2 … 2. 2개가 남아요'},
+    {q:'12 ÷ 4의 나머지는 얼마일까요?', ch:['0','1','2','3'], a:'0', ex:'12 ÷ 4 = 3, 나머지 0. 남김없이 묶여요'},
+    {q:'사탕 12개를 2개씩 묶으면 남는 것이 있을까요?', ch:['없어요','1개 남아요','2개 남아요','3개 남아요'], a:'없어요', ex:'12 ÷ 2 = 6, 나머지 0'},
+    {q:'사탕 12개를 5개씩 묶으면 몇 개가 남을까요?', ch:['2개','0개','1개','3개'], a:'2개', ex:'12 ÷ 5 = 2 … 2'},
+    {q:'사탕 12개를 7개씩 묶으면 몇 개가 남을까요?', ch:['5개','0개','2개','7개'], a:'5개', ex:'12 ÷ 7 = 1 … 5. 7은 12의 약수가 아니에요'},
+    {q:'12 = 1 × □ 에서 □는 얼마일까요?', ch:['12','6','4','3'], a:'12', ex:'1과 12가 첫 번째 짝꿍이에요'},
+    {q:'12 = 2 × □ 에서 □는 얼마일까요?', ch:['6','4','3','12'], a:'6', ex:'2와 6이 짝꿍이에요'},
+    {q:'12 = 3 × □ 에서 □는 얼마일까요?', ch:['4','6','2','12'], a:'4', ex:'3과 4가 짝꿍이에요'},
+    {q:'1 × 12, 2 × 6, 3 × 4 다음에 4 × 3이 나왔어요. 어떻게 해야 할까요?', ch:['짝꿍이 뒤집혔으니 멈춰요','5 × □도 찾아요','처음부터 다시 해요','12 × 1까지 더 찾아요'], a:'짝꿍이 뒤집혔으니 멈춰요', ex:'3 × 4가 뒤집혀 나온 것이라 더 찾을 짝꿍이 없어요'},
+    {q:'12의 약수는 모두 몇 개일까요?', ch:['6개','4개','5개','12개'], a:'6개', ex:'1, 2, 3, 4, 6, 12 — 모두 6개'},
+    {q:'18의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 3, 6, 9, 18','1, 2, 3, 9, 18','1, 3, 6, 18','1, 2, 6, 9, 18'], a:'1, 2, 3, 6, 9, 18', ex:'1 × 18, 2 × 9, 3 × 6 — 짝꿍 세 쌍이라 6개예요'},
+    {q:'8의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 4, 8','1, 2, 8','1, 4, 8','1, 2, 3, 4, 8'], a:'1, 2, 4, 8', ex:'1 × 8, 2 × 4'},
+    {q:'15의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 3, 5, 15','1, 5, 15','1, 3, 15','1, 2, 3, 5, 15'], a:'1, 3, 5, 15', ex:'1 × 15, 3 × 5. 2는 15를 나누어떨어지게 하지 않아요'},
+    {q:'20의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 4, 5, 10, 20','1, 2, 5, 10, 20','1, 4, 5, 20','1, 2, 4, 10, 20'], a:'1, 2, 4, 5, 10, 20', ex:'1 × 20, 2 × 10, 4 × 5'},
+    {q:'7의 약수를 모두 쓴 것은?', ch:['1, 7','1, 3, 7','7','1, 2, 7'], a:'1, 7', ex:'7은 1과 7로만 나누어떨어져요'},
+    {q:'쿠키 24개를 한 봉지에 3개보다 많고 10개보다 적게 남김없이 담으려면 몇 개씩 담아야 할까요?', ch:['4개, 6개, 8개','5개, 7개, 9개','4개, 5개, 6개','6개만'], a:'4개, 6개, 8개', ex:'24의 약수 1,2,3,4,6,8,12,24 중에서 3보다 크고 10보다 작은 수예요'}],
+   z:[
+    {q:'1은 어떤 수의 약수도 돼요.', ox:true, a:'O', ex:'어떤 수든 1로 나누면 나누어떨어져요'},
+    {q:'4는 28의 약수일까요?', ch:['약수예요','약수가 아니에요','알 수 없어요','28이 4의 약수예요'], a:'약수예요', ex:'28 ÷ 4 = 7, 나머지 0. 4 × 7 = 28'},
+    {q:'6은 40의 약수일까요?', ch:['약수가 아니에요','약수예요','알 수 없어요','40이 6의 약수예요'], a:'약수가 아니에요', ex:'40 ÷ 6 = 6 … 4. 나머지가 남아요'},
+    {q:'어떤 수의 가장 큰 약수는 무엇일까요?', ch:['그 수 자신','그 수의 반','1','그 수보다 1 작은 수'], a:'그 수 자신', ex:'12의 가장 큰 약수는 12예요'},
+    {q:'2부터 12까지 중 약수가 딱 2개인 수를 모두 고르면?', ch:['2, 3, 5, 7, 11','2, 4, 6, 8, 10','3, 5, 7, 9, 11','2, 3, 5, 7, 9, 11'], a:'2, 3, 5, 7, 11', ex:'1과 자기 자신으로만 나누어떨어지는 수예요'}]},
+  day2:{
+   p:[
+    {q:'16 ÷ 5의 나머지는 얼마일까요?', ch:['1','0','2','3'], a:'1', ex:'16 ÷ 5 = 3 … 1'},
+    {q:'16 ÷ 4의 나머지는 얼마일까요?', ch:['0','1','2','4'], a:'0', ex:'16 ÷ 4 = 4, 나머지 0'},
+    {q:'사탕 16개를 8개씩 묶으면 남는 것이 있을까요?', ch:['없어요','1개 남아요','2개 남아요','8개 남아요'], a:'없어요', ex:'16 ÷ 8 = 2, 나머지 0'},
+    {q:'사탕 16개를 3개씩 묶으면 몇 개가 남을까요?', ch:['1개','0개','2개','3개'], a:'1개', ex:'16 ÷ 3 = 5 … 1'},
+    {q:'16 = 2 × □ 에서 □는 얼마일까요?', ch:['8','4','6','16'], a:'8', ex:'2와 8이 짝꿍이에요'},
+    {q:'16 = 4 × □ 에서 □는 얼마일까요?', ch:['4','8','2','16'], a:'4', ex:'4 × 4 = 16. 짝꿍이 자기 자신이에요'},
+    {q:'16의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 4, 8, 16','1, 2, 8, 16','1, 4, 8, 16','1, 2, 4, 16'], a:'1, 2, 4, 8, 16', ex:'1 × 16, 2 × 8, 4 × 4 — 모두 5개예요'},
+    {q:'30의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 3, 5, 6, 10, 15, 30','1, 2, 3, 5, 10, 30','1, 3, 5, 6, 15, 30','1, 2, 5, 6, 15, 30'], a:'1, 2, 3, 5, 6, 10, 15, 30', ex:'1 × 30, 2 × 15, 3 × 10, 5 × 6'},
+    {q:'9의 약수를 모두 쓴 것은?', ch:['1, 3, 9','1, 9','1, 3, 6, 9','3, 9'], a:'1, 3, 9', ex:'1 × 9, 3 × 3. 약수가 3개예요'},
+    {q:'14의 약수를 모두 쓴 것은?', ch:['1, 2, 7, 14','1, 2, 14','1, 7, 14','1, 2, 4, 7, 14'], a:'1, 2, 7, 14', ex:'1 × 14, 2 × 7'},
+    {q:'21의 약수를 모두 쓴 것은?', ch:['1, 3, 7, 21','1, 7, 21','1, 3, 21','1, 2, 3, 7, 21'], a:'1, 3, 7, 21', ex:'1 × 21, 3 × 7'},
+    {q:'11의 약수를 모두 쓴 것은?', ch:['1, 11','1, 3, 11','11','1, 2, 11'], a:'1, 11', ex:'11은 1과 11로만 나누어떨어져요'},
+    {q:'쿠키 36개를 봉지에 남김없이 똑같이 담으려고 해요. 봉지 수가 될 수 없는 것은?', ch:['8','4','6','9'], a:'8', ex:'36 ÷ 8 = 4 … 4. 8은 36의 약수가 아니에요'},
+    {q:'쿠키 36개를 한 봉지에 3개보다 많고 10개보다 적게 남김없이 담으려면 몇 개씩 담아야 할까요?', ch:['4개, 6개, 9개','4개, 5개, 6개','6개, 8개, 9개','5개, 7개, 9개'], a:'4개, 6개, 9개', ex:'36의 약수 중 3보다 크고 10보다 작은 수예요'},
+    {q:'8은 30의 약수일까요?', ch:['약수가 아니에요','약수예요','알 수 없어요','30이 8의 약수예요'], a:'약수가 아니에요', ex:'30 ÷ 8 = 3 … 6'}],
+   z:[
+    {q:'어떤 수의 약수에는 늘 1과 그 수 자신이 들어 있어요.', ox:true, a:'O', ex:'1 × (그 수)가 늘 첫 짝꿍이에요'},
+    {q:'8은 56의 약수일까요?', ch:['약수예요','약수가 아니에요','알 수 없어요','56이 8의 약수예요'], a:'약수예요', ex:'8 × 7 = 56'},
+    {q:'9는 40의 약수일까요?', ch:['약수가 아니에요','약수예요','알 수 없어요','40이 9의 약수예요'], a:'약수가 아니에요', ex:'40 ÷ 9 = 4 … 4'},
+    {q:'36의 약수는 모두 몇 개일까요?', ch:['9개','8개','6개','10개'], a:'9개', ex:'1,2,3,4,6,9,12,18,36. 6 × 6에서 짝꿍이 자기 자신이라 홀수 개예요'},
+    {q:'1부터 30까지 중 약수가 홀수 개인 수를 모두 고르면?', ch:['1, 4, 9, 16, 25','2, 4, 6, 8, 10','1, 3, 5, 7, 9','1, 2, 4, 8, 16'], a:'1, 4, 9, 16, 25', ex:'같은 수를 두 번 곱한 수예요. 짝꿍이 자기 자신이라 하나만 세요'}]}},
+ {id:'frac-14', hold:1, d:'2026-12-12', from:'2026-12-12', after:'frac-13', subj:'math', title:'분수 탐험 14차시 · 줄줄이 곱해요 (약수와 배수 ② 배수)', src:'아빠와 학습지',
+  concept:[
+   {t:'구역 1 · 몇 배 한 수가 배수', h:'3을 1배, 2배, 3배 … 한 수 3, 6, 9, 12, {{15}} …\n이 수들을 3의 {{배수}}라고 해요\n1부터 30까지 3의 배수는 모두 {{10}}개, 30 다음은 33\n약수는 개수가 정해져 있지만 배수는 끝이 {{없어요}}'},
+   {t:'구역 2 · 약수와 배수는 한 식에 같이 살아요', h:'12 = 3 × 4 한 식 안에 둘 다 들어 있어요\n12는 3을 4배 한 수 → 12는 3의 {{배수}}\n12 ÷ 3 = 4, 나머지 0 → 3은 12의 {{약수}}\n4도 똑같아요: 12는 4의 배수, 4는 12의 {{약수}}'},
+   {t:'구역 3 · 배수를 차례로', h:'4의 배수 6개: 4, 8, 12, 16, 20, {{24}}\n7의 배수 5개: 7, 14, 21, 28, {{35}}\n4의 배수 중 30보다 작은 수는 4, 8, 12, 16, 20, 24, 28 — 모두 {{7}}개\n배수를 찾을 때는 {{곱셈}}구구를 떠올리면 빨라요'},
+   {t:'구역 4 · 배수의 규칙', h:'2의 배수의 일의 자리는 늘 0, 2, 4, 6, {{8}}\n5의 배수의 일의 자리는 늘 0 또는 {{5}}\n9의 배수 18, 27, 36, 45의 각 자리 숫자를 더하면 모두 {{9}}\n규칙을 알면 큰 수도 눈으로 {{바로}} 알 수 있어요'},
+   {t:'구역 5 · 두 줄에 모두 있는 수', h:'3의 배수: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30\n4의 배수: 4, 8, 12, 16, 20, 24, {{28}}\n두 줄에 모두 있는 수: 12와 {{24}}\n이 수들은 다음 시간에 배울 {{공배수}}예요'}],
+  day1:{
+   p:[
+    {q:'3 × 5는 얼마일까요?', ch:['15','12','18','20'], a:'15', ex:'3을 5배 한 수예요'},
+    {q:'1부터 30까지 중 3의 배수는 모두 몇 개일까요?', ch:['10개','9개','11개','15개'], a:'10개', ex:'3, 6, 9, 12, 15, 18, 21, 24, 27, 30'},
+    {q:'30 다음에 오는 3의 배수는 얼마일까요?', ch:['33','31','32','36'], a:'33', ex:'30에 3을 더해요'},
+    {q:'3의 배수를 계속 이어 가면 끝이 있을까요?', ch:['없어요','있어요','30에서 끝나요','100에서 끝나요'], a:'없어요', ex:'몇 배든 계속할 수 있어서 배수는 끝이 없어요'},
+    {q:'12 = 3 × 4 예요. 12는 3의 무엇일까요?', ch:['배수','약수','나머지','몫'], a:'배수', ex:'12는 3을 4배 한 수예요'},
+    {q:'12 ÷ 3 = 4, 나머지 0이에요. 3은 12의 무엇일까요?', ch:['약수','배수','나머지','몫'], a:'약수', ex:'나누어떨어지게 하니까 약수예요'},
+    {q:'4의 배수를 작은 수부터 6개 쓴 것은?', ch:['4, 8, 12, 16, 20, 24','4, 8, 12, 16, 20, 28','1, 2, 4, 8, 16, 32','4, 6, 8, 10, 12, 14'], a:'4, 8, 12, 16, 20, 24', ex:'4를 1배, 2배, 3배 … 한 수예요'},
+    {q:'7의 배수를 작은 수부터 5개 쓴 것은?', ch:['7, 14, 21, 28, 35','7, 14, 21, 28, 32','1, 7, 14, 21, 28','7, 17, 27, 37, 47'], a:'7, 14, 21, 28, 35', ex:'7씩 커져요'},
+    {q:'4의 배수 중 30보다 작은 수는 모두 몇 개일까요?', ch:['7개','6개','8개','5개'], a:'7개', ex:'4, 8, 12, 16, 20, 24, 28'},
+    {q:'18, 26, 30, 42, 50, 54 중 6의 배수는 모두 몇 개일까요?', ch:['4개','3개','5개','2개'], a:'4개', ex:'18, 30, 42, 54. 26과 50은 6으로 나누어떨어지지 않아요'},
+    {q:'35는 5의 배수일까요?', ch:['배수예요','배수가 아니에요','알 수 없어요','5가 35의 배수예요'], a:'배수예요', ex:'5 × 7 = 35'},
+    {q:'8은 24의 배수일까요?', ch:['배수가 아니에요 (약수예요)','배수예요','둘 다 맞아요','알 수 없어요'], a:'배수가 아니에요 (약수예요)', ex:'24 = 8 × 3. 24가 8의 배수이고, 8은 24의 약수예요'},
+    {q:'9는 63의 약수일까요?', ch:['약수예요','약수가 아니에요','배수예요','알 수 없어요'], a:'약수예요', ex:'9 × 7 = 63, 63 ÷ 9 = 7'},
+    {q:'48은 6의 배수일까요?', ch:['배수예요','배수가 아니에요','약수예요','알 수 없어요'], a:'배수예요', ex:'6 × 8 = 48'},
+    {q:'2의 배수의 일의 자리에 올 수 없는 숫자는?', ch:['3','0','4','8'], a:'3', ex:'2의 배수의 일의 자리는 0, 2, 4, 6, 8이에요'}],
+   z:[
+    {q:'배수는 끝없이 계속 만들 수 있어요.', ox:true, a:'O', ex:'몇 배든 할 수 있으니까요. 약수는 개수가 정해져 있어요'},
+    {q:'5의 배수의 일의 자리 숫자는 무엇일까요?', ch:['0 또는 5','0만','5만','아무 숫자나'], a:'0 또는 5', ex:'5, 10, 15, 20, 25 …'},
+    {q:'9의 배수 18, 27, 36, 45의 각 자리 숫자를 더하면 얼마일까요?', ch:['모두 9','모두 다르게 나와요','모두 18','모두 3'], a:'모두 9', ex:'1+8=9, 2+7=9, 3+6=9, 4+5=9'},
+    {q:'30까지의 수 중 3의 배수이면서 4의 배수인 수를 모두 고르면?', ch:['12, 24','12만','6, 12, 18','4, 8, 12'], a:'12, 24', ex:'두 줄에 모두 들어 있는 수예요'},
+    {q:'12 = 4 × 3 이니까 4는 12의 배수예요.', ox:true, a:'X', ex:'12가 4의 배수이고, 4는 12의 약수예요. 큰 수가 배수예요'}]},
+  day2:{
+   p:[
+    {q:'5 × 4는 얼마일까요?', ch:['20','15','25','24'], a:'20', ex:'5를 4배 한 수예요'},
+    {q:'1부터 30까지 중 5의 배수는 모두 몇 개일까요?', ch:['6개','5개','7개','10개'], a:'6개', ex:'5, 10, 15, 20, 25, 30'},
+    {q:'30 다음에 오는 5의 배수는 얼마일까요?', ch:['35','31','33','40'], a:'35', ex:'30에 5를 더해요'},
+    {q:'20 = 4 × 5 예요. 20은 4의 무엇일까요?', ch:['배수','약수','나머지','몫'], a:'배수', ex:'20은 4를 5배 한 수예요'},
+    {q:'20 ÷ 4 = 5, 나머지 0이에요. 4는 20의 무엇일까요?', ch:['약수','배수','나머지','몫'], a:'약수', ex:'나누어떨어지게 하니까 약수예요'},
+    {q:'6의 배수를 작은 수부터 6개 쓴 것은?', ch:['6, 12, 18, 24, 30, 36','6, 12, 18, 24, 30, 32','1, 2, 3, 6, 12, 18','6, 16, 26, 36, 46, 56'], a:'6, 12, 18, 24, 30, 36', ex:'6씩 커져요'},
+    {q:'8의 배수를 작은 수부터 5개 쓴 것은?', ch:['8, 16, 24, 32, 40','8, 16, 24, 30, 40','1, 2, 4, 8, 16','8, 18, 28, 38, 48'], a:'8, 16, 24, 32, 40', ex:'8씩 커져요'},
+    {q:'6의 배수 중 40보다 작은 수는 모두 몇 개일까요?', ch:['6개','5개','7개','4개'], a:'6개', ex:'6, 12, 18, 24, 30, 36'},
+    {q:'21, 28, 32, 35, 48, 56 중 7의 배수는 모두 몇 개일까요?', ch:['4개','3개','5개','2개'], a:'4개', ex:'21, 28, 35, 56. 32와 48은 7로 나누어떨어지지 않아요'},
+    {q:'45는 9의 배수일까요?', ch:['배수예요','배수가 아니에요','약수예요','알 수 없어요'], a:'배수예요', ex:'9 × 5 = 45'},
+    {q:'6은 36의 배수일까요?', ch:['배수가 아니에요 (약수예요)','배수예요','둘 다 맞아요','알 수 없어요'], a:'배수가 아니에요 (약수예요)', ex:'36 = 6 × 6. 36이 6의 배수이고, 6은 36의 약수예요'},
+    {q:'8은 56의 약수일까요?', ch:['약수예요','약수가 아니에요','배수예요','알 수 없어요'], a:'약수예요', ex:'8 × 7 = 56'},
+    {q:'54는 6의 배수일까요?', ch:['배수예요','배수가 아니에요','약수예요','알 수 없어요'], a:'배수예요', ex:'6 × 9 = 54'},
+    {q:'10의 배수의 일의 자리 숫자는 무엇일까요?', ch:['0','5','1','0 또는 5'], a:'0', ex:'10, 20, 30, 40 … 모두 0으로 끝나요'},
+    {q:'30까지의 수 중 2의 배수이면서 3의 배수인 수를 모두 고르면?', ch:['6, 12, 18, 24, 30','6, 12, 18','2, 3, 6','6, 12, 24'], a:'6, 12, 18, 24, 30', ex:'6씩 커지는 수예요'}],
+   z:[
+    {q:'큰 수 = 작은 수 × □ 이면 큰 수는 작은 수의 배수예요.', ox:true, a:'O', ex:'그리고 작은 수는 큰 수의 약수예요'},
+    {q:'카드 2, 4, 5로 만든 두 자리 수 중 4의 배수를 모두 고르면?', ch:['24, 52','24, 42','42, 54','24, 45'], a:'24, 52', ex:'24 ÷ 4 = 6, 52 ÷ 4 = 13. 42와 54는 나누어떨어지지 않아요'},
+    {q:'카드 2, 4, 5로 만든 두 자리 수 중 3의 배수를 모두 고르면?', ch:['24, 42, 45, 54','24, 52','25, 45','42, 45'], a:'24, 42, 45, 54', ex:'각 자리 숫자를 더해 3의 배수면 3의 배수예요'},
+    {q:'36은 왜 4의 배수일까요?', ch:['4 × 9 = 36이라서','36이 짝수라서','3 + 6 = 9라서','36이 6보다 커서'], a:'4 × 9 = 36이라서', ex:'36은 4를 9배 한 수예요'},
+    {q:'1부터 50까지 중 7의 배수는 모두 몇 개일까요?', ch:['7개','6개','8개','5개'], a:'7개', ex:'7, 14, 21, 28, 35, 42, 49'}]}},
+ {id:'frac-15', hold:1, d:'2026-12-12', from:'2026-12-12', after:'frac-14', subj:'math', title:'분수 탐험 15차시 · 둘이 함께 쓰는 약수 (약수와 배수 ③ 공약수와 최대공약수)', src:'아빠와 학습지',
+  concept:[
+   {t:'구역 1 · 두 수의 약수에 모두 있는 수', h:'12의 약수: 1, 2, 3, 4, 6, 12\n18의 약수: 1, 2, 3, 6, 9, {{18}}\n둘 다에 있는 수: 1, 2, 3, {{6}} — 이것이 {{공약수}}예요\n그중 가장 큰 수 6이 12와 18의 {{최대공약수}}'},
+   {t:'구역 2 · 최대공약수 안에 공약수가 다 있어요', h:'12와 18의 최대공약수는 6이었어요\n6의 약수를 써 보면 1, 2, 3, {{6}}\n공약수 1, 2, 3, 6과 {{똑같아요}}\n공약수는 모두 최대공약수의 {{약수}}예요. 최대공약수만 찾으면 공약수는 저절로!'},
+   {t:'구역 3 · 찾아 보기', h:'8의 약수 1, 2, 4, 8 / 12의 약수 1, 2, 3, 4, 6, 12 → 공약수 1, 2, {{4}}, 최대공약수 4\n10과 15 → 공약수 1, {{5}}, 최대공약수 5\n16과 24 → 공약수 1, 2, 4, {{8}}, 최대공약수 8\n9와 14 → 공약수는 {{1}}뿐, 최대공약수 1'},
+   {t:'구역 4 · 작은 수가 그대로 최대공약수', h:'6과 18의 최대공약수는 {{6}}\n5와 35의 최대공약수는 {{5}}\n작은 수가 큰 수의 {{약수}}일 때는 약수를 다 쓰지 않아도 돼요\n작은 수가 그대로 {{최대공약수}}가 돼요'},
+   {t:'구역 5 · 남김없이 똑같이 나눠요', h:'사탕 12개와 초콜릿 18개를 남김없이 똑같이 나누면 친구 수는 12와 18의 {{공약수}}\n가장 많은 친구는 {{6}}명 — 사탕 2개, 초콜릿 {{3}}개씩\n가로 12 cm, 세로 8 cm 종이를 가장 큰 정사각형으로 자르면 한 변 {{4}} cm\n[f:12/18]의 분자와 분모를 6으로 나누면 [f:2/3] — 다음 시간에 쓸 {{비밀}}이에요'}],
+  day1:{
+   p:[
+    {q:'12의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 3, 4, 6, 12','1, 2, 3, 6, 12','1, 2, 4, 6, 12','1, 3, 4, 6, 12'], a:'1, 2, 3, 4, 6, 12', ex:'1 × 12, 2 × 6, 3 × 4'},
+    {q:'18의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 3, 6, 9, 18','1, 2, 3, 9, 18','1, 3, 6, 9, 18','1, 2, 6, 9, 18'], a:'1, 2, 3, 6, 9, 18', ex:'1 × 18, 2 × 9, 3 × 6'},
+    {q:'12의 약수와 18의 약수에 모두 있는 수를 모두 고르면?', ch:['1, 2, 3, 6','1, 2, 3','1, 3, 6','1, 2, 6, 9'], a:'1, 2, 3, 6', ex:'두 줄을 나란히 놓고 같은 수를 찾아요. 이것을 공약수라고 해요'},
+    {q:'12와 18의 최대공약수는 얼마일까요?', ch:['6','3','12','18'], a:'6', ex:'공약수 1, 2, 3, 6 중 가장 큰 수예요'},
+    {q:'6의 약수를 모두 쓴 것은?', ch:['1, 2, 3, 6','1, 2, 6','1, 3, 6','1, 6'], a:'1, 2, 3, 6', ex:'12와 18의 공약수와 똑같아요'},
+    {q:'8과 12의 공약수를 모두 고르면?', ch:['1, 2, 4','1, 2','1, 4','1, 2, 3, 4'], a:'1, 2, 4', ex:'8의 약수 1,2,4,8 과 12의 약수 1,2,3,4,6,12 에 모두 있는 수예요'},
+    {q:'8과 12의 최대공약수는 얼마일까요?', ch:['4','2','8','12'], a:'4', ex:'공약수 1, 2, 4 중 가장 큰 수예요'},
+    {q:'10과 15의 최대공약수는 얼마일까요?', ch:['5','1','10','3'], a:'5', ex:'10의 약수 1,2,5,10 / 15의 약수 1,3,5,15 → 공약수 1, 5'},
+    {q:'16과 24의 최대공약수는 얼마일까요?', ch:['8','4','16','12'], a:'8', ex:'공약수 1, 2, 4, 8 중 가장 큰 수예요'},
+    {q:'9와 14의 최대공약수는 얼마일까요?', ch:['1','3','7','9'], a:'1', ex:'둘 다에 있는 약수는 1뿐이에요'},
+    {q:'사탕 12개와 초콜릿 18개를 4명에게 남김없이 똑같이 나누어 줄 수 있을까요?', ch:['없어요','있어요','사탕만 돼요','알 수 없어요'], a:'없어요', ex:'18 ÷ 4가 나누어떨어지지 않아요. 4는 18의 약수가 아니에요'},
+    {q:'사탕 12개와 초콜릿 18개를 남김없이 똑같이 나눌 때 가장 많은 친구는 몇 명일까요?', ch:['6명','3명','12명','2명'], a:'6명', ex:'12와 18의 최대공약수가 6이에요'},
+    {q:'6명에게 나누면 한 명이 사탕을 몇 개 받을까요?', ch:['2개','3개','6개','1개'], a:'2개', ex:'12 ÷ 6 = 2'},
+    {q:'6명에게 나누면 한 명이 초콜릿을 몇 개 받을까요?', ch:['3개','2개','6개','4개'], a:'3개', ex:'18 ÷ 6 = 3'},
+    {q:'가로 12 cm, 세로 8 cm 종이를 남김없이 똑같은 정사각형으로 자를 때 가장 큰 정사각형의 한 변은 몇 cm일까요?', ch:['4 cm','2 cm','6 cm','8 cm'], a:'4 cm', ex:'12와 8의 최대공약수가 4예요. 가로에도 세로에도 꼭 맞아요'},
+    {q:'가로 12 cm, 세로 8 cm 종이를 한 변 4 cm 정사각형으로 자르면 모두 몇 장일까요?', ch:['6장','4장','8장','12장'], a:'6장', ex:'가로 12 ÷ 4 = 3줄, 세로 8 ÷ 4 = 2줄 → 3 × 2 = 6장'}],
+   z:[
+    {q:'공약수 중 가장 큰 수를 최대공약수라고 해요.', ox:true, a:'O', ex:'두 수의 약수에 모두 있는 수가 공약수예요'},
+    {q:'6과 18의 최대공약수는 얼마일까요?', ch:['6','3','18','1'], a:'6', ex:'6이 18의 약수라서 6이 그대로 최대공약수예요'},
+    {q:'5와 35의 최대공약수는 얼마일까요?', ch:['5','7','35','1'], a:'5', ex:'5가 35의 약수라서 5가 그대로 최대공약수예요'},
+    {q:'[f:12/18]의 분자와 분모를 최대공약수 6으로 똑같이 나누면?', ch:['[f:2/3]','[f:3/2]','[f:6/9]','[f:1/3]'], a:'[f:2/3]', ex:'12 ÷ 6 = 2, 18 ÷ 6 = 3'},
+    {q:'친구가 「12와 18의 최대공약수는 18이에요. 가장 큰 수니까요」라고 했어요. 해 줄 말은?', ch:['최대공약수는 두 수를 모두 나누어떨어지게 해야 해. 18은 12를 못 나눠','맞아. 큰 수가 최대공약수야','최대공약수는 12야','두 수를 더하면 돼'], a:'최대공약수는 두 수를 모두 나누어떨어지게 해야 해. 18은 12를 못 나눠', ex:'바른 최대공약수는 6이에요'}]},
+  day2:{
+   p:[
+    {q:'20의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 4, 5, 10, 20','1, 2, 5, 10, 20','1, 4, 5, 10, 20','1, 2, 4, 10, 20'], a:'1, 2, 4, 5, 10, 20', ex:'1 × 20, 2 × 10, 4 × 5'},
+    {q:'30의 약수를 작은 수부터 모두 쓴 것은?', ch:['1, 2, 3, 5, 6, 10, 15, 30','1, 2, 3, 5, 10, 30','1, 3, 5, 6, 15, 30','1, 2, 5, 6, 10, 30'], a:'1, 2, 3, 5, 6, 10, 15, 30', ex:'1 × 30, 2 × 15, 3 × 10, 5 × 6'},
+    {q:'20과 30의 공약수를 모두 고르면?', ch:['1, 2, 5, 10','1, 2, 5','1, 5, 10','1, 2, 4, 10'], a:'1, 2, 5, 10', ex:'두 줄에 모두 있는 수예요'},
+    {q:'20과 30의 최대공약수는 얼마일까요?', ch:['10','5','20','15'], a:'10', ex:'공약수 1, 2, 5, 10 중 가장 큰 수예요'},
+    {q:'10의 약수를 모두 쓴 것은?', ch:['1, 2, 5, 10','1, 2, 10','1, 5, 10','1, 10'], a:'1, 2, 5, 10', ex:'20과 30의 공약수와 똑같아요'},
+    {q:'6과 9의 최대공약수는 얼마일까요?', ch:['3','1','6','9'], a:'3', ex:'공약수는 1과 3이에요'},
+    {q:'14와 21의 최대공약수는 얼마일까요?', ch:['7','1','14','3'], a:'7', ex:'14의 약수 1,2,7,14 / 21의 약수 1,3,7,21'},
+    {q:'18과 27의 최대공약수는 얼마일까요?', ch:['9','3','18','6'], a:'9', ex:'공약수 1, 3, 9 중 가장 큰 수예요'},
+    {q:'8과 15의 최대공약수는 얼마일까요?', ch:['1','2','4','8'], a:'1', ex:'둘 다에 있는 약수는 1뿐이에요'},
+    {q:'사탕 16개와 초콜릿 24개를 남김없이 똑같이 나눌 때 가장 많은 친구는 몇 명일까요?', ch:['8명','4명','16명','2명'], a:'8명', ex:'16과 24의 최대공약수가 8이에요'},
+    {q:'8명에게 나누면 한 명이 사탕과 초콜릿을 몇 개씩 받을까요?', ch:['사탕 2개, 초콜릿 3개','사탕 3개, 초콜릿 2개','사탕 2개, 초콜릿 4개','사탕 4개, 초콜릿 3개'], a:'사탕 2개, 초콜릿 3개', ex:'16 ÷ 8 = 2, 24 ÷ 8 = 3'},
+    {q:'가로 18 cm, 세로 12 cm 종이를 남김없이 똑같은 정사각형으로 자를 때 가장 큰 정사각형의 한 변은 몇 cm일까요?', ch:['6 cm','3 cm','4 cm','9 cm'], a:'6 cm', ex:'18과 12의 최대공약수가 6이에요'},
+    {q:'가로 18 cm, 세로 12 cm 종이를 한 변 6 cm 정사각형으로 자르면 모두 몇 장일까요?', ch:['6장','4장','8장','9장'], a:'6장', ex:'18 ÷ 6 = 3줄, 12 ÷ 6 = 2줄 → 6장'},
+    {q:'7과 28의 최대공약수는 얼마일까요?', ch:['7','4','28','1'], a:'7', ex:'7이 28의 약수라서 7이 그대로 최대공약수예요'},
+    {q:'9와 45의 최대공약수는 얼마일까요?', ch:['9','5','45','3'], a:'9', ex:'9가 45의 약수라서 9가 그대로 최대공약수예요'}],
+   z:[
+    {q:'작은 수가 큰 수의 약수이면 작은 수가 그대로 최대공약수예요.', ox:true, a:'O', ex:'6과 18이면 6, 5와 35면 5예요'},
+    {q:'16과 24의 공약수는 모두 8의 약수예요.', ox:true, a:'O', ex:'공약수는 모두 최대공약수의 약수예요'},
+    {q:'10부터 30까지 중 최대공약수가 4인 두 수를 고르면?', ch:['12와 20','12와 24','16와 24','10와 20'], a:'12와 20', ex:'12의 약수와 20의 약수에 모두 있는 가장 큰 수가 4예요. 12와 24는 12, 16과 24는 8이에요'},
+    {q:'[f:24/36]의 분자와 분모를 최대공약수 12로 똑같이 나누면?', ch:['[f:2/3]','[f:3/2]','[f:1/2]','[f:12/18]'], a:'[f:2/3]', ex:'24 ÷ 12 = 2, 36 ÷ 12 = 3'},
+    {q:'최대공약수가 1인 두 자리 수 두 개를 고르면?', ch:['11과 12','12와 18','20와 30','14와 21'], a:'11과 12', ex:'11의 약수는 1과 11뿐이라 12와는 1만 함께 가져요'}]}},
 ].filter(x => !x.hold);   /* hold:1 은 아직 아빠와 학습하지 않은 차시예요. 학습했다고 알려 주면 hold를 빼고 d를 그날로 바꿔요 */
 
 /* ===== 아빠와 복습 (하루 흐름) =====
@@ -21804,7 +21965,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-12 (5)';
+const APPBUILD = '2026-12-12 (6)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -23019,6 +23180,351 @@ window.__stPage=function(id,n){ _sp(id,n);
 })();
 
 </script>
+<script>
+/* ===== 영어 동화책 2편 · 거짓말은 코가 알아요 (2026-12-12) =====
+   1편과 같은 틀이에요. 새 낱말 풀이를 보태고, 책 'st-2'와 2편 단원을 더해요. */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(GRADES[33]) return;
+var G2={robbers:'강도들',robber:'강도',jumped:'튀어나왔어요',coins:'금화, 동전',shouted:'소리쳤어요',
+ hid:'숨겼어요',mouth:'입',word:'말, 낱말',caught:'붙잡았어요',tied:'묶었어요',tall:'키가 큰',
+ oak:'참나무',left:'두고 갔어요',wind:'바람',cold:'차가운',cried:'울었어요',nobody:'아무도 ~않다',
+ somebody:'누군가',little:'작은',white:'하얀',window:'창문',saw:'보았어요',fairy:'요정',
+ sent:'보냈어요',friends:'친구들',bring:'데려오다',soft:'폭신한',bed:'침대',doctors:'의사들',
+ owl:'올빼미',crow:'까마귀',cricket:'귀뚜라미',different:'다른',brought:'가져왔어요',cup:'컵',
+ medicine:'약',turned:'돌렸어요',head:'머리',away:'다른 쪽으로',lost:'잃어버렸어요',lie:'거짓말',
+ nose:'코',began:'시작했어요',grow:'자라다, 길어지다',grew:'길어졌어요',until:'~할 때까지',
+ around:'둘레로, 돌아서',room:'방',laughed:'웃었어요',softly:'조용히',woodpeckers:'딱따구리들',
+ flew:'날아왔어요',short:'짧은',again:'다시',never:'절대 ~않다',hugged:'안아 주었어요',
+ tomorrow:'내일',dark:'어두운',behind:'~뒤에서',gold:'금, 금빛의',hide:'숨기다',
+ ran:'달렸어요',last:'마지막, 마침내',tree:'나무',house:'집',girl:'소녀',blue:'파란',
+ hair:'머리카락',boy:'남자아이',three:'셋',said:'말했어요',want:'원하다',asked:'물었어요',
+ school:'학교',made:'만들었어요',cry:'울다',help:'도와주세요'};
+for(var k in G2){ if(!window.__STORY.gl[k]) window.__STORY.gl[k]=G2[k]; }
+var P2=[
+['Pinocchio walked home in the dark. Two robbers jumped out from behind a tree. GOGOGive us your gold coins!GCGC they shouted.','피노키오는 어두운 길을 걸어 집으로 갔어요. 나무 뒤에서 강도 둘이 튀어나왔어요. 「금화를 내놔!」 하고 소리쳤어요.'],
+['Pinocchio ran and ran. He hid the coins in his mouth and did not say a word.','피노키오는 달리고 또 달렸어요. 금화를 입에 숨기고 한 마디도 하지 않았어요.'],
+['The robbers caught him at last. They tied him to a tall oak tree and left him there.','마침내 강도들이 그를 붙잡았어요. 큰 참나무에 묶어 놓고 가 버렸어요.'],
+['The wind was cold. GOGOHelp me! Somebody help me!GCGC Pinocchio cried. But nobody came.','바람이 차가웠어요. 「살려 주세요! 누가 좀 도와주세요!」 피노키오가 울었어요. 하지만 아무도 오지 않았어요.'],
+['In a little white house, a girl with blue hair looked out of the window. She saw the boy in the tree.','작은 하얀 집에서 파란 머리 소녀가 창밖을 내다봤어요. 나무에 매달린 아이를 보았어요.'],
+['She was a fairy. She sent her friends to bring him home and put him in a soft bed.','그 소녀는 요정이었어요. 친구들을 보내 그를 집으로 데려와 폭신한 침대에 눕혔어요.'],
+['Three doctors came. The owl, the crow, and the cricket all said something different.','의사 셋이 왔어요. 올빼미와 까마귀와 귀뚜라미가 저마다 다른 말을 했어요.'],
+['The fairy brought a cup of medicine. GOGOI do not want it!GCGC said Pinocchio. He turned his head away.','요정이 약 한 컵을 가져왔어요. 「먹기 싫어요!」 피노키오가 말했어요. 그러고는 고개를 돌렸어요.'],
+['GOGOWhere are your gold coins?GCGC asked the fairy. GOGOI lost them,GCGC said Pinocchio. That was a lie.','「네 금화는 어디 있니?」 요정이 물었어요. 「잃어버렸어요.」 피노키오가 말했어요. 그것은 거짓말이었어요.'],
+['His nose began to grow. It grew and grew until he could not turn around in the room.','코가 길어지기 시작했어요. 자꾸자꾸 길어져서 방에서 돌아설 수도 없었어요.'],
+['The fairy laughed softly. Then three woodpeckers flew in and made his nose short again.','요정이 조용히 웃었어요. 그러자 딱따구리 세 마리가 날아와 코를 다시 짧게 만들어 주었어요.'],
+['GOGOI will never tell a lie again,GCGC said Pinocchio. The fairy hugged him. GOGOThen go to school tomorrow.GCGC','「다시는 거짓말을 하지 않을게요.」 피노키오가 말했어요. 요정이 그를 안아 주었어요. 「그러면 내일은 학교에 가렴.」']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P2.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC);
+                        a[1]=a[1].split('GOGO').join(QO).split('GCGC').join(QC); });
+window.__STORY.books['st-2']={pages:P2, dir:'img/pino/p2-'};
+var u={ id:'st-2', story:'st-2', kq:1, cq:1, rd:1, sem:1, ul:'2편',
+ title:'피노키오 2편 · 거짓말은 코가 알아요',
+ color:'#C2703A', icon:'🪆', ko:'이야기 읽기 · 12쪽',
+ eri:'', note:'', tip2:'', tip3:'',
+ books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+ pas:P2.map(function(a){return a[0];}), kos:P2.map(function(a){return a[1];}),
+ words:[{en:'robber',ko:'강도'},{en:'fairy',ko:'요정'},{en:'medicine',ko:'약'},
+        {en:'lie',ko:'거짓말'},{en:'nose',ko:'코'},
+        {en:'puppet',ko:'(줄) 인형'},{en:'coin',ko:'금화, 동전'},{en:'stage',ko:'무대'},
+        {en:'beard',ko:'수염'},{en:'forget',ko:'잊다'}],
+ c:[
+  '피노키오는 금화를 어디에 숨겼나요?|입 안|주머니|모자 속|신발 안|강도에게 빼앗기지 않으려고 입에 숨겼어요.',
+  '강도들은 피노키오를 어떻게 했나요?|참나무에 묶었어요|집으로 데려갔어요|먹을 것을 주었어요|그냥 보내 주었어요|나무에 매달아 놓고 가 버렸어요.',
+  '나무에 매달린 피노키오를 누가 보았나요?|푸른 머리 요정|제페토|인형사|여우|작은 하얀 집 창가에서 요정이 보았어요.',
+  '피노키오를 보러 온 의사는 몇이었나요?|셋|하나|둘|넷|올빼미, 까마귀, 귀뚜라미 — 모두 셋이에요.',
+  '길어진 코를 누가 다시 짧게 해 주었나요?|딱따구리 세 마리|요정|제페토|의사들|딱따구리 세 마리가 쪼아서 짧게 만들었어요.'],
+ ox:[
+  '피노키오는 금화를 강도에게 주었어요.|X|입에 숨기고 끝까지 주지 않았어요.',
+  '요정은 피노키오를 푹신한 침대에 눕혔어요.|O|친구들을 보내 데려와 침대에 눕혔어요.',
+  '피노키오는 약을 바로 받아 마셨어요.|X|먹기 싫다며 고개를 돌렸어요.',
+  '마지막에 피노키오는 학교에 가겠다고 했어요.|O|거짓말을 안 하겠다고 하자 요정이 학교에 가라고 했어요.'],
+ r2:[
+  '무서워도 금화를 지킨 피노키오에게서 무엇을 알 수 있나요?|소중한 것을 지키려는 마음|겁이 아주 많다는 것|욕심이 많다는 것|힘이 세다는 것|아버지께 드릴 금화를 끝까지 놓지 않았어요.',
+  '요정은 왜 꾸짖지 않고 가만히 웃었을까요?|거짓말이 코로 저절로 드러나서|피노키오가 귀여워서|할 말이 없어서|화가 나지 않아서|말하지 않아도 코가 알려 주었어요.',
+  '다시는 거짓말을 안 하겠다는 피노키오에게 뭐라고 말해 줄까요?|작은 약속부터 지켜 보자|거짓말은 괜찮아|아무 말도 안 해요|코가 길어서 좋겠다|지킬 수 있는 약속부터 해 보자고 말해 주세요.'],
+ names:{0:['이야기 읽기','그림을 보며 영어로 읽어요'],1:['낱말 익히기','오늘 나온 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 확인해요'],3:['놀이 한마당','게임으로 다져요']}
+};
+GRADES[33]={ units:[u], color:'#C2703A', icon:'🪆', books:[], subj:'story',
+ label:'2편', short:'피노키오', sems:[[1,'']], cnt:'피노키오 · 그림 동화로 읽는 영어', pick:'편' };
+})();
+
+</script>
+<script>
+/* ===== 영어 동화책 · 영어로 읽어 주기 (2026-12-12) =====
+   쪽마다 🔊 단추를 두어 영어 글을 영어 목소리로 읽어 줘요.
+   낱말 풀이에도 작은 🔊 를 넣어 그 낱말만 들을 수 있어요.
+   영어 목소리를 고를 때 FRLANG 과 섞이지 않게 여기서 따로 고릅니다. */
+(function(){
+if(!window.__STORY||typeof window.__stPage!=='function') return;
+var CSS=
+ '.strd{display:flex;gap:6px;justify-content:center;align-items:center;margin:8px 0 0;flex-wrap:wrap}'
++'.strd button,.strd .stbtn{border:1px solid #E3D3B4;background:#FFF9EE;color:#5A4A33;border-radius:999px;'
++'padding:7px 11px;font-size:13px;font-weight:700;cursor:pointer;min-height:36px;margin:0;white-space:nowrap}'
++'.strd button:active{background:#F3E6CC}'
++'.strd button.on{background:#C2703A;border-color:#C2703A;color:#fff}'
++'.strd button[disabled]{opacity:.45}'
++'.sttip .tsay{display:inline-block;margin-left:6px;border:0;background:#5A4A33;color:#fff;'
++'border-radius:999px;padding:2px 8px;font-size:12px;cursor:pointer}'
++'.stnovoice{text-align:center;font-size:12px;color:#8A7A66;margin-top:6px}';
+var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+
+var VO=null, warned=false;
+function pickVoice(){
+  var vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){ return null; }
+  if(!vs.length) return null;
+  var en=vs.filter(function(v){ return /^en(-|_|$)/i.test(v.lang||''); });
+  if(!en.length) return null;
+  var pref=en.filter(function(v){ return /^en-US/i.test(v.lang||''); });
+  return (pref[0]||en[0]);
+}
+try{ speechSynthesis.onvoiceschanged=function(){ VO=pickVoice(); }; }catch(e){}
+VO=pickVoice();
+
+var cur=null;
+function note(msg){ var box=document.getElementById('stbox'); if(!box) return;
+ var r=box.querySelector('.strd'); if(!r||box.querySelector('.stnovoice')) return;
+ var n=document.createElement('div'); n.className='stnovoice'; n.textContent=msg;
+ r.parentNode.insertBefore(n, r.nextSibling); }
+function stop(){ try{ speechSynthesis.cancel(); }catch(e){} cur=null; paint(); }
+function speak(text, slow, onend){
+  if(!text) return;
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if(!VO) VO=pickVoice();
+  var u=new SpeechSynthesisUtterance(String(text));
+  u.lang=(VO&&VO.lang)||'en-US';
+  if(VO) u.voice=VO;
+  u.rate=slow?0.68:0.88; u.pitch=1;
+  u.onend=function(){ cur=null; paint(); if(onend) onend(); };
+  u.onerror=function(){ cur=null; paint(); note('이 폰에 영어 목소리가 없어요. 설정에서 영어 음성을 받아 주세요.'); };
+  cur=slow?'slow':'norm';
+  try{ speechSynthesis.speak(u); }catch(e){ cur=null; }
+  paint();
+}
+function paint(){
+  var box=document.getElementById('stbox'); if(!box) return;
+  var a=box.querySelector('[data-strd="norm"]'), b=box.querySelector('[data-strd="slow"]');
+  if(a){ a.className=(cur==='norm'?'on':''); a.textContent=(cur==='norm'?'⏹ 그만 듣기':'🔊 읽어 주기'); }
+  if(b){ b.className=(cur==='slow'?'on':''); b.textContent=(cur==='slow'?'⏹ 그만 듣기':'🐢 천천히'); }
+}
+function plain(el){
+  if(!el) return '';
+  var t=el.cloneNode(true);
+  [].slice.call(t.querySelectorAll('.sttip,.strd,[data-stflip],button')).forEach(function(x){ x.remove(); });
+  return (t.textContent||'').replace(/\s+/g,' ').trim();
+}
+function addRow(){
+  var box=document.getElementById('stbox'); if(!box) return;
+  if(box.querySelector('.strd')) return;
+  var face=box.querySelector('.stfa') || box.querySelector('.stfw');
+  if(!face) return;
+  var flip=face.querySelector('[data-stflip]');
+  var row=document.createElement('div'); row.className='strd';
+  var b1=document.createElement('button'); b1.type='button'; b1.setAttribute('data-strd','norm'); b1.textContent='🔊 읽어 주기';
+  var b2=document.createElement('button'); b2.type='button'; b2.setAttribute('data-strd','slow'); b2.textContent='🐢 천천히';
+  row.appendChild(b1); row.appendChild(b2);
+  if(flip && flip.parentNode){ flip.parentNode.insertBefore(row, flip); row.appendChild(flip); } else face.appendChild(row);
+  function text(){
+    var p=face.querySelector('.stp') || face;
+    return plain(p);
+  }
+  b1.onclick=function(){ if(cur==='norm'){ stop(); return; } speak(text(), false); };
+  b2.onclick=function(){ if(cur==='slow'){ stop(); return; } speak(text(), true); };
+  paint();
+}
+/* 낱말 풀이에 작은 🔊 */
+function tipSay(){
+  var t=document.querySelector('.sttip'); if(!t||t.querySelector('.tsay')) return;
+  var b=t.querySelector('b'); if(!b) return;
+  var w=(b.textContent||'').trim(); if(!w) return;
+  var s2=document.createElement('button'); s2.type='button'; s2.className='tsay'; s2.textContent='🔊';
+  s2.onclick=function(ev){ ev.stopPropagation(); speak(w,false); };
+  b.appendChild(s2);
+}
+var _sp=window.__stPage;
+window.__stPage=function(id,n){ stop(); _sp(id,n); setTimeout(addRow,0); setTimeout(addRow,160); };
+var _boot=window.__stBoot;
+window.__stBoot=function(){ if(_boot) _boot(); addRow(); };
+setInterval(function(){ window.__stBoot(); tipSay(); }, 300);
+})();
+
+</script>
+<script>
+/* ===== 영어 동화책 · 두 바퀴 읽기와 확인 문제 (2026-12-12) =====
+   1바퀴: 🔊 들으며 눈으로 따라 읽어요. 한글은 언제든 볼 수 있어요.
+   2바퀴: 같은 쪽을 다시. 「한글로 보기」를 누르면 확인 문제 하나가 먼저 떠요.
+          문제는 그림만 보고는 못 풀게, 숫자·말·낱말 뜻으로 냈어요.
+   끝: 스스로 읽은 쪽을 세어 줘요. */
+(function(){
+if(!window.__STORY||typeof window.__stPage!=='function') return;
+var ST=window.__STORY;
+ST.quiz=ST.quiz||{};
+ST.quiz['st-1']=[
+['strange 는 무슨 뜻일까요?',['이상한','부드러운','아주 작은'],0],
+['제페토는 얼마 동안 깎고 다듬었나요?',['밤새','한 시간','사흘'],0],
+['stiff 는 무슨 뜻일까요?',['뻣뻣한','빠른','무거운'],0],
+['제페토는 피노키오에게 뭐라고 했나요?',['학교에 가서 잘 배우렴','일찍 돌아오렴','조심해서 가렴'],0],
+['피노키오는 무엇을 까맣게 잊어버렸나요?',['학교','모자','이름'],0],
+['ticket 은 무슨 뜻일까요?',['표','책','돈'],0],
+['인형들은 피노키오를 뭐라고 불렀나요?',['우리 형제','우리 임금님','우리 손님'],0],
+['angry 는 무슨 뜻일까요?',['화난','슬픈','기쁜'],0],
+['인형사는 금화를 몇 닢 주었나요?',['다섯 닢','세 닢','열 닢'],0],
+['피노키오는 무슨 생각을 하며 집으로 갔나요?',['아버지가 기뻐하실 거야','과자를 사야지','집에 가기 싫다'],0],
+['여우는 다섯 닢을 몇 닢으로 만들어 준다고 했나요?',['오백 닢','오십 닢','열 닢'],0],
+['피노키오는 원래 어디로 갔어야 했나요?',['곧장 집','학교','인형극장'],0]];
+ST.quiz['st-2']=[
+['강도는 몇 명이었나요?',['둘','셋','하나'],0],
+['피노키오는 금화를 어디에 숨겼나요?',['입','주머니','모자'],0],
+['피노키오는 어떤 나무에 묶였나요?',['참나무','소나무','버드나무'],0],
+['nobody 는 무슨 뜻일까요?',['아무도 ~않다','누군가','모두'],0],
+['요정은 어디에서 피노키오를 보았나요?',['창밖을 내다보다가','숲길을 걷다가','꿈속에서'],0],
+['요정은 누구를 보냈나요?',['친구들','강도들','의사들'],0],
+['의사 셋은 어떻게 말했나요?',['저마다 다른 말을 했어요','모두 같은 말을 했어요','아무 말도 안 했어요'],0],
+['medicine 은 무슨 뜻일까요?',['약','물','우유'],0],
+['피노키오는 금화를 어떻게 했다고 말했나요?',['잃어버렸어요','숨겼어요','다 썼어요'],0],
+['코가 얼마나 길어졌나요?',['방에서 돌아설 수도 없었어요','손가락만큼','거의 안 길어졌어요'],0],
+['딱따구리는 몇 마리였나요?',['세 마리','한 마리','다섯 마리'],0],
+['요정은 무엇을 하라고 했나요?',['내일 학교에 가렴','금화를 찾아오렴','다시는 나가지 마렴'],0]];
+
+var CSS=
+ '.stlap{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#8A7A66;margin:0 0 6px}'
++'.stlap b{color:#C2703A}'
++'.stq{background:#FFFBF2;border:1px solid #EFE2C8;border-radius:14px;padding:13px 14px;margin-top:10px}'
++'.stq .qh{font-size:15px;font-weight:700;color:#5A4A33;line-height:1.5;margin-bottom:10px}'
++'.stq button{display:block;width:100%;text-align:left;border:1px solid #E3D3B4;background:#fff;'
++'color:#4A3C2A;border-radius:11px;padding:11px 13px;font-size:15px;margin-top:7px;cursor:pointer;min-height:44px}'
++'.stq button:active{background:#F7EEDC}'
++'.stq button.ok{background:#E8F4E2;border-color:#9CC98A}'
++'.stq button.no{background:#FBE9E6;border-color:#E0A79C}'
++'.stq .qr{margin-top:9px;font-size:13px;font-weight:700;color:#5A4A33}'
++'.stend{background:#FFFBF2;border:1px solid #EFE2C8;border-radius:14px;padding:15px;margin-top:12px;text-align:center}'
++'.stend .t{font-size:17px;font-weight:800;color:#C2703A}'
++'.stend .s{margin-top:7px;font-size:15px;color:#5A4A33}'
++'.stend .n{font-size:12px;color:#8A7A66;margin-top:5px}'
++'.stend button{margin-top:11px;border:0;background:#C2703A;color:#fff;border-radius:999px;'
++'padding:11px 22px;font-size:15px;font-weight:700;cursor:pointer;min-height:44px}';
+var s=document.createElement('style'); s.textContent=CSS; document.head.appendChild(s);
+
+var S={id:null, lap:1, solo:{}, asked:{}, seen:{}};
+function reset(id){ S={id:id, lap:1, solo:{}, asked:{}, seen:{}}; }
+
+function head(box,n,total){
+  var old=box.querySelector('.stlap'); if(old) old.remove();
+  var d=document.createElement('div'); d.className='stlap';
+  d.innerHTML=(S.lap===1?'🎧 <b>1바퀴</b> · 들으며 읽어요':'📖 <b>2바퀴</b> · 혼자 읽어요')
+    +'';
+  var pic=box.querySelector('.stpic');
+  if(pic) box.insertBefore(d,pic); else box.insertBefore(d,box.firstChild);
+}
+
+function ask(box,n,go){
+  var Q=(ST.quiz[S.id]||[])[n];
+  if(!Q||S.asked[n]){ go(); return; }
+  var fw=box.querySelector('#stfw'); if(!fw){ go(); return; }
+  if(box.querySelector('.stq')) return;
+  var d=document.createElement('div'); d.className='stq';
+  var h='<div class="qh">'+Q[0]+'</div>';
+  Q[1].forEach(function(c,i){ h+='<button type="button" data-qi="'+i+'">'+c+'</button>'; });
+  d.innerHTML=h;
+  fw.parentNode.insertBefore(d, fw.nextSibling);
+  d.scrollIntoView({block:'center',behavior:'smooth'});
+  [].slice.call(d.querySelectorAll('button')).forEach(function(b){
+    b.onclick=function(){
+      if(S.asked[n]) return;
+      var i=+b.getAttribute('data-qi'), right=(i===Q[2]);
+      S.asked[n]=true; if(right) S.solo[n]=true;
+      [].slice.call(d.querySelectorAll('button')).forEach(function(x,xi){
+        x.className=(xi===Q[2]?'ok':(xi===i?'no':'')); x.disabled=true; });
+      var r=document.createElement('div'); r.className='qr';
+      r.textContent=right?'🎉 맞았어요! 한글로 다시 볼까요?':'한글을 보고 다시 맞춰 봐요.';
+      d.appendChild(r);
+      setTimeout(function(){ go(); }, right?650:1100);
+    };
+  });
+}
+
+function endBox(box){
+  if(box.querySelector('.stend')) return;
+  var total=(ST.books[S.id].pages||[]).length, cnt=0;
+  for(var i=0;i<total;i++){ if(S.solo[i]||!S.seen[i]) cnt++; }
+  var d=document.createElement('div'); d.className='stend';
+  d.innerHTML='<div class="t">📖 다 읽었어요!</div>'
+   +'<div class="s">스스로 읽은 쪽 <b>'+cnt+' / '+total+'</b></div>'
+   +'<div class="n">한글을 안 보고 넘긴 쪽과, 문제를 한 번에 맞힌 쪽을 세었어요.</div>';
+  box.appendChild(d);
+}
+
+function lapBox(box){
+  if(box.querySelector('.stend')) return;
+  var d=document.createElement('div'); d.className='stend';
+  d.innerHTML='<div class="t">🎧 1바퀴 끝!</div>'
+   +'<div class="s">이제 한 번 더 읽어 볼까요?<br>이번엔 쪽마다 문제가 하나씩 나와요.</div>'
+   +'<button type="button" id="stlap2">📖 2바퀴 읽기 ▶</button>';
+  box.appendChild(d);
+  d.querySelector('#stlap2').onclick=function(){ S.lap=2; window.__stPage(S.id,0); };
+  d.scrollIntoView({block:'center',behavior:'smooth'});
+}
+
+/* 머리글이 1편으로 굳어 있던 것을 책에 맞게 고쳐요 */
+function bookTitle(id){
+  var ks=Object.keys(GRADES||{});
+  for(var g=0;g<ks.length;g++){ var G=GRADES[ks[g]]; if(!G||!G.units) continue;
+    for(var i=0;i<G.units.length;i++){ if(G.units[i] && G.units[i].story===id) return G.units[i].title||''; } }
+  return '';
+}
+function fixHead(){
+  var hd=document.querySelector('.sthead'); if(!hd) return;
+  var box=document.getElementById('stbox');
+  if(!box){ hd.remove(); return; }                       /* 동화 쪽이 아닌 차시엔 머리글을 두지 않아요 */
+  var id=box.getAttribute('data-book'), n=+(box.getAttribute('data-n')||0);
+  var t=bookTitle(id); if(!t) return;
+  var tot=((ST.books[id]||{}).pages||[]).length||12;
+  var s1=hd.querySelector('span'); if(s1 && s1.textContent.indexOf(t)<0) s1.textContent='🪆 '+t;
+  var s2=hd.querySelector('.stn'); if(s2 && s2.textContent!==(n+1)+' / '+tot) s2.textContent=(n+1)+' / '+tot;
+}
+setInterval(fixHead,300);
+
+/* 뒤집기·쪽넘김은 document 에 위임돼 있어서, 먼저 잡으려면 캡처로 들어야 해요 */
+document.addEventListener('click',function(e){
+ if(!e.target||!e.target.closest) return;
+ var box=document.getElementById('stbox'); if(!box) return;
+ var f=e.target.closest('[data-stflip]');
+ if(f){
+  if(S.lap!==2) return;
+  var fw=document.getElementById('stfw');
+  if(!fw||fw.classList.contains('on')) return;
+  var n=+box.getAttribute('data-n');
+  if(S.asked[n]){ S.seen[n]=true; return; }
+  e.preventDefault(); e.stopPropagation();
+  ask(box,n,function(){ S.seen[n]=true; fw.classList.add('on'); });
+  return;
+ }
+ var g=e.target.closest('[data-stgo]');
+ if(g&&!g.disabled){
+  var total=((ST.books[S.id]||{}).pages||[]).length;
+  var to=+g.getAttribute('data-stgo');
+  if(total&&to>=total){ e.preventDefault(); e.stopPropagation();
+   if(S.lap===1) lapBox(box); else endBox(box); }
+ }
+},true);
+
+var _sp=window.__stPage;
+window.__stPage=function(id,n){
+  if(S.id!==id) reset(id);
+  _sp(id,n);
+  var box=document.getElementById('stbox'); if(!box) return;
+  var total=(ST.books[id].pages||[]).length;
+  head(box,n,total);
+  var num=box.querySelector('.stnum'); if(num) num.style.display='none';
+  var dn=document.getElementById('stdone'); if(dn&&S.lap===1) dn.remove();
+  var nx=box.querySelector('[data-stgo="'+(n+1)+'"]');
+  if(n===total-1&&nx){ nx.disabled=false; nx.textContent=(S.lap===1?'1바퀴 끝 ▶':'다 읽었어요 ▶'); }
+};
+})();
+
+</script>
+
 
 </body>
 </html>
