@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>영어 목소리 점검</title>
+<style>
+:root{--bg:#FFF8EC;--fg:#1B2750;--ac:#F3B13B;--ln:#E3D7C0;--ok:#2E7D5B;--no:#C0392B}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,"Malgun Gothic",sans-serif;padding:16px;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}
+h1{font-size:1.25rem;margin:0 0 4px}
+p.sub{margin:0 0 16px;color:#6B6252;font-size:.92rem}
+section{background:#fff;border:2px solid var(--ln);border-radius:14px;padding:14px;margin-bottom:14px}
+h2{font-size:1.02rem;margin:0 0 10px}
+.big{font-size:1.5rem;font-weight:700;letter-spacing:.5px}
+button{font:inherit;border:2px solid var(--fg);background:var(--ac);color:var(--fg);border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer;min-height:48px}
+button.sec{background:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.row button{flex:1 1 auto;min-width:92px}
+ul{margin:8px 0 0;padding-left:0;list-style:none}
+li{padding:8px 10px;border:1px solid var(--ln);border-radius:10px;margin-bottom:6px;font-size:.9rem;word-break:break-word}
+li b{display:block;font-size:.98rem}
+.tag{display:inline-block;font-size:.78rem;padding:2px 8px;border-radius:999px;margin-right:4px}
+.t-ok{background:#DFF3E8;color:var(--ok)}
+.t-no{background:#FBE3E0;color:var(--no)}
+.t-use{background:#FFF0CC;color:#8A5A00}
+.note{font-size:.88rem;color:#6B6252;margin-top:10px}
+#res{font-size:.95rem;margin-top:10px;padding:10px;background:#F6F1E6;border-radius:10px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<h1>🔈 영어 목소리 점검</h1>
+<p class="sub">이 폰이 영어를 어떤 목소리로 읽는지 알아봐요.</p>
+
+<section>
+  <h2>1. behind 들어 보기</h2>
+  <div class="big">behind</div>
+  <div class="row">
+    <button onclick="go('behind',0.85)">보통 0.85</button>
+    <button class="sec" onclick="go('behind',0.6)">느리게</button>
+    <button class="sec" onclick="go('behind',1)">그대로 1.0</button>
+  </div>
+  <div class="row">
+    <button class="sec" onclick="go('be hind',0.85)">be hind 로 띄워서</button>
+    <button class="sec" onclick="goKo('behind')">한국어 목소리로 (견줘 보기)</button>
+  </div>
+  <div class="note">마지막 단추가 지금 들리는 소리와 <b>똑같다면</b>, 폰이 영어를 한국어 목소리로 읽고 있는 거예요.</div>
+</section>
+
+<section>
+  <h2>2. 다른 낱말도</h2>
+  <div class="row">
+    <button class="sec" onclick="go('museum',0.85)">museum</button>
+    <button class="sec" onclick="go('library',0.85)">library</button>
+    <button class="sec" onclick="go('about',0.85)">about</button>
+    <button class="sec" onclick="go('between',0.85)">between</button>
+    <button class="sec" onclick="go('It is behind the market.',0.8)">문장으로</button>
+  </div>
+</section>
+
+<section>
+  <h2>3. 이 폰의 목소리</h2>
+  <div id="list">찾는 중…</div>
+</section>
+
+<div id="res"></div>
+
+<script>
+var VO=[], EN=null, R=document.getElementById('res');
+function load(){
+  VO=speechSynthesis.getVoices()||[];
+  var en=VO.filter(function(v){ return /^en(-|_|$)/i.test(v.lang||''); });
+  var us=en.filter(function(v){ return /^en[-_]US/i.test(v.lang||''); });
+  EN=(us[0]||en[0]||null);
+  var h='';
+  if(!VO.length){ h='<p>아직 목소리를 못 찾았어요. 잠시 뒤 다시 보여요.</p>'; }
+  else if(!en.length){
+    h='<p><span class="tag t-no">영어 목소리 없음</span></p>'
+     +'<p>이 폰에는 영어 목소리가 깔려 있지 않아요. 그래서 <b>한국어 목소리가 영어 글자를 읽어</b> 「브하인드」처럼 들려요.</p>'
+     +'<p class="note">설정 → 일반 → 텍스트 음성 변환(TTS) → Google 음성 인식 및 합성 → 음성 데이터 설치 → <b>영어(미국)</b>를 받으면 고쳐져요.</p>';
+  } else {
+    h='<p><span class="tag t-ok">영어 목소리 '+en.length+'개</span></p><ul>';
+    en.forEach(function(v){
+      h+='<li>'+(v===EN?'<span class="tag t-use">지금 씀</span>':'')
+       +'<b>'+v.name+'</b>'+v.lang+(v.localService?' · 폰 안에 있음':' · 인터넷')
+       +'<div class="row"><button class="sec" onclick="one('+VO.indexOf(v)+')">이 목소리로 behind</button></div></li>';
+    });
+    h+='</ul>';
+  }
+  h+='<p class="note">폰 전체 목소리 '+VO.length+'개</p>';
+  document.getElementById('list').innerHTML=h;
+}
+load(); speechSynthesis.onvoiceschanged=load; setTimeout(load,800); setTimeout(load,2500);
+
+function speak(t,rate,v,lang){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  var u=new SpeechSynthesisUtterance(t);
+  u.lang=lang||'en-US'; u.rate=rate||0.85; u.pitch=1;
+  if(v) u.voice=v;
+  R.textContent='읽는 중: "'+t+'"\n빠르기 '+(rate||0.85)+' · 언어 '+u.lang+'\n목소리: '+(v? v.name+' ['+v.lang+']' : '(폰이 알아서 고름)');
+  setTimeout(function(){ speechSynthesis.speak(u); }, 120);
+}
+function go(t,r){ if(!EN) load(); speak(t,r,EN,'en-US'); }
+function goKo(t){ var k=VO.filter(function(v){ return /^ko/i.test(v.lang||''); })[0]; speak(t,0.85,k||null,'ko-KR'); }
+function one(i){ speak('behind',0.85,VO[i],VO[i].lang); }
+</script>
+</body>
+</html>
