@@ -57,6 +57,12 @@ li b{display:block;font-size:.96rem}
 </section>
 
 <section>
+  <h2>2. 두 방법을 나란히</h2>
+  <p class="hint">점검 ①과 공부방 앱은 목소리를 <b>다르게</b> 고를 수 있어요. 둘 다 「미국 영어」라도 소리가 달라요.</p>
+  <div id="cmp">찾는 중…</div>
+</section>
+
+<section>
   <h2>2. 목소리를 바꿔 가며</h2>
   <p class="hint">「behind」를 목소리마다 들어 봐요. 「브하인드」로 읽는 것이 있으면 그 이름을 알려 주세요.</p>
   <div id="list">찾는 중…</div>
@@ -74,7 +80,7 @@ function pickVoice(lang){
   var want=lang.toLowerCase(), two=want.slice(0,2);
   var vs=VOICES.filter(function(v){ return L(v).slice(0,2)===two; });
   if(!vs.length) return null;
-  var sc=function(v){ return (L(v)===want?6:0)
+  var sc=function(v){ return (L(v)===want?20:0)
     + (/natural|neural|enhanced|premium|siri|samantha|aria|jenny|ava|allison/i.test(v.name)?5:0)
     + (/online/i.test(v.name)?2:0)
     + (/google/i.test(v.name)?(two==='en'&&!ISAND?-3:2):0)
@@ -107,6 +113,32 @@ function speak(t,rate,v,lang,why){
 function raw(t,r){ var v=pickVoice("en-US"); speak(t,r,v,"en-US","옛 빠르기로 들어 보기"); }
 function one(i){ var v=VOICES[i]; speak('behind',0.85,v,v.lang,'목소리를 손으로 골랐어요'); }
 
+/* 점검 ①이 고르던 방법: 목록에서 첫 en-US */
+function firstUS(){
+  var us=VOICES.filter(function(v){ return /^en-US/i.test(String(v.lang||'').replace('_','-')); });
+  var en=VOICES.filter(function(v){ return /^en/i.test(v.lang||''); });
+  return us[0]||en[0]||null;
+}
+function cmpSay(k){
+  var v = k ? pickVoice('en-US') : firstUS();
+  speak('behind',0.85,v,'en-US', k ? '공부방 앱이 고르는 목소리' : '점검 ① 이 고르던 목소리');
+}
+function drawCmp(){
+  var a=firstUS(), b=pickVoice('en-US');
+  var none=(!a&&!b);
+  var same=!!(a&&b&&a.name===b.name&&a.lang===b.lang);
+  var h='<ul>';
+  h+='<li><span class="tag t-ok">점검 ① 방법</span><b>'+(a?a.name:'없음')+'</b>'+(a?a.lang:'')
+   +'<div class="row"><button onclick="cmpSay(0)">이 목소리로 behind</button></div></li>';
+  h+='<li><span class="tag t-use">공부방 앱 방법</span><b>'+(b?b.name:'없음')+'</b>'+(b?b.lang:'')
+   +'<div class="row"><button onclick="cmpSay(1)">이 목소리로 behind</button></div></li>';
+  h+='</ul><p class="hint">'+(none
+    ? '이 기계에는 <b>영어 목소리가 없어요.</b> 폰에서 열어 주세요.'
+    : same
+    ? '두 방법이 <b>같은 목소리</b>를 골랐어요. 그러면 까닭은 목소리가 아니라 다른 데 있어요.'
+    : '두 방법이 <b>다른 목소리</b>를 골랐어요. 두 단추를 눌러 견줘 보세요 — 어느 쪽이 「브하인드」인가요?')+'</p>';
+  document.getElementById('cmp').innerHTML=h;
+}
 function load(){
   VOICES=speechSynthesis.getVoices()||[];
   var en=VOICES.filter(function(v){ return /^en(-|_|$)/i.test(v.lang||''); });
@@ -126,6 +158,7 @@ function load(){
   }
   h+='<p class="hint">폰 전체 목소리 '+VOICES.length+'개</p>';
   document.getElementById('list').innerHTML=h;
+  try{ drawCmp(); }catch(e){}
 }
 load(); speechSynthesis.onvoiceschanged=load; setTimeout(load,800); setTimeout(load,2500);
 </script>
