@@ -7969,7 +7969,9 @@ function say(t){
     const lang=/[가-힣]/.test(t)?'ko-KR':'en-US', en=lang==='en-US', voice=pickVoice(lang), txt=sayNorm(t,en), n=++SAYN;
     /* 긴 글은 문장마다 나누어 읽어서 문장 사이에 자연스럽게 쉬어요. 물음표의 억양은 목소리가 스스로 내요 */
     const parts=en&&txt.length>80?(txt.match(/[^.!?]+[.!?]+|[^.!?]+$/g)||[txt]).map(s=>s.trim()).filter(Boolean):[txt];
-    const rate=en?(txt.split(' ').length<=2?.75:.8)*sayRate():.95;
+    /* 2026-12-15: 낱말 하나를 .75로 읽으니 behind·about처럼 첫 음절이 약한 낱말이
+       "브하인드"처럼 늘어져 들렸어요. .85로 올려 또렷하게 해요 (서이 앱은 .82) */
+    const rate=en?(txt.split(' ').length<=2?.85:.8)*sayRate():.95;
     if(en&&!voice&&VOICES.length) noEnTip();
     speechSynthesis.cancel();
     const go=()=>{ if(n!==SAYN) return; parts.forEach(s=>{ const u=new SpeechSynthesisUtterance(s); u.lang=lang; u.rate=rate; u.pitch=1; if(voice) u.voice=voice; speechSynthesis.speak(u); }); };
@@ -23756,7 +23758,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-14 (1)';
+const APPBUILD = '2026-12-15 (1)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
