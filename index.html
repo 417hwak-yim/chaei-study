@@ -208,12 +208,12 @@ th{font-family:'Jua',sans-serif; font-weight:400}
 .dslots,.dbank{display:flex; flex-wrap:wrap; justify-content:center; gap:5px; margin:12px 0}
 .dbank{min-height:60px; gap:8px; padding:10px; border-radius:16px; background:var(--paper)}
 .dslots{flex-wrap:nowrap}
-.slot{flex:0 1 54px; min-width:20px; height:clamp(42px,10vw,60px); border:2px dashed var(--ink); border-radius:12px; display:grid; place-items:center; background:var(--paper)}
+.slot{flex:0 1 56px; min-width:48px; height:clamp(50px,12vw,60px); border:2px dashed var(--ink); border-radius:12px; display:grid; place-items:center; background:var(--paper)}
 .slot.over{border-style:solid; border-color:var(--u); background:var(--card)}
 .slot.ok{border-style:solid; border-color:var(--ok); background:var(--okbg)}
 .slot.no{border-style:solid; border-color:var(--no); background:var(--nobg)}
 .wgap{flex:0 0 10px}
-.dtile{width:clamp(27px,7.2vw,46px); height:clamp(36px,8.6vw,50px); padding:0; display:grid; place-items:center; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab}
+.dtile{width:clamp(46px,12vw,56px); height:clamp(48px,12vw,58px); padding:0; display:grid; place-items:center; touch-action:none; user-select:none; -webkit-user-select:none; cursor:grab}
 .dtile.drag{position:relative; z-index:5; cursor:grabbing; box-shadow:0 8px 14px rgba(27,39,80,.3)}
 .slot .dtile{width:100%; height:100%; box-shadow:none; border-color:transparent; background:none}
 .gap{display:inline-block; min-width:1.1em; border-bottom:4px solid var(--u); color:var(--u); text-align:center; margin:0 2px}
@@ -7798,11 +7798,18 @@ function kqGame(u){ const s=GS(u.g);
   if(s==='read') return ['cox','⭕','글 내용 OX','글의 내용과 맞으면 O, 틀리면 X를 골라요'];
   if(s==='mor') return ['cox','💗','바른 마음 OX','이야기와 바른 행동에 맞으면 O, 틀리면 X를 골라요'];
   return ['cox','⭕','개념 OX','배운 내용이 맞으면 O, 틀리면 X를 골라요']; }
+/* CHOFIX 2026-12-17: 초성 퀴즈는 한글 낱말로만 낼 수 있어요.
+   피노키오 같은 영어 동화는 한글 낱말이 하나도 없어서, 시작 단추를 눌러도
+   아무 일도 일어나지 않았어요. 그런 단원에는 초성 퀴즈 대신 번개 낱말을 줘요. */
+function CHOOK(u){ try{
+  if((u.words||[]).some(function(w){ return /[가-힣]/.test(String(w.en||'')) })) return true;
+  return (u.dic||[]).some(function(t){ return /[가-힣]/.test(String(t)) });
+}catch(e){ return false; } }
 function GAMES(u){
   if(u.math) return [['calc','⚡','번개 계산','60초 동안 계산 문제를 많이 풀어요'],['big','⚖️','더 큰 쪽 고르기','둘 중에서 더 큰 쪽을 빨리 골라요']];
   if(u.hanja) return [['flash','⚡','번개 한자','한자의 뜻과 소리를 빨리 골라요'],['build','🧩','한자어 만들기','풀이에 알맞은 한자어를 골라요']];
   if(u.gq) return [['fix','🔍','틀린 낱말 찾기','문장에서 틀린 낱말을 찾아 눌러요'],['blank','⚡','번개 빈칸','빈칸에 알맞은 말을 빨리 골라요']];
-  if(u.kq) return [kqGame(u),['cho','🔤','초성 퀴즈','초성을 보고 낱말을 맞혀요']].concat(u.ap.concat(u.ap2||[]).some(g=>g.cls)?[['sort','🧺','바구니에 담기','알맞은 바구니를 빨리 골라요']]:[]);
+  if(u.kq) return [kqGame(u),CHOOK(u)?['cho','🔤','초성 퀴즈','초성을 보고 낱말을 맞혀요']:['mean','⚡','번개 낱말','뜻을 보고 낱말을  리 골라요']].concat(u.ap.concat(u.ap2||[]).some(g=>g.cls)?[['sort','🧺','바구니에 담기','알맞은 바구니를 빨리 골라요']]:[]);
   return [['listen','🎧','듣고 고르기','소리를 듣고 뜻을 빨리 골라요'],['mean','⚡','번개 낱말','뜻을 보고 낱말을 빨리 골라요']];
 }
 function sprintQ(u,kind){
@@ -7828,7 +7835,9 @@ function sprintQ(u,kind){
     if(!c.length) return sprintQ(u,'blank');
     const p=one(c); return {inst:'틀린 낱말을 찾아 누르세요.',stim:'<div class="meter">'+p.x.ko+'</div>',row:1,ch:p.B.map((t,k)=>({h:en(t),ok:k===p.k})),ex:'바른 문장: '+p.x.full}; }
   if(kind==='blank'){ const x=one(u.items); return {inst:'빈칸에 알맞은 말을 고르세요.',stim:'<div class="line en">'+x.gap+'</div><div class="meter">'+x.ko+'</div>',ch:shuffle([x.ans,...x.ws]).map(o=>({h:en(o),ok:o===x.ans})),ex:x.full}; }
-  if(kind==='cho'){ const P=W.map(w=>({t:w.en,ko:w.ko})).concat((u.dic||[]).map(t=>({t:t.replace(/[.?!]/g,''),ko:''}))).filter(x=>/[가-힣]/.test(x.t)), w=one(P);
+  if(kind==='cho'){ const P=W.map(w=>({t:w.en,ko:w.ko})).concat((u.dic||[]).map(t=>({t:t.replace(/[.?!]/g,''),ko:''}))).filter(x=>/[가-힣]/.test(x.t));
+    if(!P.length) return sprintQ(u,'mean');
+    const w=one(P);
     return {inst:'초성을 보고 알맞은 낱말을 고르세요.',stim:'<div class="chobig">'+CHO(w.t)+'</div>'+(w.ko?MTX(w.ko):''),ch:four(w,P,x=>CHO(x.t),x=>mth(x.t)),ex:CHO(w.t)+' → '+w.t}; }
   if(kind==='cox'){ const a=one(u.ox||[]).split('|'); return {inst:'맞으면 O, 틀리면 X를 고르세요.',stim:MTX(a[0]),row:1,ch:[{h:'<b style="font-size:1.7rem;color:#2FA36B">O</b>',ok:a[1]==='O'},{h:'<b style="font-size:1.7rem;color:#E4485F">X</b>',ok:a[1]==='X'}],ex:(a[1]==='O'?'맞아요. ':'틀려요. ')+(a[2]||'')}; }
   if(kind==='pas'||kind==='exp'){ const e=one((u.ap||[]).concat(u.ap2||[]).filter(x=>x.pas&&x.q)), a=one(e.q).split('|');
@@ -9031,12 +9040,15 @@ function bindQ(q){
     [...bank.children].forEach(t=>{
       t.addEventListener('pointerdown',e=>{ if(locked) return; e.preventDefault(); drag={t,x:e.clientX,y:e.clientY,moved:false,id:e.pointerId}; try{t.setPointerCapture(e.pointerId)}catch(_){} });
       t.addEventListener('pointermove',e=>{ if(!drag||drag.t!==t) return; const dx=e.clientX-drag.x, dy=e.clientY-drag.y;
-        if(!drag.moved&&Math.hypot(dx,dy)<7) return; drag.moved=true; t.classList.add('drag'); t.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)';
+        if(!drag.moved&&Math.hypot(dx,dy)<16) return; drag.moved=true; t.classList.add('drag'); t.style.transform='translate('+dx+'px,'+dy+'px) scale(1.12)';
         t.style.pointerEvents='none'; const over=slotAt(e.clientX,e.clientY); t.style.pointerEvents=''; slots.forEach(x=>x.classList.toggle('over',x===over)); });
       const end=e=>{ if(!drag||drag.t!==t) return; const d=drag; drag=null; try{t.releasePointerCapture(d.id)}catch(_){}
         t.classList.remove('drag'); t.style.transform=''; slots.forEach(x=>x.classList.remove('over'));
         if(e.type==='pointercancel') return;
-        if(d.moved){ t.style.pointerEvents='none'; const over=slotAt(e.clientX,e.clientY); t.style.pointerEvents=''; put(t,over); }
+        if(d.moved){ t.style.pointerEvents='none'; var over=slotAt(e.clientX,e.clientY); t.style.pointerEvents='';
+          /* DTILE 2026-12-17:     밖에 놓아도  돌려 내지 않고    에 넣어 줘요 */
+          if(!over && !t.parentElement.classList.contains('slot')) over=slots.find(function(x){ return !x.firstElementChild }) || null;
+          put(t,over); }
         else if(t.parentElement.classList.contains('slot')) put(t,null);
         else{ const empty=slots.find(x=>!x.firstElementChild); if(empty) put(t,empty); } };
       t.addEventListener('pointerup',end); t.addEventListener('pointercancel',end);
@@ -23824,7 +23836,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-16 (9)';
+const APPBUILD = '2026-12-17 (10)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -26597,6 +26609,10 @@ try{
   css.textContent =
     '#slots.ofull .tile{padding:.42em .16em!important;margin:-.42em -.16em!important;position:relative;z-index:1}'
   + '#slots.ofull .tile:active{background:#FFF1C9!important;border-radius:8px}'
+  /* 올리기 전 낱말도 누를 자리를 확실히 확보하고, 눌렸다는 표시를 줄요 */
+  + '.bank .tile,#bank .tile{min-width:52px;min-height:52px;transition:transform .06s,background .06s}'
+  + '.bank .tile:active,#bank .tile:active,.slots .tile:active{background:#FFE9A8!important;transform:scale(.94)}'
+  + '.slots,.bank,#slots,#bank{gap:10px}'
   + '.ordund{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:4px 0 2px}'
   + '.ordund button{font-family:inherit;font-size:.95rem;font-weight:800;border:2px solid #8A93A8;background:#fff;color:#3A4254;border-radius:999px;padding:9px 16px;min-height:44px;box-shadow:0 2px 0 #8A93A8}'
   + '.ordund button:active{transform:translateY(2px);box-shadow:none}'
