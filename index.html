@@ -7984,7 +7984,12 @@ function hintFor(q,n){
 const BINTRO={read:'돋보기 안경을 쓴 꼼꼼한 친구예요. 글 속에 숨은 답을 함께 찾아 줘요.',book:'책을 술술 읽는 책벌레예요. 읽은 책을 책장에 꽂아 주고, 오늘의 책도 골라 줘요.',kor:'글자를 또박또박 읽고 쓰는 걸 좋아해요. 낱말 뜻을 함께 익혀요.',math:'무엇이든 차근차근 세어서 척척 풀어내요. 계산이 막히면 불러요.',sci:'“왜 그럴까?”가 입버릇이에요. 실험 이야기를 제일 좋아해요.',soc:'온 세상을 두루두루 다녀요. 옛날과 오늘날 이야기를 들려줘요.',hist:'금관을 쓴 옛이야기꾼이에요. 사진을 보여 주며 우리 역사를 들려줘요.',eng:'언제나 “Hello!” 하고 인사해요. 큰 소리로 따라 말하게 도와줘요.',voca:'낱말을 하루에 조금씩 모으는 수집가예요. Day 하나씩 함께해요.',gram:'문장의 규칙을 정리하는 걸 좋아해요. 첫 글자는 대문자!',lis:'헤드폰을 쓴 귀 밝은 친구예요. 대화를 두 목소리로 들려주고, 듣기평가처럼 문제를 내요.',hanja:'서당에서 온 훈장님이에요. 한자의 뜻으로 낱말의 뜻을 풀어 줘요.',code:'반짝이는 머리띠를 한 로봇 친구예요. 명령을 차례대로 생각하도록 도와줘요.',econ:'멋진 모자를 쓴 알뜰한 친구예요. 용돈을 현명하게 쓰는 법을 알려 줘요.',art:'베레모를 쓴 예술가 친구예요. 음악과 그림 이야기를 들려줘요.',mor:'하트를 단 다정한 친구예요. 이야기 속 인물의 마음을 함께 헤아려 줘요.',
   hint:'문제 아래에서 기다리다가 “힌트 주세요!”를 누르면 반짝하고 나타나요. 한 문제에 두 번까지 도와줘요.',cheer:'정답을 맞히면 누구보다 먼저 손뼉을 쳐요. 연속으로 맞히면 더 신나 해요.',up:'틀렸을 때 나타나서 “괜찮아, 다시 보자.” 하고 풀이를 알려 줘요.'};
 function budIntro(){
-  const card=(k,role)=>'<div class="budcard" style="--u:'+(BUDS[k].col||SUBJ[k].color)+'">'+BUD(k,k==='cheer'?'happy':'')+'<div><small>'+role+'</small><b>'+BUDS[k].n+'</b><span>'+BINTRO[k]+'</span></div></div>';
+  /* BINTRO2 2026-12-20: 도우미 소개가 빠져 있던 친구들이에요.
+   과목이 늘 때 소개를 놓치면 이름 아래가 비어 보여요. 이미 있는 것은 덮지 않아요. */
+(function(){ try{ var A={'fr':'프랑스에서 온 친구예요. 봉주르! 하고 인사하며 소리부터 익혀 줘요.','hjv':'글자 하나의 뜻으로 낱말 뜻을 풀어 주는 친구예요. 처음 보는 낱말도 짐작하게 도와줘요.','ja':'일본에서 온 친구예요. 히라가나와 가타카나를 하나씩 알려 줘요.','mix':'이리저리 생각을 뒤집어 보는 친구예요. 답이 하나가 아닌 문제를 함께 풀어요.','story':'이야기보따리를 든 친구예요. 영어 동화를 장면마다 읽어 줘요.','word':'영어 낱말을 하루에 조금씩 모으는 친구예요. 듣고 따라 말하도록 도와줘요.'};
+  Object.keys(A).forEach(function(k){ if(!BINTRO[k]) BINTRO[k]=A[k]; });
+}catch(e){} })();
+  const card=(k,role)=>'<div class="budcard" style="--u:'+(BUDS[k].col||SUBJ[k].color)+'">'+BUD(k,k==='cheer'?'happy':'')+'<div><small>'+role+'</small><b>'+BUDS[k].n+'</b><span>'+(BINTRO[k]||((SUBJ[k]&&SUBJ[k].name)||'')+' 공부를 함께하는 친구예요.')+'</span></div></div>';   /* BINTRO2 2026-12-20 */
   return '<details class="budintro"><summary>🤝 도우미 친구들</summary><p>공부할 때 곁에서 도와주는 친구들이에요.</p><h3>문제를 풀 때 만나요</h3><div class="budgrid">'+card('hint','힌트를 주는 친구')+card('cheer','칭찬해 주는 친구')+card('up','응원해 주는 친구')+card('book','책 읽기를 도와주는 친구')+'</div><h3>과목마다 만나요</h3><div class="budgrid">'+Object.keys(SUBJ).filter(k=>BUDS[k]).map(k=>card(k,SUBJ[k].name+' 도우미')).join('')+'</div></details>';
 }
 /* 처음 화면: 도우미가 한 명씩 차례로 나와 격려해요 */
@@ -13095,8 +13100,10 @@ const WHYCFG={big:false,after:'news',sk:'e3-view'};
   /* 오늘 끝낸 복습은 ‘할 복습’ 개수에서 빼요 */
   function fixDue(a){ return a.map(x=>{ if(x[6]) x[4]=false; return x; }); }
   function items(){ const c=counts(), W=weakList(14), wl=W.filter(x=>!x.done).length;
-    return fixDue([].concat(W.length?[['weak','🎯','약한 단원 다시 풀기',wl?'정답률 낮은 단원 '+wl+'개 · '+W.map(x=>x.u.title).slice(0,2).join(', '):'오늘 다시 풀기 끝!',wl>0,'#E07A2D',!wl]]:[]).concat([['voca','🔤','영어 낱말 복습',c.vl?(c.v?'오늘 '+Math.min(10,c.v)+'개 · 배운 낱말 '+c.vl+'개':'오늘 복습 끝! · 배운 낱말 '+c.vl+'개'):'낱말 만나기를 끝내면 열려요',c.v>0,'#E0457B',c.vd||(c.vl>0&&!c.v)],
-      ['wrong','🔁','틀린 문제 다시 풀기',c.wa?(c.wd?'오늘 복습 끝! · 노트에 '+c.wa+'개':c.w?'오늘 '+Math.min(10,c.w)+'개 · 노트에 '+c.wa+'개':'오늘 다시 풀 문제 없음 · 노트에 '+c.wa+'개'):'틀린 문제가 생기면 여기에 모여요',c.w>0,'#D9534F',c.wd||(c.wa>0&&!c.w)],
+    return fixDue([].concat(W.length?[['weak','🎯','약한 단원 다시 풀기',wl?'정답률 낮은 단원 '+wl+'개 · '+W.map(x=>x.u.title).slice(0,2).join(', '):'오늘 다시 풀기 끝!',wl>0,'#E07A2D',!wl]]:[]).concat([/* RVTRUE 2026-12-20: 완료 도장은 오늘 정말 푼 날만 찍혀요.
+   꺼낼 낱말이 없는 날은 '오늘은 꺼낼 낱말이 없어요'라고 사실대로 적어요. */
+      ['voca','🔤','영어 낱말 복습',c.vl?(c.v?'오늘 '+Math.min(10,c.v)+'개 · 배운 낱말 '+c.vl+'개':(c.vd?'오늘 복습 끝! · 배운 낱말 '+c.vl+'개':'오늘은 꺼낼 낱말이 없어요 · 배운 낱말 '+c.vl+'개')):'낱말 만나기를 끝내면 열려요',c.v>0,'#E0457B',!!c.vd],
+      ['wrong','🔁','틀린 문제 다시 풀기',c.wa?(c.wd?'오늘 복습 끝! · 노트에 '+c.wa+'개':c.w?'오늘 '+Math.min(10,c.w)+'개 · 노트에 '+c.wa+'개':'오늘 다시 풀 문제 없음 · 노트에 '+c.wa+'개'):'틀린 문제가 생기면 여기에 모여요',c.w>0,'#D9534F',!!c.wd]   /* RVTRUE 2026-12-20 */,
       ['steps','🧮','수학 풀이 과정',c.st?'오늘 연습 끝!':'식 세우기부터 답까지 3문제',!c.st,'#2FA36B',c.st],
       ['week','📝','주말 누적 평가',c.wk?'이번 주 평가 끝!':c.we?'이번 주에 배운 것 15문제':'일요일 보따리에서 열려요',c.we&&!c.wk,'#8A5CF0',c.wk],
       ['rep','👪','부모님 리포트','최근 7일 공부 기록',false,'#1B2750']])); }
@@ -15819,7 +15826,7 @@ const DADREV = [
   function listView() { const G = stages(), byS = {}; G.forEach(g => (byS[g.s.id] = byS[g.s.id] || []).push(g));
     let h = '<button class="back" data-go="start">← 처음 화면</button><section class="panel dadpanel"><h2>👨‍👧 아빠와 복습</h2>'
       + '<p class="lead">아빠와 공부한 자료 하나로 이틀(어려운 차시는 사흘) 복습해요.<br>1일차는 <b>학습지와 같은 문제</b>, 2일차는 <b>숫자를 바꾼 문제</b>, 3일차는 <b>한 번 더 다지기</b>예요.<br>자료가 여러 개면 올린 차례대로 이어서 해요.<br>새 자료가 없는 날은 <b>지난 공부 다시 보기</b>가 나와요.</p>';
-    { const RV = G.filter(g => g.rv).reverse().slice(0, 7); if (RV.length) { const b = SB(RV[0].s.subj); h += '<div class="dadlist"><div class="dadgrpset" style="--u:#8A5CF0"><div class="dadgh"><span class="dadmk">🔁</span><span class="dadtt"><small>새 자료가 없는 날</small><b>지난 공부 다시 보기</b></span></div>' + RV.map(g => { const st = status(g), r = St()[g.key]; return '<button class="dadset ' + st.k + '" style="--u:#8A5CF0" data-go="dad:' + g.i + '"><span class="dadtt"><b>' + (g.day === today() ? '오늘' : ddate(g.day)) + ' · ' + H(String(g.s.title).replace('지난 공부 다시 보기 · ', '')) + '</b><span class="dadst">' + (st.k === 'done' ? '✅ ' : '') + st.t + ' · 같은 문제 + 숫자 바꾼 문제 ' + g.p.length + ' + 퀴즈 ' + g.z.length + (r ? ' · 지난번 ' + r.right + '/' + r.n : '') + '</span></span><span class="dadgo">▶</span></button>'; }).join('') + '</div></div>'; } }
+    { const RV = G.filter(g => g.rv).reverse().slice(0, 7); if (RV.length) { const b = SB(RV[0].s.subj); h += '<div class="dadlist"><div class="dadgrpset" style="--u:#8A5CF0"><div class="dadgh"><span class="dadmk">🔁</span><span class="dadtt"><small>새 자료가 없는 날</small><b>지난 공부 다시 보기</b></span></div>' + RV.map(g => { const st = status(g), r = St()[g.key]; return '<button class="dadset ' + st.k + '" style="--u:#8A5CF0" data-go="dad:' + g.i + '"><span class="dadtt"><b>' + (g.day === today() ? '오늘' : ddate(g.day)) + ' · ' + H(String(g.s.title).replace('지난 공부 다시 보기 · ', '')) + '</b><span class="dadst">' + (st.k === 'done' ? '✅ ' : '') + st.t + ' · 같은 문제 + 숫자 바꾼 문제 ' + g.p.length + ' + 퀴즈 ' + g.z.length + (r && r.n != null && r.right != null ? ' · 지난번 ' + r.right + '/' + r.n : '')   /* DADSCORE 2026-12-20: 점수가 없는 옛 기록은 숨겨요 */ + '</span></span><span class="dadgo">▶</span></button>'; }).join('') + '</div></div>'; } }
     /* 지금 할 것 → 기다리는 것 → 다 한 것 순서 */
     const rank = s => { const gs = byS[s.id] || []; return gs.some(g => isOpen(g) && !St()[g.key]) ? 0 : gs.some(g => !isOpen(g)) ? 1 : 2; };
     const L = sets().map((s, j) => [s, j]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(x => x[0]);
@@ -15827,7 +15834,7 @@ const DADREV = [
     else h += '<div class="dadlist">' + L.map(s => { const b = SB(s.subj);
       return '<div class="dadgrpset" style="--u:' + b[1] + '"><div class="dadgh"><span class="dadmk">' + b[2] + '</span><span class="dadtt"><small>' + b[0] + ' · ' + ddate(s.d) + ' 아빠와 공부' + (s.src ? ' · ' + H(s.src) : '') + '</small><b>' + H(s.title) + '</b></span></div>'
         + (byS[s.id] || []).map(g => { const st = status(g), r = St()[g.key];
-          return '<button class="dadset ' + st.k + '" style="--u:' + b[1] + '"' + (st.k === 'lock' ? ' disabled' : ' data-go="dad:' + g.i + '"') + '><span class="dadtt"><b>' + (g.lab || '복습') + '</b><span class="dadst">' + (st.k === 'lock' ? '🔒 ' : st.k === 'done' ? '✅ ' : '') + st.t + ' · 문제 ' + buildSeq(g).filter(q => q.ph === 'p').length + ' + 퀴즈 ' + g.z.length + (r ? ' · 지난번 ' + r.right + '/' + r.n : '') + '</span></span><span class="dadgo">' + (st.k === 'lock' ? '🔒' : '▶') + '</span></button>'; }).join('') + '</div>'; }).join('') + '</div>';
+          return '<button class="dadset ' + st.k + '" style="--u:' + b[1] + '"' + (st.k === 'lock' ? ' disabled' : ' data-go="dad:' + g.i + '"') + '><span class="dadtt"><b>' + (g.lab || '복습') + '</b><span class="dadst">' + (st.k === 'lock' ? '🔒 ' : st.k === 'done' ? '✅ ' : '') + st.t + ' · 문제 ' + buildSeq(g).filter(q => q.ph === 'p').length + ' + 퀴즈 ' + g.z.length + (r && r.n != null && r.right != null ? ' · 지난번 ' + r.right + '/' + r.n : '')   /* DADSCORE 2026-12-20: 점수가 없는 옛 기록은 숨겨요 */ + '</span></span><span class="dadgo">' + (st.k === 'lock' ? '🔒' : '▶') + '</span></button>'; }).join('') + '</div>'; }).join('') + '</div>';
     show(h + '</section>'); }
 
   /* ---------- ① 개념 확인 → ② 문제 → ③ 퀴즈 ---------- */
@@ -24537,7 +24544,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-20 (19)';
+const APPBUILD = '2026-12-20 (20)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
