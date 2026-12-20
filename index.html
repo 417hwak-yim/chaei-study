@@ -13102,8 +13102,8 @@ const WHYCFG={big:false,after:'news',sk:'e3-view'};
   function items(){ const c=counts(), W=weakList(14), wl=W.filter(x=>!x.done).length;
     return fixDue([].concat(W.length?[['weak','🎯','약한 단원 다시 풀기',wl?'정답률 낮은 단원 '+wl+'개 · '+W.map(x=>x.u.title).slice(0,2).join(', '):'오늘 다시 풀기 끝!',wl>0,'#E07A2D',!wl]]:[]).concat([/* RVTRUE 2026-12-20: 완료 도장은 오늘 정말 푼 날만 찍혀요.
    꺼낼 낱말이 없는 날은 '오늘은 꺼낼 낱말이 없어요'라고 사실대로 적어요. */
-      ['voca','🔤','영어 낱말 복습',c.vl?(c.v?'오늘 '+Math.min(10,c.v)+'개 · 배운 낱말 '+c.vl+'개':(c.vd?'오늘 복습 끝! · 배운 낱말 '+c.vl+'개':'오늘은 꺼낼 낱말이 없어요 · 배운 낱말 '+c.vl+'개')):'낱말 만나기를 끝내면 열려요',c.v>0,'#E0457B',!!c.vd],
-      ['wrong','🔁','틀린 문제 다시 풀기',c.wa?(c.wd?'오늘 복습 끝! · 노트에 '+c.wa+'개':c.w?'오늘 '+Math.min(10,c.w)+'개 · 노트에 '+c.wa+'개':'오늘 다시 풀 문제 없음 · 노트에 '+c.wa+'개'):'틀린 문제가 생기면 여기에 모여요',c.w>0,'#D9534F',!!c.wd]   /* RVTRUE 2026-12-20 */,
+      ['voca','🔤','영어 낱말 복습',c.vl?(c.v?'오늘 '+Math.min(10,c.v)+'개 · 배운 낱말 '+c.vl+'개':(c.vd?'오늘 복습 끝! · 배운 낱말 '+c.vl+'개':'오늘은 꺼낼 낱말이 없어요 · 배운 낱말 '+c.vl+'개')):'낱말 만나기를 끝내면 열려요',c.v>0,'#E0457B',c.vd||(c.vl>0&&!c.v)]   /* RVTRUE2 2026-12-20: 할 일이 없는 날도 '끝난 칸'으로 쳐야 보따리 다음 칸이 열려요 */,
+      ['wrong','🔁','틀린 문제 다시 풀기',c.wa?(c.wd?'오늘 복습 끝! · 노트에 '+c.wa+'개':c.w?'오늘 '+Math.min(10,c.w)+'개 · 노트에 '+c.wa+'개':'오늘 다시 풀 문제 없음 · 노트에 '+c.wa+'개'):'틀린 문제가 생기면 여기에 모여요',c.w>0,'#D9534F',c.wd||(c.wa>0&&!c.w)]   /* RVTRUE2 2026-12-20 */,
       ['steps','🧮','수학 풀이 과정',c.st?'오늘 연습 끝!':'식 세우기부터 답까지 3문제',!c.st,'#2FA36B',c.st],
       ['week','📝','주말 누적 평가',c.wk?'이번 주 평가 끝!':c.we?'이번 주에 배운 것 15문제':'일요일 보따리에서 열려요',c.we&&!c.wk,'#8A5CF0',c.wk],
       ['rep','👪','부모님 리포트','최근 7일 공부 기록',false,'#1B2750']])); }
@@ -22100,7 +22100,36 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
       B.nog = 1; try { persist(); } catch (e) {}
     }
     if (!B.mixLast && !(B.gr || []).length && B.parts) { const u = B.parts.filter(p => p.k !== 'mix'), m = B.parts.filter(p => p.k === 'mix'); B.parts = u.concat(m); B.mixLast = 1; try { persist(); } catch (e) {} }
+    /* BDLORDER 2026-12-20: 「주말 누적 평가」는 보따리의 마지막 칸이에요.
+       그런데 짧은 복습 묶음을 뒤로 보내는 정리 때문에 평가가 앞으로 와 버렸어요.
+       그래서 차례가 10. 주말 평가 → 11. 영어 낱말 … 처럼 뒤집혀 보였어요.
+       평가를 늘 맨 끝에 두고, 이미 끝낸 칸의 번호도 함께 옮겨 줘요. */
+    if (!B.wkLast && B.parts && B.parts.length) {
+      try {
+        const old = B.parts;
+        const u = old.filter(p => p.k !== 'mix' && p.k !== 'week');
+        const m = old.filter(p => p.k === 'mix');
+        const w = old.filter(p => p.k === 'week');
+        const next = u.concat(m, w);
+        if (next.length === old.length) {
+          B.gr = (B.gr || []).map(i => next.indexOf(old[i])).filter(i => i >= 0);
+          B.parts = next;
+        }
+      } catch (e) {}
+      B.wkLast = 1; try { persist(); } catch (e) {}
+    }
+
     return B; }
+  /* BDLPASS 2026-12-20: 복습 상자에서 그 칸이 오늘 '할 일'로 반짝이는지 물어봐요.
+     알 수 없으면 예전처럼 '할 일이 있다'로 봐서 함부로 건너뛰지 않아요. */
+  function rvTodo(k) {
+    try {
+      const it = (window.__rv && typeof __rv.items === 'function') ? __rv.items() : null;
+      if (!it) return true;
+      const row = it.find(y => y[0] === k);
+      return row ? !!row[4] : false;
+    } catch (e) { return true; }
+  }
   /* 한 칸이 끝났는지 */
   function isDone(p) { const R = STATE.rv || {}, n = dayN(new Date()), today = dkP(new Date()); try {
       if (p.k === 'unit') { const W = STATE.wlog || [];
@@ -22111,7 +22140,12 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
           if (uu && uu.id !== p.id && W.some(x => x.id === uu.id && x.d === today)) return true; } catch (e) {}
         return false; }
       if (p.k === 'week') return Object.values(R.wk || {}).some(x => x.d === n);
-      if (p.k === 'mix') return p.steps.every(x => (R.dn || {})[x.k] === n);
+      /* BDLPASS 2026-12-20: 「영어 낱말」이나 「틀린 문제」는 그날 꺼낼 것이 없는 날이 있어요.
+         그런 날은 아무리 눌러도 풀 것이 없어서 칸이 끝나지 않았고,
+         마지막 「주말 누적 평가」가 영영 열리지 않았어요.
+         오늘 할 것이 아예 없는 칸은 지나간 것으로 봐요. */
+      if (p.k === 'mix') return p.steps.every(x => (R.dn || {})[x.k] === n || !rvTodo(x.k));
+
       return (R.dn || {})[p.k] === n; } catch (e) { return false; } }
   /* 묶음 카드는 아직 안 한 것부터 열어요 */
   /* BDLUI 2026-12-20: 「보따리의 수학 칸이 학습 완료가 안 돼요」 고침
@@ -24544,7 +24578,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-20 (20)';
+const APPBUILD = '2026-12-20 (21)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
