@@ -837,7 +837,7 @@ button,summary,[role="button"],label.btn,.choice,.tile{touch-action:manipulation
 /* HJVPSG2 2026-12-20: 어휘 활용하기 글 */
 .hjpsg{margin:10px 0;padding:14px 15px;border-radius:14px;background:#F7F4EC;border:1px solid #E6DFD0;line-height:1.85;font-size:1.02rem;word-break:keep-all}
 .hjpsg.q{font-size:.97rem;line-height:1.75;margin-bottom:10px;max-height:none}
-</style>
+/* BGSIMPLE 2026-12-20: 보드게임 카드는 아이콘과 제목, 오늘 했는지만 보여요. 설명 글이 카드마다 길이도 글자 크기도 제각각이라 어수선했고, 카드가 길어져 아래쪽 게임은 한 화면에 들어오지도 않았어요. */.bgcard p{display:none!important}.bgcard small:not(.bgtoday){display:none!important}.bgcard{padding:13px 16px;margin:9px 0}.bgcard h3{margin:0;font-size:1.18rem;line-height:1.35}.bgcard small.bgtoday{display:block;margin-top:5px;font-size:.82rem;font-weight:700;opacity:.75}/* BGMARK 2026-12-20 */.bgcard small.bgtoday.done{color:#1E7F4F}.bgcard small.bgtoday.yet{color:#6B7280;opacity:.85}</style>
 <style>/* 영어 듣기 */
 .lisbox{border:2px solid #D8DEEA; border-radius:14px; padding:10px 12px; margin:8px 0; background:#F7FAFF; min-width:0}
 .lisbox .row{gap:8px; flex-wrap:wrap; align-items:center}
@@ -9926,7 +9926,7 @@ let MGSRC=null; const MGSRCGET=()=>MGSRC||(MGSRC=JSON.parse(document.getElementB
    시간이 끝나면 게임이 저장돼서 다음에 그 게임이 열리면 이어서 해요. */
 const MGAMES={bubble:['🫧','말랑팝 방울 슈터'],bfit:['🧩','블록 퍼즐'],galaga:['🚀','하늘 갤러그'],ddr:['🎵','손가락 DDR'],drop:['🔢','2048 블록 드롭'],snake:['🐍','컬러 스네이크'],mine:['⛏️','두더지 광산'],stairs:['🪜','무한 계단'],tang:['🍢','탕후루 타이쿤'],road:['🚗','빵빵 도로 탈출'],brick:['🧱','벽돌깨기'],stack:['🏙️','스택 타워'],ten:['🔟','10 만들기'],pac:['🟡','팩맨'],fruit:['🍉','과일 썰기'],gem:['💎','보석 맞추기'],mrush:['✖️','수 계산 러시'],coord:['📍','좌표 맞히기'],suika:['🍑','과일 합치기'],jelly:['🍬','젤리 팡팡'],paint:['🧪','물감 병 정리'],pipe:['🌷','물길 잇기'],golf:['⛳','미니 골프'],sling:['🎯','새총 과녁']};
 /* 2026-11-12: 쉬는 게임 — 새 게임이 늘어서 비슷한 게임 몇 개는 잠깐 안 열리게 해요. 게임 파일은 그대로 있어서, 아래 목록에서 빼면 다시 열려요 */
-const MGREST=['drop','jelly','snake','stack','brick']; MGREST.forEach(k=>{ delete MGAMES[k]; });
+const MGREST=['drop','snake','stack','brick']; MGREST.forEach(k=>{ delete MGAMES[k]; });
 /* 예전에 열린 두더지 게임 시간이 남아 있으면 지워요 (두더지는 게임 목록에서 뺐어요) */
 try{ const M0=STATE.mg; if(M0){ if(M0.pend&&!MGAMES[M0.pend.k]){ const ok=Object.keys(MGAMES).filter(k=>k!=='bubble'); M0.pend.k=(M0.open||[]).find(k=>MGAMES[k])||ok[Math.floor(Math.random()*ok.length)]; }   /* 빠진 게임(면역 디펜스·심해어 키우기 등)의 게임 시간은 다른 게임으로 옮겨요 */ M0.open=(M0.open||[]).filter(k=>MGAMES[k]); } }catch(e){}
 function mgState(){ const k=dkey(new Date()); let M=STATE.mg; if(!M||M.d!==k) M=STATE.mg={d:k,n:0,open:[],pend:null}; return M; }
@@ -13647,7 +13647,15 @@ function hub(){ const W=REC();
   /* 오늘 이미 한 게임은 카드가 잠겨요 (종류마다 하루 한 번) */
   later(()=>{ try{ const did=bgDone();
     document.querySelectorAll('#app .bgcard[data-go]').forEach(b=>{ const g=b.dataset.go, a=g.indexOf(':')>0?g.split(':')[1]:g, k=BGKEY[a];
-      if(k&&did.indexOf(k)>=0){ b.disabled=true; b.style.opacity='.55'; b.insertAdjacentHTML('beforeend','<small>✅ 오늘은 다 했어요 · 내일 또 만나요</small>'); } }); }catch(e){} },30);
+      /* BGMARK 2026-12-20: 한 게임뿐 아니라 '아직 안 한 게임'도 한눈에 보이게 표를 달아요 */
+      if (b.querySelector('.bgtoday')) return;
+      if (k && did.indexOf(k) >= 0) {
+        b.disabled = true; b.style.opacity = '.55';
+        b.insertAdjacentHTML('beforeend', '<small class="bgtoday done">\u2705 \uc624\ub298 \ub2e4 \ud588\uc5b4\uc694</small>');
+      } else {
+        b.insertAdjacentHTML('beforeend', '<small class="bgtoday yet">\u2B1C \uc544\uc9c1 \uc548 \ud588\uc5b4\uc694</small>');
+      } }); }catch(e){} },30);
+
   if(!isOpen()) return show('<button class="back" data-go="start">🏠 메인 화면으로 나가기</button><section class="panel bgw" style="text-align:center"><div style="font-size:3rem">🔒</div><h2>보드게임 방</h2><p>오늘의 학습을 모두 끝내면 열려요. 조금만 더 힘내요!</p></section>','#7B4FBF');
   show('<button class="back" data-go="start">🏠 메인 화면으로 나가기</button><section class="panel bgw"><h2 style="text-align:center;margin-bottom:2px">🎲 보드게임 방</h2><p style="text-align:center;margin:0;opacity:.75;font-weight:800">오늘의 학습 끝! 부엉이와 한 판 겨뤄요</p>'
     +'<button type="button" class="bgcard" data-go="bg:mosaic"><h3>🪟 모자이크 공방</h3><p>접시에서 같은 색 유리 조각을 가져와 내 창문을 꾸며요. 이웃한 조각이 많을수록 점수가 커지고, 넘친 조각은 깨져서 감점!</p><small>약 12분 · 부엉이와 '+W.mz[0]+'승 '+W.mz[1]+'패</small></button>'
@@ -24593,7 +24601,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-20 (22)';
+const APPBUILD = '2026-12-20 (23)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
