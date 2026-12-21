@@ -9126,7 +9126,7 @@ function lessonIntro(u,l){
   }
   const rz=resumeInfo(), canRes=rz&&rz.u===u&&rz.r.l===l&&rz.r.i>0&&rz.r.i<rz.r.qs.length;
   /* 한자 익히기 차시는 마지막 글자까지 본 다음에 퀴즈가 나와요 (이미 끝낸 차시나 풀던 퀴즈가 있으면 바로 보여요) */
-  const hjWait=u.hanja&&l<2&&!prog[u.id+'-'+l]&&!canRes;
+  const hjWait=u.hanja&&l<(u.hjvoca?1:2)&&hjPart(u,l).length>1&&!prog[u.id+'-'+l]&&!canRes;
   if(hjWait) h+='<p class="hjwait" id="hjwait">마지막 글자까지 익히면 <b>퀴즈 풀기</b>가 나와요.</p>';
   if(l<3&&GS(u.g!=null?u.g:GRADE)==='hist') h+='<div class="row center" style="margin-top:18px"><button class="btn main" type="button" data-histread="'+i+':'+l+'">📖 다 읽었어요</button></div><p class="rvnote" style="text-align:center">한국사는 퀴즈 없이 이야기와 사진을 읽고 끝내요.</p>';
   else if(l<3) h+='<div class="row center" id="hjquiz"'+(hjWait?' hidden':'')+' style="margin-top:18px">'+(canRes?'<button class="btn main" data-go="resume">'+(rz.r.i+1)+'번 문제부터 이어서 풀기</button><button class="btn" data-go="quiz:'+i+':'+l+'">처음부터 풀기</button>':'<button class="btn main" data-go="quiz:'+i+':'+l+'">퀴즈 풀기</button>')+'</div>';
@@ -24608,7 +24608,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-21 (29)';
+const APPBUILD = '2026-12-21 (30)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
