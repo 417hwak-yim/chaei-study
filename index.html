@@ -13372,18 +13372,35 @@ const TYPES=[
      steps:['큰 그림은 100상자, 작은 그림은 10상자예요. 가 마을과 나 마을의 수확량을 읽어요. → 가: <b>'+v[0]+'</b>, 나: <b>'+v[1]+'</b>','다 마을과 라 마을의 합 = 전체 − (가 + 나) = '+T+' − '+(v[0]+v[1])+' = <b>'+S+'</b>상자','다 마을이 라 마을보다 '+df+'상자 많아요. 합에 차를 더하면 다 마을의 2배가 돼요. '+S+' + '+df+' = <b>'+(S+df)+'</b>','다 마을 = '+(S+df)+' ÷ 2','확인: 라 마을은 '+S+' − (다 마을)이고, 다 마을 − 라 마을 = '+ieyo(df)],
      sol:['가 + 나: '+v[0]+' + '+v[1]+' = '+(v[0]+v[1]),'다 + 라: '+T+' − '+(v[0]+v[1])+' = '+S,'다 마을: ('+S+' + '+df+') ÷ 2 = '+v[2]+'(상자)','라 마을: '+S+' − '+v[2]+' = '+v[3]+'(상자)']}; }]
 ];
+/* TOPN 2026-12-24: 하루에 푸는 최상위 수학 문제 수예요. 여기 하나만 고치면 화면·기록·열림 모두 따라와요.
+   (2026-12-24 이전에는 2문제였어요. 1번은 힌트와 함께, 나머지는 앞 문제를 풀면 하나씩 열려요.) */
+const TN=4;
+const TK=[]; for(let i=1;i<=TN;i++) TK.push(i);
+window.__topN=TN;   /* 뒤에 오는 층들도 같은 수를 쓰게 해요 */
 const TS=()=>{ const S=STATE.top=STATE.top||{n:0,hist:{}}; S.hist=S.hist||{}; return S; };
 function topToday(){
   const S=TS(), d=dkey(new Date());
-  if(!S.cur||S.cur.d!==d){ const ti=S.n%TYPES.length; S.cur={d,ti,seed:hash(d+'#'+S.n),s1:{t:0,h:0},s2:{t:0,h:0}}; saveLocal(); }
-  const C=S.cur, T=TYPES[C.ti]; let p1=T[2](rng(C.seed)), p2=null;
-  for(let k=1;k<9;k++){ p2=T[2](rng(C.seed+k*7919)); if(p2.a!==p1.a&&p2.q!==p1.q) break; }
-  return {S,C,T,p:[null,p1,p2]};
+  if(!S.cur||S.cur.d!==d){ const ti=S.n%TYPES.length; S.cur={d,ti,seed:hash(d+'#'+S.n)}; saveLocal(); }
+  const C=S.cur, T=TYPES[C.ti];
+  TK.forEach(k=>{ C['s'+k]=C['s'+k]||{t:0,h:0}; });   /* 문제 수를 늘린 날에도 옛 기록이 어긋나지 않게 채워요 */
+  const P=[null]; let seed=C.seed;
+  for(let k=1;k<=TN;k++){
+    let q=null;
+    for(let tryn=0;tryn<24;tryn++){
+      q=T[2](rng(seed+tryn*7919+k*104729));
+      if(P.every(o=>!o||(o.a!==q.a&&o.q!==q.q))) break;   /* 앞의 문제들과 모두 달라야 해요 */
+    }
+    P.push(q);
+  }
+  return {S,C,T,p:P};
 }
 const plain=h=>h.replace(/<span class="tfr" aria-label="([^"]+)">[\s\S]*?<\/span>/g,'$1').replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ');
 function topDoneToday(){ const S=STATE.top; return !!(S&&S.cur&&S.cur.d===dkey(new Date())&&S.cur.fin); }
 function topFinish(X){
-  const C=X.C; if(C.fin) return; C.fin=1; X.S.n++; X.S.hist[C.d]={ti:C.ti,t1:C.s1.t,h1:C.s1.h,t2:C.s2.t,sol:!!(C.s1.sh||C.s2.sh)};
+  const C=X.C; if(C.fin) return; C.fin=1; X.S.n++;
+  const rec={ti:C.ti,h1:C.s1.h,n:TN,sol:TK.some(k=>!!C['s'+k].sh)};
+  TK.forEach(k=>{ rec['t'+k]=C['s'+k].t; });
+  X.S.hist[C.d]=rec;
   const k=dkey(new Date()); STATE.days[k]=(STATE.days[k]||0)+1; if(!STATE.td||STATE.td.d!==k) STATE.td={d:k,s:{}}; STATE.td.s.top=1;
   try{ grantGame(); }catch(e){} persist();
 }
@@ -13464,40 +13481,40 @@ async function padAdvise(k,P,C){
 window.__top={TYPES:TYPES,rng:rng}; window.__pad={html:padHTML,init:padInit};
 window.topView=function(){
   const X=topToday(), C=X.C, T=X.T, P=X.p;
-  const box=k=>{ const p=P[k], s=C['s'+k], ok=!!s.ok, lock=k===2&&!C.s1.ok;
-    if(lock) return '<article class="topq lock"><div class="tqh"><b>2번 · 비슷한 문제</b></div><p class="lead" style="margin:0">🔒 1번 문제를 풀면 비슷한 문제가 열려요.</p></article>';
-    let h='<article class="topq'+(ok?' solved':'')+'" id="tq'+k+'"><div class="tqh"><b>'+(k===1?'1번 · 힌트와 함께 풀기':'2번 · 비슷한 문제 혼자 풀기')+'</b>'+(ok?'<span class="tqok">✔ 해결</span>':'')+'</div><div class="tqtext">'+p.q+'</div>'+(p.fig?'<div class="tfigw">'+p.fig+'</div>':'')
+  const box=k=>{ const p=P[k], s=C['s'+k], ok=!!s.ok, lock=k>1&&!C['s'+(k-1)].ok;
+    if(lock) return '<article class="topq lock"><div class="tqh"><b>'+k+'번 · 비슷한 문제</b></div><p class="lead" style="margin:0">🔒 '+(k-1)+'번 문제를 풀면 열려요.</p></article>';
+    let h='<article class="topq'+(ok?' solved':'')+'" id="tq'+k+'"><div class="tqh"><b>'+(k===1?'1번 · 힌트와 함께 풀기':k+'번 · 비슷한 문제 혼자 풀기')+'</b>'+(ok?'<span class="tqok">✔ 해결</span>':'')+'</div><div class="tqtext">'+p.q+'</div>'+(p.fig?'<div class="tfigw">'+p.fig+'</div>':'')
       +(canSpeak?'<button class="say" type="button" data-say="'+esc(plain(p.q)).replace(/"/g,'&quot;')+'">🔊 문제 듣기</button>':'')
       +padHTML(k)
       +'<div class="tqans"><input class="type tin" id="ta'+k+'" inputmode="numeric" autocomplete="off" aria-label="'+k+'번 답" placeholder="답"'+(ok?' value="'+p.a+'" disabled':'')+'>'+(p.u?'<span class="tunit">'+p.u+'</span>':'')+'<button class="btn main" id="tc'+k+'"'+(ok?' disabled':'')+'>확인</button></div><p class="tmsg" id="tm'+k+'" role="status"></p>';
     if(k===1&&!ok) h+='<div class="thints" id="th1">'+p.steps.slice(0,s.h).map((t,j)=>'<p class="thint"><b>'+(j+1)+'단계</b> '+t+'</p>').join('')+'</div>'+(s.h<p.steps.length?'<button class="btn sun" id="thb" type="button">💡 '+(s.h+1)+'단계 힌트 보기 ('+(s.h+1)+'/'+p.steps.length+')</button>':'');
-    if(k===2&&!ok) h+='<details class="tback" id="tbk"'+(s.t>=2?' open':'')+'><summary>막히면 1번 문제 풀이 다시 보기</summary><ol>'+P[1].sol.map(x=>'<li>'+x+'</li>').join('')+'</ol></details>';
+    if(k>=2&&!ok) h+='<details class="tback" id="tbk'+k+'"'+(s.t>=2?' open':'')+'><summary>막히면 1번 문제 풀이 다시 보기</summary><ol>'+P[1].sol.map(x=>'<li>'+x+'</li>').join('')+'</ol></details>';
     if(!ok&&s.t>=(k===1?3:4)) h+='<button class="btn" id="tsv'+k+'" type="button">풀이 보기</button>';
     if(ok) h+='<div class="tsol"><b>풀이</b><ol>'+p.sol.map(x=>'<li>'+x+'</li>').join('')+'</ol></div><div class="tadvw"><button class="btn sun tadvbtn" type="button" data-k="'+k+'">🔍 내 풀이 살펴보기</button><div class="tadv" id="tadv'+k+'"></div></div>';
     return h+'</article>'; };
-  let h='<button class="back" data-go="start">← 처음 화면</button><section class="panel topsec" style="--u:'+COL+'"><div class="tophead"><span class="topbadge">최상위 수학 · '+((window.__top41&&window.__top41.openUnits().length)?'4학년 1학기':'3학년 2학기')+'</span><h2>오늘의 도전 2문제</h2><p class="lead" style="margin:4px 0 0"><b>'+T[0]+'</b> · '+T[1]+' &nbsp;<span class="topday">도전 '+(X.S.n+(C.fin?0:1))+'일째</span></p><p class="lead" style="margin:6px 0 0;font-size:.92rem">풀이가 3~5단계 걸리는 심화 문제예요. 1번은 힌트를 한 단계씩 열어 보며 풀고, 2번은 같은 방법으로 혼자 풀어 봐요.</p></div>'+box(1)+box(2);
-  if(C.fin) h+='<div class="topdone"><span class="topstar">🏅</span><h3>'+KID.ya+', 오늘의 도전 성공!</h3><p>'+(C.s1.h===0&&C.s1.t===1&&C.s2.t===1?'힌트 없이 두 문제를 한 번에 풀었어요. 정말 대단해요!':C.s1.sh||C.s2.sh?'끝까지 풀이를 읽고 이해한 것도 실력이에요. 내일은 더 잘할 수 있어요!':'포기하지 않고 끝까지 풀었어요. 그게 최상위 실력이에요!')+'<br>내일 새로운 문제가 기다리고 있어요.</p><button class="btn main" data-go="start">🏠 처음 화면으로</button></div>';
+  let h='<button class="back" data-go="start">← 처음 화면</button><section class="panel topsec" style="--u:'+COL+'"><div class="tophead"><span class="topbadge">최상위 수학 · '+((window.__top41&&window.__top41.openUnits().length)?'4학년 1학기':'3학년 2학기')+'</span><h2>오늘의 도전 '+TN+'문제</h2><p class="lead" style="margin:4px 0 0"><b>'+T[0]+'</b> · '+T[1]+' &nbsp;<span class="topday">도전 '+(X.S.n+(C.fin?0:1))+'일째</span></p><p class="lead" style="margin:6px 0 0;font-size:.92rem">풀이가 3~5단계 걸리는 심화 문제예요. 1번은 힌트를 한 단계씩 열어 보며 풀고, 2~'+TN+'번은 같은 방법으로 혼자 풀어 봐요.</p></div>'+TK.map(box).join('');
+  if(C.fin) h+='<div class="topdone"><span class="topstar">🏅</span><h3>'+KID.ya+', 오늘의 도전 성공!</h3><p>'+(C.s1.h===0&&TK.every(k=>C['s'+k].t===1)?'힌트 없이 '+TN+'문제를 모두 한 번에 풀었어요. 정말 대단해요!':TK.some(k=>C['s'+k].sh)?'끝까지 풀이를 읽고 이해한 것도 실력이에요. 내일은 더 잘할 수 있어요!':'포기하지 않고 끝까지 풀었어요. 그게 최상위 실력이에요!')+'<br>내일 새로운 문제가 기다리고 있어요.</p><button class="btn main" data-go="start">🏠 처음 화면으로</button></div>';
   show(h+'</section>');
-  window.__tpads=[]; [1,2].forEach(k=>padInit(k,C));
+  window.__tpads=[]; TK.forEach(k=>padInit(k,C));
   $app.querySelectorAll('.tadvbtn').forEach(b=>b.onclick=()=>{ b.disabled=true; padAdvise(+b.dataset.k,P,C).then(()=>{ b.disabled=false; b.textContent='🔍 다시 살펴보기'; }); });
-  [1,2].forEach(k=>{ const btn=document.getElementById('tc'+k); if(!btn||btn.disabled) return; const inp=document.getElementById('ta'+k), msg=document.getElementById('tm'+k), s=C['s'+k], p=P[k];
+  TK.forEach(k=>{ const btn=document.getElementById('tc'+k); if(!btn||btn.disabled) return; const inp=document.getElementById('ta'+k), msg=document.getElementById('tm'+k), s=C['s'+k], p=P[k];
     const check=()=>{ const v=inp.value.replace(/[^0-9]/g,''); if(!v){ inp.focus(); return; } s.t++;
-      if(+v===p.a){ s.ok=1; if(k===2) topFinish(X); else saveLocal(); try{ if(typeof sfx==='function') sfx('done'); }catch(e){} topView();
+      if(+v===p.a){ s.ok=1; if(k===TN) topFinish(X); else saveLocal(); try{ if(typeof sfx==='function') sfx('done'); }catch(e){} topView();
         /* 풀이 칸에 끄적였으면 그 풀이를 바로 살펴봐 주고, 아니면 다음 문제로 가요 */
         if((C['p'+k]||[]).some(st=>st.tool!=='eraser')){ const a=document.getElementById('tadv'+k), b=$app.querySelector('.tadvbtn[data-k="'+k+'"]'); if(b) b.click(); if(a) try{ a.closest('.tadvw').scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
-        else{ const n=document.getElementById('tq2'); if(n) try{ n.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} } return; }
-      saveLocal(); msg.innerHTML='<b style="color:var(--no,#E4485F)">'+['','아쉬워요! 한 번 더 생각해 봐요.','계산을 다시 확인해 봐요. 힌트를 봐도 좋아요.','거의 다 왔어요. 포기하지 말아요!'][Math.min(3,s.t)]+'</b>'+(k===1&&s.h<p.steps.length?' 💡 힌트를 열어 봐요.':'')+(k===2&&s.t===2?' 아래에 1번 풀이를 펼쳐 두었어요.':'');
+        else{ const n=document.getElementById('tq'+(k+1)); if(n) try{ n.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} } return; }
+      saveLocal(); msg.innerHTML='<b style="color:var(--no,#E4485F)">'+['','아쉬워요! 한 번 더 생각해 봐요.','계산을 다시 확인해 봐요. 힌트를 봐도 좋아요.','거의 다 왔어요. 포기하지 말아요!'][Math.min(3,s.t)]+'</b>'+(k===1&&s.h<p.steps.length?' 💡 힌트를 열어 봐요.':'')+(k>=2&&s.t===2?' 아래에 1번 풀이를 펼쳐 두었어요.':'');
       inp.value=''; inp.classList.remove('shake'); void inp.offsetWidth; inp.classList.add('shake');
-      if((k===1&&s.t===3)||(k===2&&(s.t===2||s.t===4))) setTimeout(()=>{ const keep=msg.innerHTML; topView(); const m=document.getElementById('tm'+k); if(m) m.innerHTML=keep; const q=document.getElementById('tq'+k); if(q) try{ q.scrollIntoView({block:'center'}); }catch(e){} },500); };
+      if((k===1&&s.t===3)||(k>=2&&(s.t===2||s.t===4))) setTimeout(()=>{ const keep=msg.innerHTML; topView(); const m=document.getElementById('tm'+k); if(m) m.innerHTML=keep; const q=document.getElementById('tq'+k); if(q) try{ q.scrollIntoView({block:'center'}); }catch(e){} },500); };
     btn.onclick=check; inp.onkeydown=e=>{ if(e.key==='Enter') check(); }; });
   const hb=document.getElementById('thb'); if(hb) hb.onclick=()=>{ const NS=P[1].steps.length; C.s1.h=Math.min(NS,C.s1.h+1); saveLocal(); const box=document.getElementById('th1'); box.insertAdjacentHTML('beforeend','<p class="thint new"><b>'+C.s1.h+'단계</b> '+P[1].steps[C.s1.h-1]+'</p>'); if(C.s1.h>=NS) hb.remove(); else hb.textContent='💡 '+(C.s1.h+1)+'단계 힌트 보기 ('+(C.s1.h+1)+'/'+NS+')'; };
-  [1,2].forEach(k=>{ const b=document.getElementById('tsv'+k); if(b) b.onclick=()=>{ const s=C['s'+k]; s.ok=1; s.sh=1; if(k===2) topFinish(X); else saveLocal(); topView(); }; });
+  TK.forEach(k=>{ const b=document.getElementById('tsv'+k); if(b) b.onclick=()=>{ const s=C['s'+k]; s.ok=1; s.sh=1; if(k===TN) topFinish(X); else saveLocal(); topView(); }; });
 };
 /* 처음 화면: 오늘의 학습 맨 끝과 책장 아래에 도전 카드를 놓아요 */
 { const _st=start; start=function(subj){ const r=_st.apply(this,arguments);
-  try{ if(!SUBJ[subj]){ const X=topToday(), fin=!!X.C.fin, half=!!X.C.s1.ok;
-    const g=$app.querySelector('.todaygrid'); if(g) g.insertAdjacentHTML('beforeend','<button class="todaycard'+(fin?' did':'')+' topcard" style="--u:'+COL+'" data-go="top"><span class="tmark">🧠</span><span class="tt"><b>최상위 수학</b><span class="tw">오늘의 도전 2문제 · '+X.T[0]+'</span><span class="tl">'+(fin?'오늘 도전 성공!':half?'2번 비슷한 문제가 남았어요':'1번부터 힌트와 함께')+'</span></span>'+(fin?'<span class="tdone" role="img" aria-label="오늘 완료">완료</span>':'<span class="tgo" aria-hidden="true">▶</span>')+'</button>');
-    const rd=$app.querySelector('.lesson[data-go="read"]'); if(rd) rd.insertAdjacentHTML('afterend','<button class="lesson" style="--u:'+COL+';width:100%;margin-top:12px" data-go="top"><span class="n">최상위 수학</span><span><b>🧠 하루 두 문제 도전</b><span>3학년 2학기 심화 문제 · 지금까지 '+X.S.n+'일 도전했어요.</span></span><span class="go pic" style="font-size:1.8rem">'+(fin?'🏅':'✏️')+'</span></button>');
+  try{ if(!SUBJ[subj]){ const X=topToday(), fin=!!X.C.fin, nd=TK.filter(k=>X.C['s'+k].ok).length;
+    const g=$app.querySelector('.todaygrid'); if(g) g.insertAdjacentHTML('beforeend','<button class="todaycard'+(fin?' did':'')+' topcard" style="--u:'+COL+'" data-go="top"><span class="tmark">🧠</span><span class="tt"><b>최상위 수학</b><span class="tw">오늘의 도전 '+TN+'문제 · '+X.T[0]+'</span><span class="tl">'+(fin?'오늘 도전 성공!':nd?nd+'문제 풀었어요 · '+(TN-nd)+'문제 남았어요':'1번부터 힌트와 함께')+'</span></span>'+(fin?'<span class="tdone" role="img" aria-label="오늘 완료">완료</span>':'<span class="tgo" aria-hidden="true">▶</span>')+'</button>');
+    const rd=$app.querySelector('.lesson[data-go="read"]'); if(rd) rd.insertAdjacentHTML('afterend','<button class="lesson" style="--u:'+COL+';width:100%;margin-top:12px" data-go="top"><span class="n">최상위 수학</span><span><b>🧠 하루 '+TN+'문제 도전</b><span>3학년 2학기 심화 문제 · 지금까지 '+X.S.n+'일 도전했어요.</span></span><span class="go pic" style="font-size:1.8rem">'+(fin?'🏅':'✏️')+'</span></button>');
       /* 책장과 최상위 수학을 한 줄에 왼쪽·오른쪽으로 나란히 */
       if(rd&&!rd.parentNode.classList.contains('pairrow')){ const w=document.createElement('div'); w.className='pairrow'; rd.parentNode.insertBefore(w,rd); w.appendChild(rd); const tp=w.nextElementSibling; if(tp&&tp.dataset.go==='top') w.appendChild(tp); } } }catch(e){}
   return r; }; }
@@ -16070,7 +16087,7 @@ const DADREV = [
         if (duo) { const k = duo.querySelector('.nwbk'); if (k) k.textContent = '📰 오늘의 이슈'; }
         if (pr) { const rb = pr.querySelector('[data-go="read"]'), tb = pr.querySelector('[data-go="top"]'), dsc = b => b && b.querySelector('span:nth-child(2)>span');
           if (dsc(rb)) dsc(rb).textContent = '지금까지 ' + ((STATE.reads || []).length) + '권'; if (rb) { const t = rb.querySelector('b'); if (t) t.textContent = '📚 읽은 책 꽂기'; }
-          if (dsc(tb)) { const fin = /🏅/.test(tb.textContent); dsc(tb).textContent = fin ? '오늘 도전 완료 🏅' : '오늘의 2문제'; } if (tb) { const t = tb.querySelector('b'); if (t) t.textContent = '🧠 하루 두 문제'; } }
+          if (dsc(tb)) { const fin = /🏅/.test(tb.textContent); dsc(tb).textContent = fin ? '오늘 도전 완료 🏅' : ('오늘의 ' + (window.__topN || 4) + '문제'); } if (tb) { const t = tb.querySelector('b'); if (t) t.textContent = '🧠 하루 ' + (window.__topN || 4) + '문제'; } }   /* 2026-12-24: 문제 수는 __topN 한 곳에서 */
         /* 오늘의 학습: 열린 날의 복습 중 아직 안 한 것 (했으면 ‘완료’) */
         const g = $app.querySelector('.todaygrid'); if (g && !g.querySelector('.dadtoday')) { const T = todayStage(), x = T && T.g;
           if (x) { const did = T.did, seq = buildSeq(x), np = seq.filter(q => q.ph === 'p').length;
@@ -16533,7 +16550,7 @@ window.LIS_SQ={"In spring, it’s warm and flowers bloom.":["봄은 어떤가요
 (function () {
   const SEOI = (typeof KID !== 'undefined') && /서이/.test(KID.name || '');
   const MIN = SEOI ? { '영어 파닉스': 5, '한자': 5, '수학': 7, '어휘': 5, '영어 동화': 5, '낱말 탐험': 4, '국어독해': 7, '슬기로운 생활': 4, '음악': 4, '미술': 4 }
-    : { '국어': 6, '국어독해': 7, '수학': 8, '과학': 6, '사회': 6, '한국사': 6, '영어': 5, '영어독해': 6, '영어듣기': 5, '영어 문법': 4, '한자': 6, '도덕': 5, '영어 단어': 5, '생각 교실': 5, '최상위 수학': 8, '아빠와 복습': 10, '일본어': 5 };   /* 2026-11-12: 실제 문제 수에 맞춘 어림 시간 */
+    : { '국어': 6, '국어독해': 7, '수학': 8, '과학': 6, '사회': 6, '한국사': 6, '영어': 5, '영어독해': 6, '영어듣기': 5, '영어 문법': 4, '한자': 6, '도덕': 5, '영어 단어': 5, '생각 교실': 5, '최상위 수학': 16, '아빠와 복습': 10, '일본어': 5 };   /* 2026-11-12: 실제 문제 수에 맞춘 어림 시간 */
   const DEF = SEOI ? 4 : 5;
   const nameOf = c => { const b = c.querySelector('.tt b'); return b ? b.textContent.trim() : ''; };
   const minOf = n => MIN[n] || DEF;
