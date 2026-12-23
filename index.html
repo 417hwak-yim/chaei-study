@@ -14613,6 +14613,9 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
   };
 
   const MPLACE='학교';
+  /* NOMEAL 2026-12-23: 겨울방학(1월 5일~2월 말)에는 급식이 없어요.
+     그냥 두면 날마다 「식단표에 없어요」라고 나와서 아직 안 올라온 것처럼 보여요. */
+  const NOMEAL=k=>(k>='2027-01-01'&&k<='2027-02-28')?'❄️ 겨울방학 — 급식이 없어요':'';
   const MKIND={snack:['🍪','간식'],lunch:['🍚','급식']};
   const ALG='1 난류(가금류) · 2 우유 · 3 메밀 · 4 땅콩 · 5 대두 · 6 밀 · 7 고등어 · 8 게 · 9 새우 · 10 돼지고기 · 11 복숭아 · 12 토마토 · 13 아황산염 · 14 호두 · 15 닭고기 · 16 쇠고기 · 17 오징어 · 18 조개류 · 19 잣';
   const mkinds=()=>Object.keys(MENU).filter(k=>MENU[k]&&MENU[k].d&&Object.keys(MENU[k].d).length);
@@ -14621,7 +14624,7 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
   function todayLine(){ const t=today(); for(const k of mkinds()){ const it=MENU[k].d[t]; if(it) return '<span class="scl" style="display:block;margin-top:2px">'+MKIND[k][0]+' 오늘 '+MKIND[k][1]+': '+it[0]+'</span>'; } return ''; }
   /* 일정 페이지 위: 오늘과 다음 등교(원)일 식단 */
   function menuCard(){ const ks=mkinds(); if(!ks.length) return ''; const t=today(), n=nextSchoolDay(t), wd=pd(t).getDay(), isDay=wd>0&&wd<6;
-    const day=(lab,k)=>'<p style="margin:8px 0 2px"><b>'+lab+'</b></p>'+ks.map(kk=>{ const it=MENU[kk].d[k]; return '<p style="margin:1px 0 1px 6px;font-size:.95rem">'+MKIND[kk][0]+' '+(it?it[0]:'<span style="opacity:.55">식단표에 없어요</span>')+'</p>'; }).join('');
+    const day=(lab,k)=>'<p style="margin:8px 0 2px"><b>'+lab+'</b></p>'+ks.map(kk=>{ const it=MENU[kk].d[k]; return '<p style="margin:1px 0 1px 6px;font-size:.95rem">'+MKIND[kk][0]+' '+(it?it[0]:'<span style="opacity:.55">'+(NOMEAL(k)||'식단표에 없어요')+'</span>')+'</p>'; }).join('');
     return '<div class="scbox"><h3>🍽️ '+ks.map(k=>MKIND[k][1]).join('·')+'</h3>'+(isDay?day('오늘',t):'<p style="margin:2px 0;opacity:.7">오늘은 '+MPLACE+'에 안 가는 날이에요.</p>')
       +day(days(t,n)===1?'내일':pd(n).getDate()+'일('+WD[pd(n).getDay()]+')',n)
       +'<button type="button" class="scok" style="background:#B7791F;box-shadow:0 3px 0 #7a4f12;margin-top:10px" data-go="school:menu">🍽️ 이번 달 식단 보기</button></div>'; }
@@ -14631,6 +14634,8 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
     if(ks.length>1) h+='<div style="display:grid;grid-template-columns:repeat('+ks.length+',1fr);gap:8px;margin:6px 0 12px">'+ks.map(k=>'<button type="button" class="scok'+(k===MTAB?'':' undo')+'" style="margin:0" data-mtab="'+k+'">'+MKIND[k][0]+' '+MKIND[k][1]+'</button>').join('')+'</div>';
     if(!keys.length) h+='<div class="scbox" style="text-align:center"><div style="font-size:2.4rem">'+MKIND[MTAB][0]+'</div><b>'+MKIND[MTAB][1]+' 식단이 곧 올라와요!</b><p style="margin:4px 0 0;opacity:.75">식단표가 오면 여기에 날마다 보여요.</p></div>';
     else { h+='<p class="sclead">'+E(M.title)+' · '+(+keys[0].slice(5,7))+'월</p>';
+    /* NOMEAL 2026-12-23: 겨울방학에는 식단표가 없어서 지난달 것만 보여요. 왜 그런지 알려 줘요. */
+    if(NOMEAL(today())) h+='<p class="sclead" style="color:#B4462E;font-weight:800">❄️ 겨울방학이라 1·2월에는 급식이 없어요. 아래는 지난 12월 식단이에요.</p>';
       keys.forEach(k=>{ const d=pd(k), it=M.d[k], past=k<t;
         h+='<div class="scitem" style="cursor:default'+(k===t?';border-color:#E8590C;box-shadow:0 0 0 2px #E8590C':'')+(past?';opacity:.55':'')+'"><span class="scdate" style="--c:'+(k===t?'#E8590C':'#B7791F')+'">'+(d.getMonth()+1)+'/'+d.getDate()+'<small>'+WD[d.getDay()]+'요일</small></span><span><b style="font-size:.98rem">'+it[0]+'</b>'+(k===t?'<small style="color:#E8590C;font-weight:800">오늘</small>':'')+'</span><span></span></div>'; });
       h+='<details style="margin-top:10px"><summary>👨‍👩‍👧 원래 식단표 (알레르기 번호)</summary><div class="scbox" style="font-size:.88rem">'+keys.map(k=>'<p style="margin:3px 0"><b>'+mdS(k)+'</b> '+E(M.d[k][1])+'</p>').join('')+'<p style="margin:8px 0 0;opacity:.8">'+ALG+'</p><p style="margin:4px 0 0;opacity:.8">식단은 '+MPLACE+' 사정에 따라 바뀔 수 있어요.</p></div></details>'; }
@@ -14639,7 +14644,7 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
   /* 처음 화면 ‘오늘 급식’ 타일을 누르면 뜨는 창: 오늘 식단 전체 (알레르기 번호는 빼고 보여 줘요) */
   function todayPopup(){ const t=today(), wd=pd(t).getDay(), isDay=wd>0&&wd<6, ks=mkinds(); document.querySelectorAll('.screm').forEach(x=>x.remove());
     const clean=s=>String(s).split(' — ')[0].split(' / ').map(x=>x.replace(/\([\d,.\s]+\)/g,'').replace(/\d+(ml|g)\b.*$/,'').trim()).filter(Boolean);
-    const block=(k,d)=>{ const it=MENU[k].d[d]; return '<div style="text-align:left;background:#fff;border:1.5px solid #EBD3A6;border-radius:12px;padding:8px 12px;margin:8px 0"><b>'+MKIND[k][0]+' '+MKIND[k][1]+'</b>'+(it?'<ul style="margin:4px 0 0;padding-left:1.2em;line-height:1.6">'+(k==='snack'?it[0].split(' · '):clean(it[1])).map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>'+(/골고루 다 먹는 날/.test(it[0])?'<p style="margin:4px 0 0;color:#2E8B57;font-weight:800">💪 골고루 다 먹는 날!</p>':'')+(/ — (.+)$/.test(it[1])?'<p style="margin:4px 0 0;color:#B4462E;font-weight:800">✨ '+E(it[1].split(' — ')[1])+'</p>':''):'<p style="margin:4px 0 0;opacity:.6">식단표에 없어요</p>')+'</div>'; };
+    const block=(k,d)=>{ const it=MENU[k].d[d]; return '<div style="text-align:left;background:#fff;border:1.5px solid #EBD3A6;border-radius:12px;padding:8px 12px;margin:8px 0"><b>'+MKIND[k][0]+' '+MKIND[k][1]+'</b>'+(it?'<ul style="margin:4px 0 0;padding-left:1.2em;line-height:1.6">'+(k==='snack'?it[0].split(' · '):clean(it[1])).map(x=>'<li>'+E(x)+'</li>').join('')+'</ul>'+(/골고루 다 먹는 날/.test(it[0])?'<p style="margin:4px 0 0;color:#2E8B57;font-weight:800">💪 골고루 다 먹는 날!</p>':'')+(/ — (.+)$/.test(it[1])?'<p style="margin:4px 0 0;color:#B4462E;font-weight:800">✨ '+E(it[1].split(' — ')[1])+'</p>':''):'<p style="margin:4px 0 0;opacity:.6">'+(NOMEAL(k)||'식단표에 없어요')+'</p>')+'</div>'; };
     let body;
     if(isDay&&ks.some(k=>MENU[k].d[t])) body='<h3>오늘의 '+(ks.includes('lunch')?'급식':'간식')+' · '+md(t)+'</h3>'+ks.map(k=>block(k,t)).join('');
     else { const n=nextSchoolDay(t); body='<h3>오늘은 급식이 없어요</h3><p>다음 '+MPLACE+' 가는 날 ('+md(n)+')</p>'+ks.map(k=>block(k,n)).join(''); }
@@ -24694,7 +24699,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-23 (35)';
+const APPBUILD = '2026-12-23 (36)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
