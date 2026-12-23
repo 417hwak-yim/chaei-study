@@ -21916,6 +21916,16 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
 /* ===== 겹 모으기 2026-12-10 (2/2) =====
    층이 다 올라왔어요. 모아 둔 부탁을 여기서 한 번만 그려요. */
 (function () { try { if (window.__bootone) window.__bootone.done(); } catch (e) {} })();
+/* ===== 늦은 겹 모으기 2026-12-24 =====
+   위 겹 모으기가 끝난 뒤에도, 늦게 올라오는 층(새 학기 붙이기·왕관 고침)이
+   저마다 첫 화면을 다시 그려서 다 그려진 화면이 2.5초까지 들썩였어요.
+   이제 그 부탁을 여기로 모아, 몇 번을 불러도 한 번만 그려요.
+   쓰는 법: start(CURSUBJ) 대신 window.__later() 를 부르세요. */
+window.__later = (function () { var t = null;
+  return function () { if (t) clearTimeout(t);
+    t = setTimeout(function () { t = null;
+      try { if (typeof VIEW !== 'undefined' && VIEW === 'start' && typeof start === 'function') start(CURSUBJ); } catch (e) {}
+    }, 150); }; })();
 </script>
 <!-- ===== 영어 단어: 그날 배운 낱말 (2026-10-25) 끝 ===== -->
 <!-- ===== 영어 단어: 초등 필수 영단어 (2026-11-01) 시작 ===== -->
@@ -24732,7 +24742,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-23 (40)';
+const APPBUILD = '2026-12-24 (41)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -25125,7 +25135,18 @@ const APPBUILD = '2026-12-23 (40)';
   try{ if(typeof window.__rrFin==='function'){ var _rf=window.__rrFin;
     window.__rrFin=function(){ var r=_rf.apply(this,arguments); try{ recheck(); }catch(e){} return r; }; } }catch(e){}
   /* 오늘 이미 다 끝내 둔 날을 위해 처음 열 때도 한 번 봐요 */
-  setTimeout(function(){ recheck(); try{ if(typeof VIEW!=='undefined'&&VIEW==='start') start(CURSUBJ); }catch(e){} }, 1500);
+  /* BLINK 2026-12-24: 왕관이 실제로 바뀐 날에만 첫 화면을 다시 그려요.
+     recheck() 는 화면을 건드리지 않고 기록만 세우는데도, 여기서 1.5초 뒤에
+     늘 첫 화면을 통째로 다시 그렸어요. 그래서 다 그려진 화면이 한 번 더
+     그려지면서 읽을거리 카드가 사라졌다 나타나 2.5초까지 들썩였어요.
+     이제 왕관 기록이 바뀌었을 때만 다시 그려요 (거의 모든 날은 그대로). */
+  setTimeout(function(){
+    var be,af;
+    try{ be=JSON.stringify([STATE.full&&STATE.full[TK()], STATE.fullHeld]); }catch(e){}
+    try{ recheck(); }catch(e){}
+    try{ af=JSON.stringify([STATE.full&&STATE.full[TK()], STATE.fullHeld]); }catch(e){}
+    try{ if(be!==af){ window.__later ? window.__later() : (typeof VIEW!=='undefined'&&VIEW==='start'&&start(CURSUBJ)); } }catch(e){}
+  }, 1500);
 })();
 </script>
 <!-- ===== 왕관 고침 끝 ===== -->
@@ -25746,8 +25767,8 @@ const APPBUILD = '2026-12-23 (40)';
     }
   }catch(e){}
 })();
-/* 새 학기를 붙인 뒤 첫 화면을 한 번 다시 그려요 */
-setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(CURSUBJ); }catch(e){} },1200);
+/* 새 학기를 붙인 뒤 첫 화면을 한 번 다시 그려요 (늦은 겹 모으기로) */
+try{ window.__later ? window.__later() : setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(CURSUBJ); }catch(e){} },1200); }catch(e){}
 </script>
 <!-- ===== 수학 4-1 끝 ===== -->
 <!-- ===== 최상위 수학 4-1 (2026-12-11) 시작 =====
@@ -27085,8 +27106,8 @@ tick();
     MG4BIG.pol42=function(){ var n=rnd(4,8); return {h:PNAME[n]+'의 대각선 수', v:n*(n-3)/2}; };
   } }catch(e){}
 })();
-/* 새 학기를 붙인 뒤 첫 화면을 한 번 다시 그려요 */
-setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(CURSUBJ); }catch(e){} },1300);
+/* 새 학기를 붙인 뒤 첫 화면을 한 번 다시 그려요 (늦은 겹 모으기로) */
+try{ window.__later ? window.__later() : setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(CURSUBJ); }catch(e){} },1300); }catch(e){}
 </script>
 <!-- ===== 수학 4-2 끝 ===== -->
 <script>
