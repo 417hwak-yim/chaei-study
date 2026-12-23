@@ -11834,7 +11834,12 @@ function newsRead(btn){
 }
 /* 처음 화면: 오늘의 학습 바로 위에 사진이 있는 오늘의 이슈 카드를 놓아요. 날짜가 바뀌면 다른 기사가 나와요 */
 { const _st=start; start=function(subj){ const r=_st.apply(this,arguments);
-  try{ if(!SUBJ[subj]){ const N=todayN(), did=!!readSet()[N.id], at=$app.querySelector('.todaybox')||$app.querySelector('.grades');
+  /* NWDUP 2026-12-23: 띠를 붙이기 전에 이미 있는지 봐요.
+   겹 모으기(2026-12-10)가 첫 화면 다시 그리기를 미뤄 두는 동안에는
+   start()가 화면을 지우지 않아서, 층이 올라갈 때마다 이 띠만 덧붙어
+   새로고침 때 같은 「오늘의 이슈」가 19개까지 겹쳐 보였어요.
+   바로 아래 「오늘의 왜」 띠에는 처음부터 이 가드가 있었어요. */
+  try{ if(!SUBJ[subj] && !$app.querySelector('.nwbanner')){ const N=todayN(), did=!!readSet()[N.id], at=$app.querySelector('.todaybox')||$app.querySelector('.grades');
     const card='<button class="nwbanner'+(did?' did':'')+'" data-go="news:'+N.id+'">'+(N.img?'<span class="nwthumb"><img src="'+IMGU(N.img.f,240)+'" alt="" loading="lazy" onerror="this.parentNode.textContent=\''+N.i+'\'"></span>':'<span class="nwthumb">'+N.i+'</span>')+(did?'<span class="nwstamp" aria-label="읽음">✅ 읽음</span>':'')+'<span class="nwbt"><span class="nwbk">📰 오늘의 이슈 · '+fmt(dkeyN())+'</span><b>'+esc(N.t)+'</b><span class="nwbs">'+N.c+(N.ev?' · 꾸준한 이슈':' 소식')+' · '+(did?'읽었어요 ✅':'퀴즈 없이 읽고 생각해 봐요')+'</span></span><span class="nwgo" aria-hidden="true">›</span></button>';
     if(at) at.insertAdjacentHTML('beforebegin',card); else { const t=$app.querySelector('.starttop'); if(t) t.insertAdjacentHTML('afterend',card); } }}catch(e){}
   return r; }; }
@@ -24727,7 +24732,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-23 (39)';
+const APPBUILD = '2026-12-23 (40)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
