@@ -9617,8 +9617,20 @@ function gameHead(u,title,sub){
 }
 function startGame(u,kind){ sfx('start'); const f=({mem:gameMem,mix:gameMix,ord:gameOrd,ox:gameOx})[kind]; f?f(u):sprint(u,kind); }
 
+/* MEMPOOL 2026-12-23: 한자 낱말은 그림이 없어서(nopic) POOL의 「다른 단원으로 채우기」가
+   걸리지 않아요. 그래서 한 마당 4자(마지막 19마당은 3자)뿐이라 6장이 필요한 짝 맞추기가
+   작아졌어요. 짝 맞추기에서만, 모자라면 같은 책의 지난 마당 한자로 채워요(복습이 돼요).
+   POOL이 u.words 자체를 그대로 돌려줄 때가 있어서 꼭 복사해서 써요. */
+function memPool(u){ var r;
+  try{ r=POOL(u).slice(); if(!u||!u.hanja||r.length>=6) return r;
+    var us=((GRADES[u.g]||{}).units)||[], i=us.indexOf(u); if(i<0) return r;
+    var seen={}; r.forEach(function(w){ if(w&&w.en) seen[w.en]=1; });
+    for(var k=i-1;k>=0&&r.length<6;k--){ (us[k].words||[]).forEach(function(w){
+      if(r.length<6&&w&&w.en&&!seen[w.en]){ seen[w.en]=1; r.push(w); } }); }
+    return r;
+  }catch(e){ return r||POOL(u); } }
 function gameMem(u){
-  const ws=pick(POOL(u),u.gq?4:6), ui=UNITS.indexOf(u);
+  const ws=pick(memPool(u),u.gq?4:6), ui=UNITS.indexOf(u);
   const cards=shuffle(ws.flatMap(w=>[{w,h:face(w)},{w,h:u.hanja?hj(w.en,w.en.length>1?1.6:2.4):'<span class="en"'+(u.abc?' style="font-size:2rem"':'')+'>'+w.en+'</span>'}]));
   let open=[], found=0, tries=0, lock=true;
   show(gameHead(u,'짝 맞추기','시작을 누르면 카드를 3초 동안 보여 줘요. 자리를 잘 기억했다가 '+(u.abc?'대문자와 소문자를':'그림이나 뜻을 낱말과')+' 짝지어요.')+'<div class="row center"><button class="btn main" id="memgo">시작</button></div><div class="meter" id="mt">시작을 누르면 카드가 보여요</div><div class="mem">'+cards.map((c,k)=>'<button class="mcard'+((n=>n>9?' long xlong':n>5?' long':'')(c.h.replace(/<[^>]+>/g,'').length))+'" data-k="'+k+'" aria-label="카드"><span class="f">'+c.h+'</span></button>').join('')+'</div></section>',u.color);
@@ -24699,7 +24711,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-23 (36)';
+const APPBUILD = '2026-12-23 (37)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
