@@ -6940,7 +6940,7 @@ GRADES[31]={units:ARTSU, color:'#E0457B', icon:'🎨', books:[], subj:'art', lab
 GRADES[29].wrap=GRADES[30].wrap=GRADES[31].wrap=2;
 /* 오늘의 학습에 나오는 요일: 0일 1월 2화 3수 4목 5금 6토 */
 /* 2026-11-01 과목 조정: 요일(0 일 - 6 토)에 맞춰 오늘의 학습에 내요. [] 는 오늘의 학습에서 빼기 (과목 화면에서는 그대로 열려요). 적지 않은 과목은 날마다 */
-const DAYON={hist:[2,5],mix:[3,6],fr:[1,3,5],ja:[2,4,6],lis:[1,3,5],gram:[2,4,6],mor:[1,4]};
+const DAYON={hist:[2,5],mix:[3,6],fr:[1,3,5],ja:[2,4,6],lis:[1,3,5],gram:[2,4,6],mor:[1,4],hjv:[1,3,5],hanja:[2,4,6]};/* 2026-12-24: 한자 두 과목은 하루에 몰리지 않게 격일로 — 한자 어휘는 월·수·금, 한자(급수)는 화·목·토 */
 /* ---------- 명화 퍼즐: 음악·미술 ‘명화와 화가’ 단원 ----------
    그림은 위키미디어 공용(저작권이 끝난 공개 그림)에서 불러와요. 조각 두 개를 차례로 누르면 자리가 바뀌어요. */
 const ART_PZ=[
@@ -25771,6 +25771,222 @@ const APPBUILD = '2026-12-24 (41)';
 try{ window.__later ? window.__later() : setTimeout(function(){ try{ if(typeof VIEW!=="undefined"&&VIEW==="start") start(CURSUBJ); }catch(e){} },1200); }catch(e){}
 </script>
 <!-- ===== 수학 4-1 끝 ===== -->
+<!-- ===== 수학 4-1 심화 (2026-12-24) 시작 ===== -->
+<script>
+/* ===== 수학 4학년 1학기 심화 (2026-12-24) =====
+   3학년 심화(M3D)와 같은 틀이에요. 4-1 여덟 단원을 마치면 이어서 해요.
+   같은 내용을 '왜 그런지 · 거꾸로 생각하기 · 생활 속 문제'로 한 걸음 더 깊이 다뤄요.
+   기존 코드는 건드리지 않고 MG(문제 만드는 표)와 GRADES에 더하기만 해요. */
+(function(){
+  if(typeof MG==='undefined'||typeof GRADES==='undefined'||!GRADES[26]) return;
+  if(MG.big4d) return;                       /* 두 번 올라가지 않게 */
+  if(typeof MQ!=='function'||typeof MLN!=='function') return;
+
+  function CM(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,','); }
+  /* 숫자 뒤의 조사: 끝자리를 우리말로 읽었을 때 받침이 있으면 앞엣것 (0 영, 1 일, 3 삼, 6 육, 7 칠, 8 팔) */
+  function NJ(s,a,b){ var c=String(s).replace(/[^0-9]/g,'').slice(-1); return s+('013678'.indexOf(c)>=0?a:b); }
+  /* 으로 / 로 : 받침이 없거나 ㄹ 받침(1 일, 7 칠, 8 팔)이면 '로' */
+  function NRO(s){ var c=String(s).replace(/[^0-9]/g,'').slice(-1); return s+('036'.indexOf(c)>=0?'으로':'로'); }
+  function TX(t){ return '<div class="mtxt">'+t+'</div>'; }
+  var NAME=['채이','서이','민준','하은','지호','수아','도윤','예린'];
+  function two(){ var a=NAME[rnd(0,NAME.length-1)], b=a; while(b===a) b=NAME[rnd(0,NAME.length-1)]; return [a,b]; }
+  /* 이름 뒤의 조사: 받침이 있으면 '이'를 넣어요 (민준이는 / 지호는) */
+  function WHO(n,j){ var c=String(n).charCodeAt(String(n).length-1)-0xAC00; return n+(((c>=0&&c<11172&&c%28)?'이':''))+j; }
+
+  /* ---------- 심화 1단원 큰 수 ---------- */
+  MG.big4d=[
+   [function(){ var d=[1,2,3,4,5,6,7,8,9], p=[], i; for(i=0;i<5;i++){ p.push(d.splice(rnd(0,d.length-1),1)[0]); } var s=p.slice().sort(function(a,b){return b-a;}); return MQ('숫자 카드를 한 번씩 모두 써서 가장 큰 다섯 자리 수를 만들 때, 만의 자리 숫자를 고르세요.',MLN(p.join(' &nbsp; ')),s[0],[s[1],s[2],s[3],s[4]],'큰 숫자부터 앞자리에 놓아요. 가장 큰 수는 '+NJ(s.join(''),'이라서','라서')+' 만의 자리는 '+s[0]); },
+    function(){ var k=rnd(2,9), a=rnd(2,5), b=a+rnd(1,3); var hi=Math.pow(10,b), lo=Math.pow(10,a); return MQ('같은 숫자라도 어느 자리에 있느냐에 따라 나타내는 값이 달라요. 두 값의 차를 고르세요.',MLN(CM(k*hi)+'의 '+k+'가 나타내는 값<br>− '+CM(k*lo)+'의 '+k+'가 나타내는 값'),k*hi-k*lo,[k*hi,k*lo,k*hi+k*lo,(k*hi-k*lo)*10],CM(k*hi)+' − '+CM(k*lo)+' = '+CM(k*hi-k*lo)); },
+    function(){ var st=rnd(12,68)*1000, j=one([1000,10000]), n=rnd(3,7), end=st+j*n; return MQ('거꾸로 생각해서 처음 수를 찾아보세요.',MLN('어떤 수부터 '+CM(j)+'씩 '+n+'번 뛰어 세었더니 '+NJ(CM(end),'이','가')+' 되었어요.'),st,[end,end-j,st+j,st-j],CM(end)+' − '+CM(j)+' × '+n+' = '+CM(st)); },
+    function(){ var k=rnd(2,9), t=rnd(1,3); var v=k*Math.pow(10,t); return MQ('□에 알맞은 수를 고르세요.',MLN(CM(k)+'의 '+CM(Math.pow(10,t))+'배는 □'),v,[k*Math.pow(10,t+1),k*Math.pow(10,t-1),k+Math.pow(10,t),v*2],CM(Math.pow(10,t))+'배는 0을 '+t+'개 붙여요. '+CM(k)+' → '+CM(v)); }],
+   [function(){ var pool=[1,2,3,4,5,6,7,8,9], d=[], i; for(i=0;i<4;i++){ d.push(pool.splice(rnd(0,pool.length-1),1)[0]); } var s=d.slice().sort(function(a,b){return b-a;}), m=d.slice().sort(function(a,b){return a-b;}); var big=+s.join(''), sml=+m.join(''); return MQ('숫자 카드를 한 번씩 모두 써서 만든 가장 큰 네 자리 수와 가장 작은 네 자리 수의 차를 고르세요.',MLN(d.join(' &nbsp; ')),big-sml,[big,sml,big+sml,big-sml+9],CM(big)+' − '+CM(sml)+' = '+CM(big-sml)); },
+    function(){ var z=rnd(1,4), base=rnd(2,9); var n=base*Math.pow(10,z+3); return MQ('자릿수를 세어 보세요.',MLN(NJ(CM(n),'은','는')+' 몇 자리 수일까요?'),String(n).length,[String(n).length+1,String(n).length-1,String(n).length+2,z+1],NJ(CM(n),'은','는')+' 숫자가 '+String(n).length+'개라서 '+String(n).length+'자리 수예요.'); },
+    function(){ var a=rnd(3,8), b=rnd(1,9), c=rnd(1,9); var n=a*100000000+b*10000000+c*1000000; return MQ('억의 자리 숫자를 고르세요.',MLN(CM(n)),a,[b,c,a+1,a-1>0?a-1:9],'네 자리씩 끊으면 '+CM(n)+' → 억의 자리는 '+a); },
+    function(){ var st=rnd(20,80)*10000, j=10000, n=rnd(4,9); return MQ('뛰어 센 수를 고르세요.',MLN(CM(st)+'부터 '+CM(j)+'씩 '+n+'번 뛰어 센 수'),st+j*n,[st+j*(n-1),st+j*(n+1),st-j*n,st*n],CM(st)+' + '+CM(j)+' × '+n+' = '+CM(st+j*n)); }],
+   [function(){ var T=two(), w=rnd(3,9)*10000, m=rnd(4,9); return MQ('문제를 읽고 답을 고르세요.',TX(WHO(T[0],'는')+' 다달이 '+CM(w)+'원씩 저금해요. '+NJ(m,'달','달')+' 동안 저금하면 모두 얼마가 될까요?'),w*m,[w*(m-1),w*(m+1),w+m,w*m*10],CM(w)+' × '+m+' = '+CM(w*m)+'원'); },
+    function(){ var a=rnd(31,95)*10000, b=rnd(12,30)*10000; return MQ('문제를 읽고 답을 고르세요.',TX('가 마을 사람은 '+CM(a)+'명이고, 나 마을 사람은 '+CM(b)+'명이에요. 가 마을은 나 마을보다 몇 명 더 많을까요?'),a-b,[a+b,b,a,(a-b)*2],CM(a)+' − '+CM(b)+' = '+CM(a-b)+'명'); },
+    function(){ var h=rnd(3,9)*10000, n=rnd(4,9), g=h*n+rnd(1,9)*1000; return MQ('문제를 읽고 답을 고르세요.',TX(CM(g)+'원짜리 물건을 사려고 달마다 '+CM(h)+'원씩 모아요. 몇 달을 모아야 살 수 있을까요? (모자라면 한 달 더 모아요.)'),n+1,[n,n+2,n+3,n-1>0?n-1:n+4],CM(g)+' ÷ '+CM(h)+' = '+n+' … 남으므로 한 달 더 모아 '+(n+1)+'달'); },
+    function(){ var k=rnd(2,9), t=rnd(1,4); var per=k*1000, days=Math.pow(10,t); return MQ('문제를 읽고 답을 고르세요.',TX('어느 공장에서 하루에 '+CM(per)+'개를 만들어요. '+CM(days)+'일 동안 만들면 모두 몇 개일까요?'),per*days,[per*days*10,Math.floor(per*days/10),per*days+1000,per+days],CM(per)+' × '+CM(days)+' = '+CM(per*days)+'개'); }]
+  ];
+
+  /* ---------- 심화 2단원 각도 ---------- */
+  MG.ang4d=[
+   [function(){ var h=rnd(1,11); var a=Math.abs(30*h); if(a>180) a=360-a; return MQ('시곗바늘이 이루는 작은 쪽 각도를 고르세요.',MLN(h+'시 정각일 때 긴바늘과 짧은바늘이 이루는 각'),a,[a+30,a-30>0?a-30:a+60,180-a>0?180-a:a+90,30*h],'한 시간에 30도씩 벌어져요. 30 × '+h+' = '+(30*h)+'도'+(30*h>180?', 작은 쪽은 360 − '+(30*h)+' = '+a+'도':'')); },
+    function(){ var a=rnd(20,80); return MQ('한 직선 위에 있는 두 각의 합은 180도예요. □를 고르세요.',MLN(a+'도 + □ = 180도'),180-a,[a,180+a,90-a>0?90-a:a+10,180-a+10],'180 − '+a+' = '+(180-a)+'도'); },
+    function(){ var a=rnd(30,80), b=rnd(30,80); var c=180-a-b; if(c<10){ a=50; b=60; c=70; } return MQ('삼각형 세 각의 합은 180도예요. 나머지 한 각을 고르세요.',MLN('삼각형의 두 각이 '+a+'도, '+b+'도'),c,[a+b,180-a,180-b,c+10],'180 − '+a+' − '+b+' = '+c+'도'); },
+    function(){ var n=rnd(2,5), a=rnd(15,40); return MQ('같은 각을 여러 개 이어 붙였어요. 전체 각도를 고르세요.',MLN(a+'도짜리 각 '+n+'개를 빈틈없이 이어 붙임'),a*n,[a+n,a*(n+1),a*(n-1),a*n+10],a+' × '+n+' = '+(a*n)+'도'); }],
+   [function(){ var a=rnd(40,140); var h=a/2; if(a%2){ a=a+1; h=a/2; } return MQ('각을 똑같이 둘로 나누었어요. 한 각의 크기를 고르세요.',MLN(a+'도인 각을 똑같이 둘로 나눔'),h,[a,a*2,h+10,h-10>0?h-10:h+20],a+' ÷ 2 = '+h+'도'); },
+    function(){ var b=rnd(30,70); var top=180-2*b; return MQ('이등변삼각형은 두 밑각의 크기가 같아요. 꼭지각을 고르세요.',MLN('두 밑각이 각각 '+b+'도인 이등변삼각형'),top,[b,2*b,180-b,top+20],'180 − '+b+' − '+b+' = '+top+'도'); },
+    function(){ var a=rnd(60,120), b=rnd(50,110), c=rnd(40,100); var d=360-a-b-c; if(d<20){ a=100; b=90; c=80; d=90; } return MQ('사각형 네 각의 합은 360도예요. 나머지 한 각을 고르세요.',MLN('사각형의 세 각이 '+a+'도, '+b+'도, '+c+'도'),d,[a+b,360-a,180-d>0?180-d:d+30,d+20],'360 − '+a+' − '+b+' − '+c+' = '+d+'도'); },
+    function(){ var a=rnd(100,170); return MQ('예각·직각·둔각을 가려 보세요. 이 각을 90도에서 뺀 만큼 더 큰지 고르세요.',MLN(a+'도는 직각보다 몇 도 더 클까요?'),a-90,[a,a+90,90,180-a],a+' − 90 = '+(a-90)+'도'); }],
+   [function(){ var a=rnd(25,70), b=rnd(25,70); return MQ('문제를 읽고 답을 고르세요.',TX('부채를 '+a+'도 벌린 뒤 '+b+'도 더 벌렸어요. 부채는 모두 몇 도 벌어졌을까요?'),a+b,[Math.abs(a-b),a,b,a+b+10],a+' + '+b+' = '+(a+b)+'도'); },
+    function(){ var T=two(), a=rnd(40,80), d=rnd(10,40); return MQ('문제를 읽고 답을 고르세요.',TX(WHO(T[0],'가')+' 그린 각은 '+a+'도이고, '+WHO(T[1],'가')+' 그린 각은 그보다 '+d+'도 더 작아요. '+WHO(T[1],'가')+' 그린 각은 몇 도일까요?'),a-d,[a+d,a,d,a-d-5],a+' − '+d+' = '+(a-d)+'도'); },
+    function(){ var n=one([3,4,6,8]); var a=360/n; return MQ('문제를 읽고 답을 고르세요.',TX('피자를 똑같이 '+n+'조각으로 나누었어요. 한 조각의 가운데 각은 몇 도일까요?'),a,[a*2,a/2,360-a,a+10],'360 ÷ '+n+' = '+a+'도'); },
+    function(){ var h=rnd(1,11); var deg=30*h; if(deg>180) deg=360-deg; return MQ('문제를 읽고 답을 고르세요.',TX('시계가 '+h+'시 정각을 가리켜요. 긴바늘과 짧은바늘이 이루는 작은 쪽 각은 몇 도일까요?'),deg,[deg+30,deg+60,Math.abs(180-deg)||deg+90,30*h===deg?deg+90:30*h],'한 시간에 30도씩 벌어져요. 30 × '+h+' = '+(30*h)+'도'+(30*h>180?', 작은 쪽은 360 − '+(30*h)+' = '+deg+'도':'')); }]
+  ];
+
+  /* ---------- 심화 3단원 곱셈과 나눗셈 ---------- */
+  MG.mdv4d=[
+   [function(){ var d=rnd(13,38), q=rnd(12,30), r=rnd(1,d-1); var n=d*q+r; return MQ('나머지를 고르세요.',MLN(n+' ÷ '+d),r,[q,r+1,d-r,r+d],d+' × '+q+' = '+(d*q)+', '+n+' − '+(d*q)+' = '+r); },
+    function(){ var d=rnd(12,29); return MQ('나머지는 나누는 수보다 항상 작아요. 나머지가 될 수 있는 가장 큰 수를 고르세요.',MLN('어떤 수를 '+NRO(d)+' 나눌 때'),d-1,[d,d+1,Math.floor(d/2),d-2],'나머지는 '+d+'보다 작아야 하니 가장 큰 나머지는 '+(d-1)); },
+    function(){ var b=rnd(11,38), q=rnd(11,29), r=rnd(0,b-1), a=b*q+r; return MQ('몫을 고르세요.',MLN(a+' ÷ '+b),q,[q+1,q-1>0?q-1:q+2,b,r||q+3],b+' × '+q+' = '+(b*q)+(r?', 나머지 '+r:'')+' 이라서 몫은 '+q); },
+    function(){ var a=rnd(102,480), u=rnd(2,9), t=u*10; return MQ('몇십을 곱할 때는 0을 뺀 수끼리 먼저 곱해요. 답을 고르세요.',MLN(a+' × '+t),a*t,[a*u,a*t*10,a*t+a,a+t],a+' × '+u+' = '+(a*u)+', 0을 붙여 '+CM(a*t)); }],
+   [function(){ var b=rnd(12,28), q=rnd(11,29), P=b*q; return MQ('□에 알맞은 수를 고르세요.',MLN('□ × '+b+' = '+P),q,[b,P,q+1,q-1>0?q-1:q+2],P+' ÷ '+b+' = '+q); },
+    function(){ var d=rnd(13,29), q=rnd(10,25); var lo=d*q; return MQ('조건에 맞는 수를 고르세요.',MLN(NRO(d)+' 나누면 몫이 '+q+'이고 나머지가 없는 수'),lo,[lo+d,lo-d,d+q,lo+1],d+' × '+q+' = '+lo); },
+    function(){ var a=rnd(23,68), b=rnd(11,19), s=a*b; return MQ('앞의 곱을 이용해서 답을 찾아보세요.',MLN(a+' × '+b+' = '+s+'일 때 &nbsp; '+a+' × '+(b+1)+' = □'),s+a,[s+b,s-a,s+1,s*2],NJ(a,'을','를')+' 한 번 더 더해요. '+s+' + '+a+' = '+(s+a)); },
+    function(){ var d=rnd(14,32), q=rnd(12,28), r=rnd(1,d-1), n=d*q+r; var add=d-r; return MQ('나누어떨어지게 하려면 적어도 얼마를 더해야 할까요?',MLN(NJ(n,'을','를')+' '+NRO(d)+' 나누어떨어지게 하기'),add,[r,d,add+d,q],n+' ÷ '+d+' = '+q+' … '+r+', '+d+' − '+r+' = '+add+'을 더하면 나누어떨어져요.'); }],
+   [function(){ var box=rnd(12,30), per=rnd(102,480); return MQ('문제를 읽고 답을 고르세요.',TX('한 상자에 '+NJ(per,'개씩','개씩')+' 들어 있는 과자가 '+NJ(box,'상자','상자')+' 있어요. 과자는 모두 몇 개일까요?'),per*box,[per+box,per*(box-1),per*(box+1),Math.floor(per/box)],per+' × '+box+' = '+(per*box)+'개'); },
+    function(){ var per=rnd(13,28), tot=per*rnd(12,30)+rnd(1,per-1); var q=Math.floor(tot/per), r=tot%per; return MQ('문제를 읽고 답을 고르세요.',TX(NJ(tot,'개','개')+'의 공을 한 상자에 '+NJ(per,'개씩','개씩')+' 담아요. 모두 담으려면 상자는 적어도 몇 개 필요할까요?'),q+1,[q,q+2,r,per],tot+' ÷ '+per+' = '+q+' … '+r+', 남은 것도 담아야 하니 '+(q+1)+'상자'); },
+    function(){ var per=rnd(14,29), tot=per*rnd(11,26)+rnd(1,per-1); var q=Math.floor(tot/per), r=tot%per; return MQ('문제를 읽고 답을 고르세요.',TX('색종이 '+NJ(tot,'장','장')+'을 '+NJ(per,'명','명')+'에게 똑같이 나누어 주려고 해요. 한 사람이 몇 장씩 받을 수 있을까요?'),q,[q+1,r,per,tot-per],tot+' ÷ '+per+' = '+q+' … '+r+', 한 사람이 '+q+'장씩'); },
+    function(){ var p=rnd(120,480), n=rnd(12,28); var s=p*n; return MQ('문제를 읽고 답을 고르세요.',TX(NJ(p,'원','원')+'짜리 공책 '+NJ(n,'권','권')+'의 값은 모두 얼마일까요?'),s,[p+n,p*(n+1),s+p,Math.floor(s/10)],p+' × '+n+' = '+s+'원'); }]
+  ];
+
+  /* ---------- 심화 4단원 평면도형의 이동 ---------- */
+  MG.mov4d=[
+   [function(){ var a=one([30,36,40,45,60,72,90,120]); return MQ('한 바퀴는 360도예요. 몇 번 돌리면 제자리로 돌아올까요?',MLN('같은 쪽으로 '+NJ(a,'도씩','도씩')+' 돌리기'),360/a,[360/a+1,360/a-1>1?360/a-1:360/a+2,a,360/a*2],'360 ÷ '+a+' = '+(360/a)+'번'); },
+    function(){ var k=rnd(2,7); return MQ('180도 돌리기를 여러 번 했어요. 모두 몇 도 돌린 것일까요?',MLN('180도 돌리기를 '+NJ(k,'번','번')),180*k,[180*(k+1),180*(k-1),90*k,180+k],'180 × '+k+' = '+(180*k)+'도'); },
+    function(){ var a=one([30,45,60,90]), n=rnd(2,5); return MQ('같은 각으로 여러 번 돌렸어요. 모두 몇 도 돌린 것일까요?',MLN(NJ(a,'도씩','도씩')+' '+NJ(n,'번','번')+' 돌리기'),a*n,[a+n,a*(n+1),a*(n-1),a*n+a],a+' × '+n+' = '+(a*n)+'도'); },
+    function(){ var k=rnd(5,19); var left=k%4; var deg=90*(left||4); return MQ('시계 방향으로 90도씩 여러 번 돌렸어요. 처음 모양에서 모두 몇 도 돌아간 모양일까요? (네 번이면 제자리)',MLN('90도 돌리기를 '+NJ(k,'번','번')),deg,[90*((k+1)%4||4),90*((k+2)%4||4),90*((k+3)%4||4),90*k],'90도 네 번이면 제자리예요. '+k+' ÷ 4 = '+Math.floor(k/4)+' … '+left+(left?', 남은 '+left+'번만큼인 '+deg+'도':'라서 제자리, 곧 '+deg+'도')); }],
+   [function(){ var k=rnd(3,15); var r=k%4; return MQ('처음 모양으로 돌아오는 때를 찾아보세요.',MLN('90도씩 '+NJ(k,'번','번')+' 돌렸을 때, 몇 번 더 돌리면 처음과 같아질까요?'),(4-r)%4||4,[r||4,r+1,k,(4-r)%4+2],'네 번이면 제자리예요. '+k+' ÷ 4의 나머지는 '+r+', 4 − '+r+' = '+((4-r)%4||4)+'번 더'); },
+    function(){ var a=one([30,45,60,90,120]), b=one([30,45,60,90,120]); var s=a+b; if(s>=360) s=s-360; return MQ('두 번 돌렸어요. 모두 몇 도 돌아간 모양일까요?',MLN('시계 방향으로 '+a+'도 돌린 뒤 다시 '+b+'도 돌리기'),s,[a,b,s+30,Math.abs(a-b)||s+45],a+' + '+b+' = '+s+'도'); },
+    function(){ var n=rnd(3,8), k=rnd(2,5); return MQ('무늬가 되풀이돼요. 처음과 같은 모양이 다시 나오는 째수를 고르세요.',MLN(NJ(n,'개씩','개씩')+' 되풀이되는 무늬에서 '+NJ(k,'번째','번째')+'로 다시 나오는 때'),n*k+1,[n*k,n+k,n*(k+1)+1,n*k+2],n+'개가 한 마디이니 '+n+' × '+k+' + 1 = '+(n*k+1)+'째에 '+k+'번째로 다시 나와요.'); },
+    function(){ var a=one([40,60,72,90,120]), n=rnd(2,6); var t=a*n; while(t>=360) t=t-360; return MQ('관람차가 같은 각으로 돌아요. 처음 자리에서 몇 도 돌아간 자리일까요?',MLN(NJ(a,'도씩','도씩')+' '+NJ(n,'번','번')+' 돌기 (360도는 제자리)'),t||360,[a,a*n,(t||360)+a,Math.abs(360-(t||360))||a+30],a+' × '+n+' = '+(a*n)+'도, 360도를 넘으면 빼요 → '+(t||360)+'도'); }],
+   [function(){ var k=rnd(5,17); var r=k%4; return MQ('문제를 읽고 답을 고르세요.',TX('바람개비를 시계 방향으로 90도씩 '+NJ(k,'번','번')+' 돌렸어요. 몇 번 더 돌리면 처음 모양과 같아질까요?'),(4-r)%4||4,[r||4,r+1,k,(4-r)%4+2],k+' ÷ 4의 나머지는 '+r+'이고, 4 − '+r+' = '+((4-r)%4||4)+'번 더 돌리면 제자리'); },
+    function(){ var n=one([4,5,6,8]), k=rnd(9,40); var r=k%n; return MQ('문제를 읽고 답을 고르세요.',TX('무늬가 '+NJ(n,'칸','칸')+'씩 되풀이돼요. '+NJ(k,'째','째')+' 칸은 한 마디에서 몇째 모양일까요?'),(r||n),[r+1,n,k,n-1],k+' ÷ '+n+' = '+Math.floor(k/n)+' … '+r+', 나머지가 '+r+'이니 '+(r||n)+'째 모양'); },
+    function(){ var T=two(), a=one([30,45,60,90,120]), n=rnd(2,4); return MQ('문제를 읽고 답을 고르세요.',TX(WHO(T[0],'는')+' 도형을 '+a+'도씩 '+NJ(n,'번','번')+' 돌렸어요. '+WHO(T[1],'는')+' 같은 도형을 한 번에 돌려 같은 모양을 만들었어요. 몇 도 돌렸을까요?'),a*n,[a,a*(n+1),a*(n-1),a*n+a],a+' × '+n+' = '+(a*n)+'도'); },
+    function(){ var n=rnd(3,7), k=rnd(10,40); var r=k%n; return MQ('문제를 읽고 답을 고르세요.',TX('도장 '+NJ(n,'가지','가지')+'를 차례로 되풀이해 찍어요. '+NJ(k,'째','째')+' 도장은 몇째 도장일까요?'),r||n,[r+1,n,k,n-1],k+' ÷ '+n+'의 나머지는 '+r+' → '+(r||n)+'째 도장'); }]
+  ];
+
+  /* ---------- 심화 5단원 막대그래프 ---------- */
+  MG.bar4d=[
+   [function(){ var step=one([2,5,10]), c=rnd(3,9); return MQ('막대의 길이를 수로 바꾸어 보세요.',MLN('눈금 한 칸이 '+NJ(step,'일','일')+' 때 '+NJ(c,'칸','칸')+'인 막대'),step*c,[step+c,step*(c+1),c,step*c+step],step+' × '+c+' = '+(step*c)); },
+    function(){ var step=one([2,5,10]), v=step*rnd(3,9); return MQ('수를 칸으로 바꾸어 보세요.',MLN('눈금 한 칸이 '+NJ(step,'일','일')+' 때 '+NJ(v,'은','는')+' 몇 칸일까요?'),v/step,[v,step,v/step+1,v-step],v+' ÷ '+step+' = '+(v/step)+'칸'); },
+    function(){ var step=one([5,10]), need=rnd(4,9), mx=step*(need-1)+rnd(1,step-1); return MQ('가장 큰 수가 다 들어가려면 눈금이 적어도 몇 칸 필요할까요?',MLN('가장 큰 수가 '+mx+'이고 눈금 한 칸이 '+NJ(step,'일','일')+' 때'),need,[need-1,need+1,need+2,step],mx+' ÷ '+step+' = '+(need-1)+' … 남으니 한 칸 더해 '+need+'칸이 필요해요.'); },
+    function(){ var a=rnd(12,40), b=rnd(12,40); if(a===b) b=a+3; return MQ('두 막대의 차를 고르세요.',MLN('가 '+a+' &nbsp; 나 '+b),Math.abs(a-b),[a+b,a,b,Math.abs(a-b)+2],'큰 수에서 작은 수를 빼요. '+Math.max(a,b)+' − '+Math.min(a,b)+' = '+Math.abs(a-b)); }],
+   [function(){ var tot=rnd(60,180), a=rnd(10,30), b=rnd(10,30), c=rnd(10,30); var d=tot-a-b-c; if(d<5){ tot=a+b+c+rnd(8,25); d=tot-a-b-c; } return MQ('빠진 항목의 수를 고르세요.',MLN('네 항목의 합이 '+tot+'이고 세 항목이 '+a+', '+b+', '+c),d,[tot,a+b+c,d+5,Math.abs(d-5)||d+7],tot+' − '+a+' − '+b+' − '+c+' = '+d); },
+    function(){ var step=one([2,5]), a=rnd(4,9), b=rnd(4,9); if(a===b) b=a+2; return MQ('눈금 한 칸이 '+NJ(step,'일','일')+' 때 두 막대의 차는 얼마일까요?',MLN('가 '+a+'칸 &nbsp; 나 '+b+'칸'),Math.abs(a-b)*step,[Math.abs(a-b),(a+b)*step,a*step,Math.abs(a-b)*step+step],'칸 차 '+Math.abs(a-b)+'칸 × '+step+' = '+(Math.abs(a-b)*step)); },
+    function(){ var n=rnd(4,6), each=rnd(8,25); var tot=each*n; return MQ('모든 항목이 같을 때 전체를 고르세요.',MLN(NJ(n,'개','개')+'의 항목이 모두 '+NJ(each,'일','일')+' 때 전체'),tot,[each+n,each,tot-each,tot+each],each+' × '+n+' = '+tot); },
+    function(){ var tot=rnd(5,12)*10, part=tot/one([2,5,10]); return MQ('전체에서 한 항목이 차지하는 몫을 생각해 보세요. 나머지는 얼마일까요?',MLN('전체 '+tot+' 가운데 한 항목이 '+part),tot-part,[tot,part,tot+part,tot-part-5>0?tot-part-5:tot-part+5],tot+' − '+part+' = '+(tot-part)); }],
+   [function(){ var step=one([2,5,10]), c=rnd(4,9), n=rnd(3,5); var tot=step*c*n; return MQ('문제를 읽고 답을 고르세요.',TX('눈금 한 칸이 '+NJ(step,'명','명')+'인 그래프에서 막대가 모두 '+NJ(n,'개','개')+'이고 각각 '+NJ(c,'칸','칸')+'이에요. 모두 몇 명일까요?'),tot,[step*c,c*n,tot+step,Math.floor(tot/2)],step+' × '+c+' = '+(step*c)+'명씩 '+n+'개 → '+tot+'명'); },
+    function(){ var a=rnd(20,60), r=rnd(2,4); var b=a*r; return MQ('문제를 읽고 답을 고르세요.',TX('가 반은 '+NJ(a,'권','권')+'을 읽었고, 나 반은 가 반의 '+NJ(r,'배','배')+'를 읽었어요. 두 반이 읽은 책은 모두 몇 권일까요?'),a+b,[b,a*r+r,a+r,b-a],a+' × '+r+' = '+b+', '+a+' + '+b+' = '+(a+b)+'권'); },
+    function(){ var tot=rnd(8,20)*10, p=one([2,4,5]); var part=tot/p; return MQ('문제를 읽고 답을 고르세요.',TX('모두 '+NJ(tot,'명','명')+'을 조사했어요. 그 가운데 '+NJ(p,'분의','분의')+' 1이 운동을 좋아한다고 답했어요. 운동을 좋아하는 사람은 몇 명일까요?'),part,[tot-part,tot,part*2,part+10],tot+' ÷ '+p+' = '+part+'명'); },
+    function(){ var y1=rnd(30,80), d=rnd(10,40); var y2=y1+d; return MQ('문제를 읽고 답을 고르세요.',TX('작년에는 '+NJ(y1,'명','명')+', 올해는 '+NJ(y2,'명','명')+'이에요. 올해는 작년보다 몇 명 늘었을까요?'),d,[y1+y2,y2,y1,d+10],y2+' − '+y1+' = '+d+'명'); }]
+  ];
+
+  /* ---------- 심화 6단원 규칙 찾기 ---------- */
+  MG.rul4d=[
+   [function(){ var a=rnd(3,12), d=rnd(2,9), n=rnd(6,12); return MQ('□째 수를 구하는 식을 떠올려 보세요.',MLN('첫째가 '+a+'이고 '+NJ(d,'씩','씩')+' 커질 때 '+NJ(n,'째','째')+' 수'),a+d*(n-1),[a+d*n,a*n,a+d,a+d*(n-1)+d],a+' + '+d+' × ('+n+' − 1) = '+(a+d*(n-1))); },
+    function(){ var n=rnd(4,9); return MQ('정사각형 모양으로 바둑돌을 놓았어요. 모두 몇 개일까요?',MLN('한 줄에 '+NJ(n,'개씩','개씩')+' 정사각형 모양으로 가득 채움'),n*n,[n*4,n*2,n*n-n,n*n+n],n+' × '+n+' = '+(n*n)+'개'); },
+    function(){ var n=rnd(4,9); var s=n*(n+1)/2; return MQ('계단 모양으로 쌓았어요. 모두 몇 개일까요?',MLN('1개, 2개, 3개 … 이렇게 '+NJ(n,'층','층')+'까지 쌓기'),s,[n*n,n*2,s+n,s-n>0?s-n:s+1],'1 + 2 + … + '+n+' = '+s+'개'); },
+    function(){ var d=rnd(3,9), n=rnd(5,10), last=rnd(2,20), a=last+d*(n-1); return MQ('□째 수를 고르세요.',MLN('첫째가 '+a+'이고 '+NJ(d,'씩','씩')+' 작아질 때 '+NJ(n,'째','째')+' 수'),last,[a-d*n>0?a-d*n:last+d*2,a-d,a,last+d],a+' − '+d+' × ('+n+' − 1) = '+last); }],
+   [function(){ var n=rnd(5,12); return MQ('정사각형을 한 줄로 이어 붙였어요. 성냥개비는 모두 몇 개일까요?',MLN('정사각형 '+NJ(n,'개','개')+'를 한 줄로 이어 붙이기'),3*n+1,[4*n,3*n,4*n-1,3*n+2],'첫 칸은 4개, 그다음부터 3개씩 늘어요. 3 × '+n+' + 1 = '+(3*n+1)+'개'); },
+    function(){ var n=one([4,5,6,7]), k=rnd(15,60); var r=k%n; return MQ('되풀이되는 규칙에서 □째를 찾아보세요.',MLN(NJ(n,'개','개')+'짜리 마디가 되풀이될 때 '+NJ(k,'째','째')+'는 한 마디에서 몇째일까요?'),r||n,[r+1,n,k,n-1],k+' ÷ '+n+' = '+Math.floor(k/n)+' … '+r+' → '+(r||n)+'째'); },
+    function(){ var a=rnd(2,9); var row=rnd(3,6); return MQ('계산식의 규칙을 찾아보세요.',MLN(a+' × 1 = '+a+'<br>'+a+' × 2 = '+(a*2)+'<br>'+a+' × 3 = '+(a*3)+'<br>'+a+' × '+row+' = □'),a*row,[a+row,a*(row+1),a*(row-1),a*row+a],'곱하는 수가 1씩 커지면 곱은 '+a+'씩 커져요. '+a+' × '+row+' = '+(a*row)); },
+    function(){ var n=rnd(4,9); return MQ('삼각형 모양으로 점을 찍었어요. 테두리에 있는 점은 모두 몇 개일까요?',MLN('한 변에 '+NJ(n,'개씩','개씩')+' 삼각형 모양으로 테두리만 찍기'),3*n-3,[3*n,n*n,3*n-1,3*n-6>0?3*n-6:3*n+3],'꼭짓점 3개가 두 번 세어지니 3 × '+n+' − 3 = '+(3*n-3)+'개'); }],
+   [function(){ var a=rnd(5,20), d=rnd(3,9), n=rnd(6,12); return MQ('문제를 읽고 답을 고르세요.',TX('첫날에 '+NJ(a,'쪽','쪽')+'을 읽고, 다음 날부터 날마다 '+NJ(d,'쪽씩','쪽씩')+' 더 읽어요. '+NJ(n,'째','째')+' 날에는 몇 쪽을 읽을까요?'),a+d*(n-1),[a+d*n,a*n,a+d,a+d*(n-1)+d],a+' + '+d+' × ('+n+' − 1) = '+(a+d*(n-1))+'쪽'); },
+    function(){ var seat=rnd(8,15), row=rnd(4,9); return MQ('문제를 읽고 답을 고르세요.',TX('극장 한 줄에 의자가 '+NJ(seat,'개씩','개씩')+' 있고 줄은 '+NJ(row,'줄','줄')+'이에요. 의자는 모두 몇 개일까요?'),seat*row,[seat+row,seat*(row+1),seat*row-seat,row],seat+' × '+row+' = '+(seat*row)+'개'); },
+    function(){ var n=one([3,4,6,7]), k=rnd(20,90); var r=k%n; return MQ('문제를 읽고 답을 고르세요.',TX('구슬을 빨강, 파랑처럼 '+NJ(n,'가지','가지')+' 색으로 되풀이해 꿰어요. '+NJ(k,'째','째')+' 구슬은 한 마디에서 몇째 색일까요?'),r||n,[r+1,n,k,n-1],k+' ÷ '+n+'의 나머지는 '+r+' → '+(r||n)+'째 색'); },
+    function(){ var st=rnd(3,9), d=rnd(2,6), n=rnd(7,14); var tot=n*st+d*n*(n-1)/2; return MQ('문제를 읽고 답을 고르세요.',TX('첫날 '+NJ(st,'개','개')+'를 모으고 날마다 '+NJ(d,'개씩','개씩')+' 더 모아요. '+NJ(n,'일','일')+' 동안 모두 몇 개를 모을까요?'),tot,[st*n,st+d*n,tot-d,tot+d],'날마다 '+st+', '+(st+d)+', '+(st+2*d)+' … 이렇게 모으면 '+n+'일 동안 모두 '+tot+'개'); }]
+  ];
+
+  /* ---------- 심화 7단원 등호와 동치 관계 ---------- */
+  MG.eqv4d=[
+   [function(){ var a=rnd(12,48), k=rnd(3,15), b=k+rnd(2,30); return MQ('양쪽에 똑같이 더해도 두 양은 그대로 같아요. □를 고르세요.',MLN(a+' + '+b+' = '+(a+k)+' + □'),b-k,[b,b+k,a,k],'왼쪽에서 '+a+'가 '+k+'만큼 커졌으니 '+b+'는 '+k+'만큼 작아져야 해요. '+b+' − '+k+' = '+(b-k)); },
+    function(){ var a=rnd(20,60), k=rnd(3,12); return MQ('저울이 수평이에요. 양쪽에서 똑같이 빼도 수평일까요? □를 고르세요.',MLN(a+' = '+a+'일 때 &nbsp; '+a+' − '+k+' = □'),a-k,[a,a+k,k,a-k-1],'양쪽에서 똑같이 '+NJ(k,'을','를')+' 빼면 여전히 같아요. '+a+' − '+k+' = '+(a-k)); },
+    function(){ var m=rnd(3,9), n=rnd(4,12); var p=m*n; var d=one([2,3]); if(p%d) { m=6; n=rnd(4,12); p=m*n; d=one([2,3]); } return MQ('곱셈에서도 등호는 양쪽이 같다는 뜻이에요. □를 고르세요.',MLN(m+' × '+n+' = □ × '+d),p/d,[p,m,n,p/d+1],m+' × '+n+' = '+p+', '+p+' ÷ '+d+' = '+(p/d)); },
+    function(){ var a=rnd(15,50), b=rnd(15,50); return MQ('계산하지 않고 알아보세요. □에 알맞은 수를 고르세요.',MLN(a+' + '+b+' = '+b+' + □'),a,[b,a+b,a-b>0?a-b:b-a,a+1],'더하는 순서를 바꿔도 합은 같아요.'); }],
+   [function(){ var a=rnd(20,70), k=rnd(3,15); return MQ('양쪽에 똑같이 더하는 규칙을 써 보세요. □를 고르세요.',MLN('□ + '+k+' = '+(a+k)),a,[a+k,k,a+2*k,a-k>0?a-k:a+1],'양쪽에서 '+NJ(k,'을','를')+' 빼면 □ = '+(a+k)+' − '+k+' = '+a); },
+    function(){ var m=rnd(2,9), n=rnd(2,8)*2; return MQ('두 곱이 같아지게 하려면 □는 얼마일까요?',MLN(m+' × '+n+' = '+(m*2)+' × □'),n/2,[n,m,m*n,n/2+1],'한 수가 2배가 되면 다른 수는 반이 되어야 곱이 같아요. '+n+' ÷ 2 = '+(n/2)); },
+    function(){ var a=rnd(30,90), b=rnd(10,25), c=b+rnd(2,14); return MQ('계산하지 않고 두 식을 견주어 보세요. 두 식의 차를 고르세요.',MLN('(가) '+a+' + '+b+' &nbsp;&nbsp; (나) '+a+' + '+c),c-b,[a,b+c,c-b+1,a+c-b],'같은 '+a+'는 빼고 '+b+'와 '+c+'만 견주어요. '+c+' − '+b+' = '+(c-b)); },
+    function(){ var a=rnd(12,40), k=rnd(2,6); return MQ('양쪽에 똑같이 곱해도 두 양은 그대로 같아요. □를 고르세요.',MLN(a+' = '+a+'일 때 &nbsp; '+a+' × '+k+' = □'),a*k,[a,a+k,a*k+k,a*(k+1)],a+' × '+k+' = '+(a*k)); }],
+   [function(){ var T=two(), a=rnd(12,40), k=rnd(3,12); return MQ('문제를 읽고 답을 고르세요.',TX(WHO(T[0],'와')+' '+WHO(T[1],'가')+' 가진 딱지 수가 같아요. '+WHO(T[0],'가')+' '+NJ(k,'장','장')+'을 더 받아 '+NJ(a+k,'장','장')+'이 되었어요. '+WHO(T[1],'는')+' 몇 장을 가지고 있을까요?'),a,[a+k,k,a+2*k,a-k>0?a-k:a+1],a+k+' − '+k+' = '+a+'장'); },
+    function(){ var w=rnd(3,12), n=rnd(2,6); return MQ('문제를 읽고 답을 고르세요.',TX('저울 왼쪽에 '+NJ(w,'kg','kg')+'짜리 추 '+NJ(n,'개','개')+'를 올렸어요. 오른쪽에 몇 kg을 올려야 수평이 될까요?'),w*n,[w+n,w,n,w*n+w],w+' × '+n+' = '+(w*n)+' kg'); },
+    function(){ var a=rnd(20,60), b=rnd(20,60), k=rnd(3,12); return MQ('문제를 읽고 답을 고르세요.',TX('두 상자의 구슬 수가 같아요. 가 상자에서 '+NJ(k,'개','개')+'를 꺼내 나 상자에 넣으면, 나 상자는 가 상자보다 몇 개 더 많아질까요?'),2*k,[k,k*3,0+k+1,2*k+1],'가는 '+k+'개 줄고 나는 '+k+'개 늘어요. 차는 '+k+' + '+k+' = '+(2*k)+'개'); },
+    function(){ var p=rnd(300,900), q=rnd(2,5); return MQ('문제를 읽고 답을 고르세요.',TX(NJ(p,'원','원')+'짜리 지우개 '+NJ(q,'개','개')+'의 값과 공책 한 권의 값이 같아요. 공책은 얼마일까요?'),p*q,[p+q,p,p*q+p,Math.floor(p/q)],p+' × '+q+' = '+(p*q)+'원'); }]
+  ];
+
+  /* ---------- 심화 8단원 어림셈 ---------- */
+  MG.est4d=[
+   [function(){ var a=rnd(110,890); var r=Math.round(a/100)*100; return MQ('몇백으로 어림해 보세요.',MLN(NJ(a,'은','는')+' 약 몇백일까요?'),r,[r+100,r-100>0?r-100:r+200,a,r+200],'십의 자리를 봐요. '+a+' → 약 '+r); },
+    function(){ var a=rnd(110,490), b=rnd(110,490); var ra=Math.round(a/100)*100, rb=Math.round(b/100)*100; return MQ('어림해서 합을 구해 보세요.',MLN(NJ(a+' + '+b,'은','는')+' 약 얼마일까요?'),ra+rb,[ra+rb+100,ra+rb-100>0?ra+rb-100:ra+rb+200,a+b,ra],a+' → 약 '+ra+', '+b+' → 약 '+rb+', 합은 약 '+(ra+rb)); },
+    function(){ var a=rnd(510,980), b=rnd(110,480); var ra=Math.round(a/100)*100, rb=Math.round(b/100)*100; return MQ('어림해서 차를 구해 보세요.',MLN(NJ(a+' − '+b,'은','는')+' 약 얼마일까요?'),ra-rb,[ra-rb+100,ra-rb-100>0?ra-rb-100:ra-rb+200,a-b,ra],a+' → 약 '+ra+', '+b+' → 약 '+rb+', 차는 약 '+(ra-rb)); },
+    function(){ var a=rnd(18,49), b=rnd(18,49); var ra=Math.round(a/10)*10, rb=Math.round(b/10)*10; return MQ('어림해서 곱을 구해 보세요.',MLN(NJ(a+' × '+b,'은','는')+' 약 얼마일까요?'),ra*rb,[ra*rb+100,ra*rb-100>0?ra*rb-100:ra*rb+200,a*b,ra+rb],a+' → 약 '+ra+', '+b+' → 약 '+rb+', 곱은 약 '+(ra*rb)); }],
+   [function(){ var p=rnd(1100,1900), n=rnd(3,8); var up=Math.ceil(p/1000)*1000; return MQ('돈이 모자라지 않게 넉넉히 어림해 보세요.',MLN(NJ(p,'원','원')+'짜리를 '+NJ(n,'개','개')+' 살 때 얼마를 준비하면 될까요?'),up*n,[Math.floor(p/1000)*1000*n,p*n,up*(n-1),up*n+1000],p+' → 넉넉하게 '+up+', '+up+' × '+n+' = '+(up*n)+'원'); },
+    function(){ var a=rnd(210,480), b=rnd(210,480); var ra=Math.round(a/100)*100, rb=Math.round(b/100)*100; var real=a+b, est=ra+rb; var d=Math.abs(real-est)||1; return MQ('어림한 값과 실제 값의 차를 고르세요.',MLN(NJ(a+' + '+b,'을','를')+' 몇백으로 어림했을 때'),d,[est,real,d+10,d+100],'어림 '+est+', 실제 '+real+', 차는 '+d); },
+    function(){ var a=rnd(210,980), b=rnd(31,79); var ra=Math.round(a/100)*100, rb=Math.round(b/10)*10; var q=Math.round(ra/rb); if(q<1) q=1; return MQ('어림해서 몫을 구해 보세요.',MLN(NJ(a+' ÷ '+b,'은','는')+' 약 얼마일까요?'),q,[q+1,q+2,q*10,Math.max(1,q-1)],a+' → 약 '+ra+', '+b+' → 약 '+rb+', 몫은 약 '+q); },
+    function(){ var seat=rnd(31,79), n=rnd(3,8); var down=Math.floor(seat/10)*10; return MQ('자리가 모자라지 않게 적게 어림해 보세요.',MLN('한 줄에 '+NJ(seat,'자리','자리')+'인 긴 의자가 '+NJ(n,'줄','줄')+' 있을 때 적어도 몇 자리라고 볼 수 있을까요?'),down*n,[Math.ceil(seat/10)*10*n,seat*n,down*(n-1),down*n+10],seat+' → 적게 '+down+', '+down+' × '+n+' = '+(down*n)+'자리'); }],
+   [function(){ var p=rnd(1100,2900), n=rnd(3,7); var up=Math.ceil(p/1000)*1000; return MQ('문제를 읽고 답을 고르세요.',TX(NJ(p,'원','원')+'짜리 공책 '+NJ(n,'권','권')+'을 사려고 해요. 돈이 모자라지 않으려면 적어도 얼마를 가져가야 할까요?'),up*n,[Math.floor(p/1000)*1000*n,p*n,up*(n-1),up*n+1000],'값을 넉넉하게 '+up+'원으로 보고 '+up+' × '+n+' = '+(up*n)+'원'); },
+    function(){ var a=rnd(180,480), b=rnd(180,480); var ra=Math.round(a/100)*100, rb=Math.round(b/100)*100; return MQ('문제를 읽고 답을 고르세요.',TX('어제 '+NJ(a,'명','명')+', 오늘 '+NJ(b,'명','명')+'이 다녀갔어요. 이틀 동안 약 몇 명이 다녀갔을까요?'),ra+rb,[a+b,ra+rb+100,ra+rb-100>0?ra+rb-100:ra+rb+200,ra],'약 '+ra+'명과 약 '+rb+'명이니 약 '+(ra+rb)+'명'); },
+    function(){ var tot=rnd(21,49)*10, per=one([9,10,11]); var q=Math.round(Math.round(tot/10)*10/10); return MQ('문제를 읽고 답을 고르세요.',TX(NJ(tot,'명','명')+'을 한 모둠에 '+NJ(per,'명씩','명씩')+' 나누려고 해요. 모둠은 약 몇 개가 될까요?'),q,[q+1,q+5,q*2,Math.max(1,q-1)],per+'을 약 10으로 보면 '+tot+' ÷ 10 = 약 '+q+'모둠'); },
+    function(){ var box=rnd(18,42), per=rnd(18,42); var rb=Math.round(box/10)*10, rp=Math.round(per/10)*10; return MQ('문제를 읽고 답을 고르세요.',TX('한 상자에 '+NJ(per,'개씩','개씩')+' 든 사탕이 '+NJ(box,'상자','상자')+' 있어요. 사탕은 약 몇 개일까요?'),rb*rp,[box*per,rb*rp+100,rb+rp,Math.max(10,rb*rp-100)],'약 '+rp+'개씩 약 '+rb+'상자 → '+rp+' × '+rb+' = 약 '+(rb*rp)+'개'); }]
+  ];
+
+  /* ---------- 놀이 '더 큰 쪽 고르기'도 4-1 심화 단원에 맞추어요 ---------- */
+  if(typeof MG4BIG!=='undefined') Object.assign(MG4BIG,{
+   big4d:function(){ var k=rnd(2,9), t=rnd(3,5); return {h:k+'만의 '+Math.pow(10,t-3)+'배', v:k*10000*Math.pow(10,t-3)}; },
+   ang4d:function(){ var a=rnd(20,80), b=rnd(20,80); return {h:a+'도 + '+b+'도', v:a+b}; },
+   mdv4d:function(){ var a=rnd(102,480), b=rnd(11,29); return Math.random()<.5?{h:a+' × '+b, v:a*b}:{h:(a*b)+' ÷ '+b, v:a}; },
+   mov4d:function(){ var k=rnd(1,4); return {h:'90도 돌리기 '+k+'번', v:90*k}; },
+   bar4d:function(){ var s=one([2,5,10]), c=rnd(3,9); return {h:'한 칸 '+s+'인 막대 '+c+'칸', v:s*c}; },
+   rul4d:function(){ var a=rnd(3,12), d=rnd(2,9), n=rnd(4,9); return {h:'첫째 '+a+', '+d+'씩 커질 때 '+n+'째', v:a+d*(n-1)}; },
+   eqv4d:function(){ var a=rnd(12,40), k=rnd(2,6); return {h:a+' × '+k, v:a*k}; },
+   est4d:function(){ var a=rnd(110,890); return {h:a+'을 몇백으로 어림', v:Math.round(a/100)*100}; }
+  });
+
+  /* ---------- 심화 단원 ---------- */
+  var MW2=function(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); };
+  var M41D=[
+   {mk:'big4d',icon:'🔢',title:'큰 수 심화',ko:'자릿값의 차, 조건에 맞는 수 만들기, 거꾸로 뛰어 세기',color:'#2FA36B',
+    words:MW2('자릿값=숫자가 놓인 자리가 나타내는 값|뛰어 세기=같은 수씩 커지거나 작아지게 세기|억=만의 만 배가 되는 수|조=억의 만 배가 되는 수|자연수=1, 2, 3처럼 세는 수|어림=대강 짐작하여 헤아림'),
+    intro:['같은 숫자라도 <b>어느 자리에 있느냐</b>에 따라 나타내는 값이 달라요.<br>3<b>5</b>0000의 5는 50000을, 35<b>5</b>0의 5는 50을 나타내요.<br>두 값의 차는 50000 − 50 = <b>49950</b>이에요.',
+     '숫자 카드로 수를 만들 때는 <b>큰 숫자를 앞자리</b>에 놓으면 가장 큰 수예요.<br>가장 작은 수는 작은 숫자를 앞에 놓되 <b>0은 맨 앞에 올 수 없어요.</b><br>가장 큰 수와 가장 작은 수의 차도 자주 물어요.',
+     '뛰어 세기는 <b>거꾸로</b>도 생각할 수 있어요.<br>어떤 수에서 10000씩 5번 뛰어 85000이 되었다면<br>85000 − 10000 × 5 = <b>35000</b>이 처음 수예요.']},
+   {mk:'ang4d',icon:'📐',title:'각도 심화',ko:'시곗바늘의 각, 각 나누기, 삼각형·사각형 각의 합 쓰기',color:'#3D7BF2',
+    words:MW2('각도=각이 벌어진 정도|예각=0도보다 크고 직각보다 작은 각|둔각=직각보다 크고 180도보다 작은 각|이등변삼각형=두 변의 길이가 같은 삼각형|밑각=이등변삼각형의 아래 두 각|평각=쭉 편 180도인 각'),
+    intro:['시계의 긴바늘과 짧은바늘은 <b>한 시간에 30도</b>씩 벌어져요.<br>3시 정각이면 30 × 3 = <b>90도</b>예요.<br>180도가 넘으면 <b>360도에서 빼서</b> 작은 쪽을 말해요.',
+     '한 직선 위의 두 각을 더하면 <b>180도</b>예요.<br>삼각형 세 각의 합은 <b>180도</b>, 사각형 네 각의 합은 <b>360도</b>예요.<br>이등변삼각형은 <b>두 밑각이 같아요.</b>',
+     '같은 각을 여러 개 이어 붙이면 <b>각도 × 개수</b>예요.<br>피자를 똑같이 나누면 한 조각의 가운데 각은 <b>360 ÷ 조각 수</b>예요.<br>그림을 그려서 어느 각을 묻는지 표시해 봐요.']},
+   {mk:'mdv4d',icon:'✖️',title:'곱셈과 나눗셈 심화',ko:'나머지의 성질, □ 찾기, 나누어떨어지게 만들기',color:'#E0457B',
+    words:MW2('몫=나누어서 나온 값|나머지=나누고 남은 수|나누어떨어지다=나머지가 없다|어림=대강 짐작하여 헤아림|자릿수=수를 이루는 숫자의 개수|곱=곱해서 나온 값'),
+    intro:['나머지는 <b>나누는 수보다 항상 작아요.</b><br>17로 나누면 나머지는 0부터 16까지 가운데 하나예요.<br>그래서 가장 큰 나머지는 <b>16</b>이에요.',
+     '□ 찾기는 <b>거꾸로 생각</b>해요.<br>□ × 14 = 322 이면 322 ÷ 14 = <b>23</b>이에요.<br>앞의 곱을 쓰면 빨라요. 25 × 13 = 325 이면 25 × 14는 25를 한 번 더 더한 <b>350</b>이에요.',
+     '남은 것까지 담아야 하는 문제는 <b>몫에 1을 더해요.</b><br>“몇 상자 필요할까요?” → 나머지가 있으면 한 상자 더<br>“한 사람이 몇 개씩?” → 몫만 답해요. 무엇을 묻는지 꼭 읽어요.']},
+   {mk:'mov4d',icon:'🔄',title:'평면도형의 이동 심화',ko:'여러 번 움직인 결과, 되풀이되는 마디, 돌린 각도 모으기',color:'#F08A24',
+    words:MW2('밀기=모양과 방향을 그대로 옮기기|뒤집기=거울에 비친 것처럼 바꾸기|돌리기=한 점을 중심으로 돌게 하기|마디=되풀이되는 한 묶음|나머지=나누고 남은 수|무늬=규칙 있게 되풀이되는 모양'),
+    intro:['같은 쪽으로 <b>두 번 뒤집으면</b> 처음 모양으로 돌아와요.<br>좌우로 뒤집고 위아래로 뒤집으면 <b>180도 돌린 것</b>과 같아요.<br>밀기는 모양도 방향도 바뀌지 않아요.',
+     '90도씩 <b>네 번</b> 돌리면 제자리예요.<br>그래서 여러 번 돌릴 때는 <b>4로 나눈 나머지</b>만 보면 돼요.<br>7번 돌리면 7 ÷ 4 = 1 … 3 이라서 <b>270도</b> 돌린 모양이에요.',
+     '무늬는 <b>마디</b>가 되풀이돼요.<br>5개가 한 마디이면 13째는 13 ÷ 5 = 2 … 3 이라서 마디의 <b>3째</b> 모양이에요.<br>나머지가 0이면 마디의 <b>마지막</b> 모양이에요.']},
+   {mk:'bar4d',icon:'📊',title:'막대그래프 심화',ko:'눈금 정하기, 빠진 항목 찾기, 두 자료 비교하기',color:'#7C4DFF',
+    words:MW2('눈금=그래프에 매긴 칸의 크기|항목=조사한 것의 종류|자료=조사하여 모은 것|합계=모두 더한 값|비교=서로 견주어 봄|예측=앞으로 일어날 일을 미리 짐작함'),
+    intro:['칸과 수는 <b>눈금 한 칸의 크기</b>로 오가요.<br>수 = 칸 수 × 눈금 한 칸<br>칸 수 = 수 ÷ 눈금 한 칸',
+     '눈금을 정할 때는 <b>가장 큰 수가 다 들어가야</b> 해요.<br>가장 큰 수가 48이고 한 칸이 5이면 48 ÷ 5 = 9.6 이라서 <b>10칸</b>이 필요해요.<br>한 칸을 크게 하면 그래프가 짧아지고, 작게 하면 길어져요.',
+     '빠진 항목은 <b>합계에서 나머지를 빼면</b> 나와요.<br>전체 120명에서 세 항목이 30, 25, 40이면<br>120 − 30 − 25 − 40 = <b>25명</b>이에요.']},
+   {mk:'rul4d',icon:'🔎',title:'규칙 찾기 심화',ko:'□째를 구하는 식, 도형 배열의 수, 되풀이되는 규칙',color:'#0E9BA6',
+    words:MW2('규칙=일정하게 되풀이되는 약속|배열=차례대로 늘어놓음|마디=되풀이되는 한 묶음|나머지=나누고 남은 수|첫째=맨 처음 것|늘어나다=점점 많아지다'),
+    intro:['같은 수씩 커질 때는 이 식을 써요.<br><b>(□째 수) = (첫째 수) + (늘어나는 수) × (□ − 1)</b><br>첫째가 7이고 3씩 커지면 10째는 7 + 3 × 9 = <b>34</b>예요.',
+     '도형을 늘어놓으면 <b>수로 바꾸어</b> 세요.<br>정사각형 모양: 1, 4, 9, 16 → □ × □<br>계단 모양: 1, 3, 6, 10 → 1 + 2 + … + □<br>정사각형을 한 줄로 이으면 성냥개비는 <b>3 × □ + 1</b>개예요.',
+     '되풀이되는 것은 <b>나눗셈의 나머지</b>로 찾아요.<br>4가지 색이 되풀이될 때 27째는 27 ÷ 4 = 6 … 3 이라서 <b>3째 색</b>이에요.<br>나머지가 0이면 <b>마지막</b> 것이에요.']},
+   {mk:'eqv4d',icon:'⚖️',title:'등호와 동치 관계 심화',ko:'양쪽에 똑같이 하기, 계산하지 않고 비교하기, 식 세우기',color:'#C2410C',
+    words:MW2('등호=왼쪽과 오른쪽이 같다는 기호(=)|수평=저울이 한쪽으로 기울지 않은 상태|동치=크기가 서로 같음|양변=등호의 왼쪽과 오른쪽|차=빼서 나온 값|곱=곱해서 나온 값'),
+    intro:['등호(=)는 “답을 쓰는 자리”가 아니라 <b>양쪽이 같다</b>는 뜻이에요.<br>저울이 수평인 것과 같아요.<br>양쪽에 <b>똑같이</b> 더하거나 빼거나 곱해도 여전히 같아요.',
+     '한쪽이 커지면 다른 쪽도 그만큼 맞춰야 해요.<br>25 + 18 = 28 + □ 에서 25가 3만큼 커졌으니<br>18은 3만큼 작아져서 □ = <b>15</b>예요.',
+     '곱셈에서는 <b>한 수가 2배면 다른 수는 반</b>이 되어야 곱이 같아요.<br>6 × 12 = 12 × <b>6</b><br>계산하지 않고도 같은 부분을 지워서 비교할 수 있어요.']},
+   {mk:'est4d',icon:'🤔',title:'어림셈 심화',ko:'넉넉하게·적게 어림하기, 어림과 실제의 차, 어림으로 판단하기',color:'#5B3FB8',
+    words:MW2('어림=대강 짐작하여 헤아림|올림=위쪽 수로 어림함|버림=아래쪽 수로 어림함|넉넉하다=모자라지 않고 남음이 있다|실제=참으로 그러한 것|판단=무엇인지 가려서 정함'),
+    intro:['어림은 <b>정확한 답이 필요 없을 때</b> 빠르게 알아보는 방법이에요.<br>몇백으로 어림할 때는 <b>십의 자리</b>를 봐요.<br>428 → 약 400, 471 → 약 500',
+     '상황에 따라 <b>어느 쪽으로</b> 어림할지 달라요.<br>돈이 모자라지 않으려면 값을 <b>넉넉하게(크게)</b> 어림해요.<br>자리가 모자라지 않으려면 자리를 <b>적게</b> 어림해요.',
+     '어림한 값과 실제 값의 <b>차</b>도 생각해 봐요.<br>316 + 492를 300 + 500으로 어림하면 약 800인데<br>실제는 808이라서 차는 <b>8</b>이에요.']}
+  ].map(function(u,i){ return Object.assign(u,{id:'m41d-'+(i+1),num:i+1,math:1,cq:1,sem:2,ul:'심화 '+(i+1)+'단원',books:[],note:'',tip2:'',tip3:'',expr:[],mc:[],order:[],
+    names:{0:['개념 다지기','원리를 한 걸음 더 깊이 알아봐요'],1:['실력 키우기','거꾸로 생각해서 □를 구해요'],2:['문제 해결하기','생활 속 문장 문제를 풀어요'],3:['놀이 한마당','게임으로 배운 것을 다져요'],s:['마무리 도전','심화 단원을 골고루 풀어요']}}); });
+
+  GRADES[26].units.push.apply(GRADES[26].units, M41D);
+  GRADES[26].sems.push([2,'4학년 심화 (4학년 1학기를 마치면 이어서 해요)']);
+  GRADES[26].short='4-1 → 심화';
+  GRADES[26].cnt='4-1 8단원 → 4학년 심화 8단원';
+})();
+</script>
+<!-- ===== 수학 4-1 심화 끝 ===== -->
+
 <!-- ===== 최상위 수학 4-1 (2026-12-11) 시작 =====
      단원을 끝내고 한 주가 지나면 그 단원 최상위가 열려요. 열린 게 없으면 3-2 최상위가 그대로 나와요. -->
 <script>
