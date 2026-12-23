@@ -505,6 +505,9 @@ h1,h2,h3,.lesson b,.fb b,.mzq{text-wrap:balance}
 .hjhead{display:flex; flex-wrap:wrap; align-items:center; gap:18px}
 .hjko{font-family:'Jua',sans-serif; font-size:1.7rem; line-height:1.2}
 .hjmeta{color:var(--soft)}
+.hjalt{margin-top:6px;padding:5px 9px;border-radius:9px;background:#FFF4E0;border:1.5px solid #E8C98A;color:#8A5A12;font-size:.92rem;line-height:1.45}
+.hjalt b{color:#B4462E}
+.hjalt small{color:#8A5A12;opacity:.85}
 .hjbox{position:relative; width:min(100%,300px); aspect-ratio:1; margin:0 auto; border:2px solid var(--ink); border-radius:14px; background:var(--card); overflow:hidden;
   background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line)); background-size:1px 100%,100% 1px; background-position:center; background-repeat:no-repeat}
 .hjbox svg{position:absolute; inset:0; width:100%; height:100%; display:block}
@@ -2464,6 +2467,19 @@ const HJHUN={}; HJLOW.split('|').forEach(x=>{ const a=x.split('='); HJHUN[a[0]]=
   Object.keys(A).forEach(function(c){ if(!HJHUN[c]) HJHUN[c]=A[c]; });
 }catch(e){} })();
 const HJALT={'樂악':'노래 악','畫획':'그을 획'};
+/* HJALT2 2026-12-23: 樂는 「즐길 락」으로 배우는데 낱말 셋이 音樂(음악)·國樂(국악)처럼
+   다른 소리로 읽혀요. 두 가지로 읽는 한자는 카드 머리에서 미리 알려 줘요.
+   받침에 따라 「으로/로」를 가려 써요(ㄹ 받침도 「로」). */
+const hjRo=t=>{ const c=String(t||'').trim().slice(-1).charCodeAt(0)-0xAC00;
+  if(c<0||c>11171) return '로'; const j=c%28; return (j===0||j===8)?'로':'으로'; };
+const hjAltLine=w=>{ try{ if(!w||!w.en||!w.eum) return '';
+  const c=w.en, ex={}, out=[];
+  [w].concat(w.more||[]).forEach(x=>{ if(!x.hw||!x.hr||x.hw.length!==x.hr.length) return;
+    for(let i=0;i<x.hw.length;i++){ if(x.hw[i]===c){ const t=HJALT[c+x.hr[i]]; if(t&&!ex[t]) ex[t]=x.hw+'('+x.hr+')'; } } });
+  Object.keys(HJALT).forEach(k=>{ if(k.length===2&&k[0]===c&&k[1]!==w.eum&&out.indexOf(HJALT[k])<0) out.push(HJALT[k]); });
+  if(!out.length) return '';
+  return out.map(t=>'<div class="hjalt">💡 이 글자는 <b>'+t+'</b>'+hjRo(t)+'도 읽어요'+(ex[t]?' <small>— '+ex[t]+'처럼</small>':'')+'</div>').join('');
+}catch(e){ return ''; } };
 const hjParts=(hw,hr)=>[...hw].map((c,i)=>{ const t=HJALT[c+hr[i]]||HJHUN[c]; return t?'<span class="hjpt"><b class="hj" lang="ko">'+c+'</b> '+t+'</span>':''; }).join('');
 function hjVocab(w,pool){
   const own=[w].concat(w.more||[]), uses=own.concat(pool.filter(x=>x.en!==w.en&&x.hw.indexOf(w.en)>=0&&!own.some(o=>o.hw===x.hw))).slice(0,own.length>3?own.length:3);  /* HJVUI 2026-12-20 */
@@ -2609,7 +2625,7 @@ function hanjaIntro(u,l){
       const uses=[w].concat(pool.filter(x=>x!==w&&x.hw.indexOf(w.en)>=0)).slice(0,3), HJ0=HJS[w.en], n=HJ0?HJ0[0].length:0;   /* HJVOCA 2026-12-20: 획순 그림이 없는 글자도 있어요 */
       h+='<div class="hjcard" data-k="'+k+'"'+(k?' hidden':'')+'>'
        +'<div class="hjstep"><span class="hjn">1</span><b>뜻과 소리</b></div>'
-       +'<div class="hjhead">'+hj(w.en,5.2)+'<div><div class="hjko">'+w.ko+'</div><div class="hjmeta">뜻: <b>'+w.hun+'</b> · 소리: <b>'+w.eum+'</b>'+(n?' · 모두 <b>'+n+'획</b>':'')+'</div>'+(canSpeak?'<button class="say" data-say="'+w.ko+'" aria-label="'+w.ko+' 소리 듣기" style="margin-top:8px">🔊 듣기</button>':'')+'</div></div>'
+       +'<div class="hjhead">'+hj(w.en,5.2)+'<div><div class="hjko">'+w.ko+'</div><div class="hjmeta">뜻: <b>'+w.hun+'</b> · 소리: <b>'+w.eum+'</b>'+(n?' · 모두 <b>'+n+'획</b>':'')+'</div>'+hjAltLine(w)+(canSpeak?'<button class="say" data-say="'+w.ko+'" aria-label="'+w.ko+' 소리 듣기" style="margin-top:8px">🔊 듣기</button>':'')+'</div></div>'
        +hjVocab(w,pool)
        +(HJ0?((u.hjvoca?'<details class="hjfold"><summary>✍️ 글자 써 보기 <small>(하고 싶을 때 눌러요)</small></summary>':'')   /* HJVUI 2026-12-20 */
         +'<div class="hjstep"><span class="hjn">3</span><b>획순 보기</b><small>번호 순서대로 써요.<br>위에서 아래로, 왼쪽에서 오른쪽으로!</small></div>'
@@ -24711,7 +24727,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-23 (38)';
+const APPBUILD = '2026-12-23 (39)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
