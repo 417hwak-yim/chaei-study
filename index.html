@@ -13311,7 +13311,7 @@ const WHYCFG={big:false,after:'news',sk:'e3-view'};
   { const _ri=routeInner; routeInner=function(v,a,b){ if(v==='rv'){ VIEW='rv';
       if(a==='weak') return weakView(); if(a==='voca') return startVoca(); if(a==='wrong') return startWrong(); if(a==='steps') return startSteps(); if(a==='week') return isWeekend()?startWeek():boxView('주말 누적 평가는 일요일 보따리에서 열려요.'); if(a==='rep') return report(); if(a==='book') return bookView(); return boxView(); }
       return _ri.apply(this,arguments); }; }
-  window.__rv={items,RV,vocaSync,vocaDue,wrongDue,startVoca,startWrong,startWeek,startSteps,report,boxView,STEPGEN,weekUnits,curMathTopics,tipOf};
+  window.__rv={items,RV,vocaSync,vocaDue,wrongDue,startVoca,startWrong,startWeek,startSteps,report,boxView,STEPGEN,weekUnits,curMathTopics,tipOf,wrongQ,runQ,unitById,subjOf};
   try{ const o=JSON.parse(sessionStorage.getItem('e3-view')||'null'); if(o&&o.v==='rv'&&(o.a==='box'||o.a==='rep'||o.a==='book')) routeInner('rv',o.a); else if(VIEW==='start') start(CURSUBJ); }catch(e){}
 })();
 
@@ -18228,6 +18228,239 @@ try{ const o=JSON.parse(sessionStorage.getItem('e3-view')||'null'); if(o&&o.v===
 })();
 </script>
 <!-- ===== 마무리 복습 끝 ===== -->
+<!-- ===== WORDPROB 2026-12-24 시작: 문장제 한 문제 ===== -->
+<script>
+/* ===== 문장제 한 문제 (2026-12-24) =====
+   하루에 딱 한 문제예요. 시간을 재지 않아요.
+   식을 먼저 쓰고 답을 써요. 틀리면 '무엇을 묻나 / 무엇을 아나 / 어떤 셈인가' 세 단계로 같이 짚어요.
+   문제는 날짜로 정해지기 때문에 새로고침해도 같은 문제가 나와요.
+   기존 코드는 건드리지 않고, 처음 화면 '오늘의 학습'에 카드 하나를 더해요. */
+(function(){
+  if (window.__wp) return;
+  var COL = '#2FA36B';
+
+  function WS(){ var S = STATE.wp = STATE.wp || {}; S.days = S.days || {}; return S; }
+  function today(){ try { return dkey(new Date()); } catch(e){ return '2026-01-01'; } }
+
+  /* 날짜로 정해지는 숫자 (새로고침해도 같은 문제) */
+  function seedOf(t){ var n = 0; for (var i = 0; i < t.length; i++) n = (n * 31 + t.charCodeAt(i)) % 2147483647; return n || 7; }
+  function RNG(seed){ var s = seed; return function(a, b){ s = (s * 1103515245 + 12345) % 2147483648; return a + (s >>> 5) % (b - a + 1); }; }
+
+  var T = [
+    function(r){ var n = r(12, 48), m = r(6, 24);
+      return { s: '공책이 한 상자에 ' + n + '권씩 들어 있어요. 상자는 ' + m + '개예요.', q: '공책은 모두 몇 권일까요?',
+        e: n + ' × ' + m, a: n * m, u: '권',
+        h: ['공책이 모두 몇 권인지 묻고 있어요.', '한 상자에 ' + n + '권, 상자는 ' + m + '개예요.', '같은 수가 여러 묶음이면 곱셈이에요.'] }; },
+    function(r){ var p = r(6, 15), m = r(12, 40);
+      return { s: '색종이 ' + (p * m) + '장을 ' + p + '명이 똑같이 나누어 가지려고 해요.', q: '한 사람이 몇 장씩 가질까요?',
+        e: (p * m) + ' ÷ ' + p, a: m, u: '장',
+        h: ['한 사람이 몇 장 가지는지 묻고 있어요.', '색종이는 ' + (p * m) + '장, 사람은 ' + p + '명이에요.', '똑같이 나누어 가지면 나눗셈이에요.'] }; },
+    function(r){ var b = r(6, 12), q = r(8, 30), rr = r(1, b - 1);
+      return { s: '사탕 ' + (b * q + rr) + '개를 한 봉지에 ' + b + '개씩 담으려고 해요.', q: '봉지는 몇 개를 만들 수 있을까요?',
+        e: (b * q + rr) + ' ÷ ' + b + ' 의 몫', a: q, u: '봉지',
+        h: ['봉지를 몇 개 만들 수 있는지 묻고 있어요.', '사탕은 ' + (b * q + rr) + '개, 한 봉지에 ' + b + '개씩이에요.', '남는 것이 생기는 나눗셈이에요. 몫이 봉지 수예요.'] }; },
+    function(r){ var a = r(12, 86) * 1000 + r(100, 900), b = r(1200, 8900);
+      return { s: '우리 시의 인구는 ' + a + '명이에요. 옆 시는 우리 시보다 ' + b + '명 더 많아요.', q: '옆 시의 인구는 몇 명일까요?',
+        e: a + ' + ' + b, a: a + b, u: '명',
+        h: ['옆 시의 인구를 묻고 있어요.', '우리 시는 ' + a + '명, 옆 시는 그보다 ' + b + '명 많아요.', '더 많으면 덧셈이에요.'] }; },
+    function(r){ var x = r(25, 145);
+      return { s: '곧게 뻗은 직선 위에 두 각이 나란히 있어요. 한 각은 ' + x + '도예요.', q: '다른 한 각은 몇 도일까요?',
+        e: '180 − ' + x, a: 180 - x, u: '도',
+        h: ['나머지 한 각의 크기를 묻고 있어요.', '직선이 이루는 각은 180도예요.', '전체에서 아는 각을 빼면 돼요.'] }; },
+    function(r){ var a = r(8, 35), b = r(8, 35), c = r(8, 35);
+      return { s: '채이는 월요일에 ' + a + '쪽, 화요일에 ' + b + '쪽, 수요일에 ' + c + '쪽을 읽었어요.', q: '사흘 동안 모두 몇 쪽을 읽었을까요?',
+        e: a + ' + ' + b + ' + ' + c, a: a + b + c, u: '쪽',
+        h: ['사흘 동안 읽은 쪽수를 모두 묻고 있어요.', '월 ' + a + '쪽, 화 ' + b + '쪽, 수 ' + c + '쪽이에요.', '모두 합치면 되니까 덧셈이에요.'] }; },
+    function(r){ var n = r(8, 25), m = r(5, 18), k = r(3, 20);
+      return { s: '한 봉지에 ' + n + '개씩 든 과자를 ' + m + '봉지 샀어요. 그중에서 ' + k + '개를 먹었어요.', q: '남은 과자는 몇 개일까요?',
+        e: n + ' × ' + m + ' − ' + k, a: n * m - k, u: '개',
+        h: ['남은 과자 수를 묻고 있어요.', '먼저 산 과자가 모두 몇 개인지 알아야 해요.', '곱셈으로 전체를 구하고, 먹은 것을 빼요.'] }; },
+    function(r){ var n = r(9, 24), m = r(6, 16), k = r(2, 15);
+      return { s: '강당에 의자를 한 줄에 ' + n + '개씩 ' + m + '줄 놓았어요. 뒤쪽에 ' + k + '개를 더 놓았어요.', q: '의자는 모두 몇 개일까요?',
+        e: n + ' × ' + m + ' + ' + k, a: n * m + k, u: '개',
+        h: ['의자가 모두 몇 개인지 묻고 있어요.', '줄로 놓은 의자와 뒤에 더 놓은 의자가 있어요.', '곱셈으로 줄을 세고, 더 놓은 것을 더해요.'] }; },
+    function(r){ var a = r(1200, 2000), b = r(150, 900);
+      return { s: '물이 ' + a + 'mL 들어 있는 병에서 ' + b + 'mL를 마셨어요.', q: '병에 남은 물은 몇 mL일까요?',
+        e: a + ' − ' + b, a: a - b, u: 'mL',
+        h: ['남은 물의 양을 묻고 있어요.', '처음에 ' + a + 'mL, 마신 것이 ' + b + 'mL예요.', '덜어 냈으니까 뺄셈이에요.'] }; },
+    function(r){ var p = r(5, 12), q = r(7, 25), rr = r(1, p - 1);
+      return { s: '구슬을 ' + p + '명에게 똑같이 ' + q + '개씩 나누어 주었더니 ' + rr + '개가 남았어요.', q: '처음에 있던 구슬은 몇 개일까요?',
+        e: p + ' × ' + q + ' + ' + rr, a: p * q + rr, u: '개',
+        h: ['처음에 있던 구슬 수를 묻고 있어요.', '나누어 준 구슬과 남은 구슬을 합치면 처음 구슬이에요.', '나누어 준 것은 곱셈으로 구하고, 남은 것을 더해요.'] }; }
+  ];
+
+  function problem(){
+    var t = today(), sd = seedOf(t), r = RNG(sd);
+    return T[sd % T.length](r);
+  }
+
+  function view(){
+    var S = WS(), t = today(), rec = S.days[t] || null, P = problem();
+    var hn = rec && rec.fin ? P.h.length : (rec ? (rec.h || 0) : 0);
+    var fin = !!(rec && rec.fin);
+    var html =
+      '<button class="back" data-go="start">← 처음 화면</button>' +
+      '<section class="panel wpp"><h2>✏️ 문장제 한 문제</h2>' +
+      '<p class="wps">' + esc(P.s) + '</p>' +
+      '<p class="wpq">' + esc(P.q) + '</p>';
+    if (fin){
+      html += '<p class="wpok">' + (rec.sh ? '풀이를 끝까지 읽었어요. 내일 또 한 문제! 🙂' : '맞았어요! 잘했어요 🎉') + '</p>' +
+        '<p class="wpe">식 <b>' + esc(P.e) + '</b> = <b>' + P.a + '</b> ' + esc(P.u) + '</p>' +
+        '<h3 class="wph">이렇게 생각해요</h3><ol class="wphl">' + P.h.map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('') + '</ol>' +
+        '<button type="button" class="wpgo" data-go="start">처음 화면으로</button>';
+    } else {
+      html +=
+        '<label class="wplab" for="wpe">어떤 식으로 풀까요?</label>' +
+        '<input id="wpe" type="text" autocomplete="off" placeholder="예) 12 × 5" value="' + esc((rec && rec.e) || '') + '">' +
+        '<label class="wplab" for="wpa">답</label>' +
+        '<div class="wpin"><input id="wpa" type="text" inputmode="numeric" autocomplete="off"><span class="wpu">' + esc(P.u) + '</span></div>' +
+        '<button type="button" class="wpgo" id="wpck">확인</button>' +
+        '<p class="wpmsg" id="wpm"></p>' +
+        (hn ? '<div class="wphints">' + P.h.slice(0, hn).map(function(x, i){ return '<p class="wphint"><b>' + (i + 1) + '단계</b> ' + esc(x) + '</p>'; }).join('') + '</div>' : '') +
+        (hn < P.h.length ? '<button type="button" class="wphb" id="wphb">💡 도움말 한 단계</button>' : '<button type="button" class="wphb" id="wpsv">풀이를 보여 주세요</button>');
+    }
+    $app.innerHTML = html + '</section>';
+    if (fin) return;
+    var ea = document.getElementById('wpe'), aa = document.getElementById('wpa'), msg = document.getElementById('wpm');
+    function rec0(){ var S2 = WS(); return (S2.days[t] = S2.days[t] || { h: 0, t: 0 }); }
+    function check(){
+      var v = (aa.value || '').replace(/[^0-9]/g, '');
+      if (!v){ aa.focus(); return; }
+      var R = rec0(); R.e = ea.value || '';
+      if (+v === P.a){ R.fin = 1; try { saveLocal(); sfx('done'); } catch(e){} view(); return; }
+      R.t = (R.t || 0) + 1;
+      try { saveLocal(); sfx('nope'); } catch(e){}
+      msg.innerHTML = '<b class="wpbad">' + (R.t === 1 ? '아쉬워요! 다시 한 번 생각해 봐요.' : '무엇을 묻고 있는지 다시 읽어 봐요. 도움말을 눌러도 좋아요.') + '</b>';
+      aa.value = ''; aa.focus();
+    }
+    document.getElementById('wpck').onclick = check;
+    aa.onkeydown = function(e){ if (e.key === 'Enter') check(); };
+    var hb = document.getElementById('wphb');
+    if (hb) hb.onclick = function(){ var R = rec0(); R.e = ea.value || ''; R.h = Math.min(P.h.length, (R.h || 0) + 1); try { saveLocal(); } catch(e){} view(); };
+    var sv = document.getElementById('wpsv');
+    if (sv) sv.onclick = function(){ var R = rec0(); R.e = ea.value || ''; R.fin = 1; R.sh = 1; try { saveLocal(); } catch(e){} view(); };
+  }
+
+  { var _st = start; start = function(subj){
+      var r = _st.apply(this, arguments);
+      try {
+        if (!SUBJ[subj]){
+          var g = $app.querySelector('.todaygrid'), rec = WS().days[today()], fin = !!(rec && rec.fin);
+          if (g && !g.querySelector('.wpcard')){
+            g.insertAdjacentHTML('beforeend',
+              '<button class="todaycard' + (fin ? ' did' : '') + ' wpcard" style="--u:' + COL + '" data-go="wp">' +
+              '<span class="tmark">✏️</span><span class="tt"><b>문장제 한 문제</b>' +
+              '<span class="tw">하루 한 문제 · 식 쓰고 답 쓰기</span>' +
+              '<span class="tl">' + (fin ? '오늘 문제 풀었어요!' : '천천히 생각해 봐요 · 약 5분') + '</span>' +
+              '</span><span class="go">▶</span></button>');
+          }
+        }
+      } catch(e){}
+      return r; }; }
+
+  { var _ri = routeInner; routeInner = function(v){
+      if (v === 'wp'){ VIEW = 'wp'; return view(); }
+      return _ri.apply(this, arguments); }; }
+
+  window.__wp = { WS: WS, problem: problem, T: T };
+})();
+</script>
+<style>
+.wpp .wps{margin:0 0 6px;font-size:1.05rem;line-height:1.65}
+.wpp .wpq{margin:0 0 14px;font-size:1.05rem;line-height:1.6;font-weight:800}
+.wpp .wplab{display:block;margin:10px 0 4px;font-weight:700;font-size:.92rem}
+.wpp input{width:100%;box-sizing:border-box;padding:11px;font-size:1.1rem;border:2px solid #CBD7E6;border-radius:12px}
+.wpp .wpin{display:flex;align-items:center;gap:8px}
+.wpp .wpin input{flex:1;min-width:0;text-align:center;font-variant-numeric:tabular-nums}
+.wpp .wpu{font-weight:700;color:#5B6B86;white-space:nowrap}
+.wpp .wpgo{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:14px;background:#2FA36B;color:#fff;font-size:1.05rem;font-weight:800;cursor:pointer}
+.wpp .wphb{display:block;width:100%;margin-top:10px;padding:11px;border:2px dashed #9AB6CF;border-radius:14px;background:#fff;color:#2C4A6B;font-weight:700;cursor:pointer}
+.wpp .wpmsg{min-height:1.4em;margin:10px 0 0}
+.wpp .wpbad{color:#E4485F}
+.wpp .wphints{margin-top:10px}
+.wpp .wphint{margin:0 0 6px;padding:9px 11px;background:#F2F7FC;border-radius:10px;line-height:1.55}
+.wpp .wpok{margin:0 0 8px;font-weight:800;color:#2FA36B;font-size:1.05rem}
+.wpp .wpe{margin:0 0 10px;font-variant-numeric:tabular-nums}
+.wpp .wph{margin:12px 0 6px;font-size:1rem}
+.wpp .wphl{margin:0;padding-left:20px;line-height:1.75}
+</style>
+<!-- ===== WORDPROB 끝 ===== -->
+<!-- ===== MWRONG 2026-12-24 시작: 어제 틀린 수학 다시 ===== -->
+<script>
+/* ===== 어제 틀린 수학 다시 (2026-12-24) =====
+   이미 있는 '틀린 문제 노트'(1일 → 3일 → 7일)에서 수학만 뽑아 매일 세 문제를 내요.
+   수학 문제는 숫자를 바꿔 새로 만들어 주기 때문에 외워서 맞히지 못해요.
+   오늘 다시 풀 수학이 없는 날에는 카드가 아예 안 나와요. */
+(function(){
+  if (window.__mwr) return;
+  var N = 3, COL = '#2FA36B';
+
+  function MS(){ var S = STATE.mwr = STATE.mwr || {}; return S; }
+  function today(){ try { return dkey(new Date()); } catch(e){ return '?'; } }
+
+  function isMath(x){
+    try {
+      var rv = window.__rv; if (!rv || !rv.unitById) return false;
+      var u = rv.unitById(x.uid);
+      return !!(u && (u.math || (rv.subjOf && rv.subjOf(u) === 'math')));
+    } catch(e){ return false; }
+  }
+  function dueMath(){
+    try { return (window.__rv.wrongDue() || []).filter(isMath); } catch(e){ return []; }
+  }
+
+  /* 오늘 낼 문제는 하루 동안 고정해요 (풀고 나면 목록이 줄어서 '오늘의 학습' 수가 흔들리거든요) */
+  function plan(){
+    var S = MS(), t = today();
+    if (S.d !== t){
+      var ks = dueMath().slice(0, N).map(function(x){ return x.k; });
+      S.d = t; S.ks = ks;
+      try { saveLocal(); } catch(e){}
+    }
+    return S.ks || [];
+  }
+  function left(){
+    var ks = plan(); if (!ks.length) return [];
+    var due = {}; dueMath().forEach(function(x){ due[x.k] = x; });
+    return ks.map(function(k){ return due[k]; }).filter(Boolean);
+  }
+
+  function open(){
+    var rv = window.__rv, rest = left();
+    if (!rest.length) return rv.boxView('오늘 다시 풀 수학 문제가 없어요! 🎉');
+    var qs = rest.map(rv.wrongQ).filter(Boolean);
+    if (!qs.length) return rv.boxView('오늘 다시 풀 수학 문제가 없어요! 🎉');
+    rv.runQ('wrong', '어제 틀린 수학 다시', COL, qs);
+  }
+
+  { var _st = start; start = function(subj){
+      var r = _st.apply(this, arguments);
+      try {
+        if (!SUBJ[subj]){
+          var ks = plan();
+          if (ks.length){
+            var g = $app.querySelector('.todaygrid'), rest = left().length;
+            if (g && !g.querySelector('.mwcard')){
+              g.insertAdjacentHTML('beforeend',
+                '<button class="todaycard' + (rest ? '' : ' did') + ' mwcard" style="--u:' + COL + '" data-go="mwr">' +
+                '<span class="tmark">🔁</span><span class="tt"><b>틀린 수학 다시</b>' +
+                '<span class="tw">' + ks.length + '문제 · 숫자를 바꿔서 내요</span>' +
+                '<span class="tl">' + (rest ? '남은 문제 ' + rest + '개' : '오늘 다시 풀기 끝!') + '</span>' +
+                '</span><span class="go">▶</span></button>');
+            }
+          }
+        }
+      } catch(e){}
+      return r; }; }
+
+  { var _ri = routeInner; routeInner = function(v){
+      if (v === 'mwr'){ VIEW = 'mwr'; return open(); }
+      return _ri.apply(this, arguments); }; }
+
+  window.__mwr = { plan: plan, left: left, dueMath: dueMath };
+})();
+</script>
+<!-- ===== MWRONG 끝 ===== -->
 <!-- ===== 첫 화면 정리 (2026-10-23) 시작 ===== -->
 
 <script>
