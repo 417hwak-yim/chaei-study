@@ -13429,7 +13429,7 @@ const TYPES=[
 ];
 /* TOPN 2026-12-24: 하루에 푸는 최상위 수학 문제 수예요. 여기 하나만 고치면 화면·기록·열림 모두 따라와요.
    (2026-12-24 이전에는 2문제였어요. 1번은 힌트와 함께, 나머지는 앞 문제를 풀면 하나씩 열려요.) */
-const TN=4;
+const TN=3;
 const TK=[]; for(let i=1;i<=TN;i++) TK.push(i);
 window.__topN=TN;   /* 뒤에 오는 층들도 같은 수를 쓰게 해요 */
 const TS=()=>{ const S=STATE.top=STATE.top||{n:0,hist:{}}; S.hist=S.hist||{}; return S; };
@@ -16142,7 +16142,7 @@ const DADREV = [
         if (duo) { const k = duo.querySelector('.nwbk'); if (k) k.textContent = '📰 오늘의 이슈'; }
         if (pr) { const rb = pr.querySelector('[data-go="read"]'), tb = pr.querySelector('[data-go="top"]'), dsc = b => b && b.querySelector('span:nth-child(2)>span');
           if (dsc(rb)) dsc(rb).textContent = '지금까지 ' + ((STATE.reads || []).length) + '권'; if (rb) { const t = rb.querySelector('b'); if (t) t.textContent = '📚 읽은 책 꽂기'; }
-          if (dsc(tb)) { const fin = /🏅/.test(tb.textContent); dsc(tb).textContent = fin ? '오늘 도전 완료 🏅' : ('오늘의 ' + (window.__topN || 4) + '문제'); } if (tb) { const t = tb.querySelector('b'); if (t) t.textContent = '🧠 하루 ' + (window.__topN || 4) + '문제'; } }   /* 2026-12-24: 문제 수는 __topN 한 곳에서 */
+          if (dsc(tb)) { const fin = /🏅/.test(tb.textContent); dsc(tb).textContent = fin ? '오늘 도전 완료 🏅' : ('오늘의 ' + (window.__topN || 3) + '문제'); } if (tb) { const t = tb.querySelector('b'); if (t) t.textContent = '🧠 하루 ' + (window.__topN || 3) + '문제'; } }   /* 2026-12-24: 문제 수는 __topN 한 곳에서 */
         /* 오늘의 학습: 열린 날의 복습 중 아직 안 한 것 (했으면 ‘완료’) */
         const g = $app.querySelector('.todaygrid'); if (g && !g.querySelector('.dadtoday')) { const T = todayStage(), x = T && T.g;
           if (x) { const did = T.did, seq = buildSeq(x), np = seq.filter(q => q.ph === 'p').length;
