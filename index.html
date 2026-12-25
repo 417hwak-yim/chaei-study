@@ -25877,7 +25877,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-25 (53)';
+const APPBUILD = '2026-12-25 (57)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -30832,6 +30832,326 @@ GRADES[39]={ units:[u1a,u1b,u2a,u2b], color:'#2E8B57', icon:'🌪️', books:[],
  label:'오즈', short:'오즈의 마법사',
  sems:[[1,'1편 · 회오리와 네 친구'],[2,'2편 · 에메랄드 시티']],
  cnt:'오즈의 마법사 1편과 2편, 편마다 앞쪽과 뒤쪽으로 나눠 읽어요', pick:'편', wrap:2 };
+})();
+</script>
+
+<!-- OZ3-2026-12-25 -->
+<script>
+/* ===== 오즈의 마법사 3편 · 서쪽 마녀의 땅 (2026-12-25) ===== */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(!GRADES[39]||GRADES[39].units.length>4) return;
+var ST=window.__STORY;
+var G3={guard:'문지기',west:'서쪽',careful:'조심하는',dry:'메마른',grass:'풀',
+ hot:'뜨거운',eye:'눈',far:'멀리',angry:'화난',sent:'보냈어요',
+ wolves:'늑대들',behind:'뒤에',axe:'도끼',crows:'까마귀들',wide:'활짝, 넓게',
+ bees:'벌들',straw:'지푸라기',covered:'덮었어요',sting:'쏘다',soldiers:'병사들',
+ tall:'우뚝, 키 큰',roared:'울부짖었어요',dropped:'떨어뜨렸어요',spears:'창들',golden:'황금의',
+ cap:'모자',winged:'날개 달린',monkeys:'원숭이들',cloud:'구름',rocks:'바위들',
+ tied:'묶었어요',ropes:'밧줄들',touch:'건드리다',kissed:'입 맞췄어요',safe:'안전한',
+ castle:'성',wash:'씻다',pots:'솥, 냄비',sweep:'쓸다',floor:'바닥',
+ yard:'마당',watched:'지켜보았어요',silver:'은빛의',shoes:'구두'};
+for(var k in G3){ if(!ST.gl[k]) ST.gl[k]=G3[k]; }
+var P=[
+['The next morning the guard opened the west gate. GOGOThere is no road to the west,GCGC he said. GOGOThe bad witch lives there. Please be careful.GCGC','다음 날 아침 문지기가 서쪽 문을 열어 주었어요. 「서쪽으로 가는 길은 없어요.」 문지기가 말했어요. 「그곳에는 나쁜 마녀가 살아요. 부디 조심하세요.」'],
+['They walked into a dry yellow land. There was no grass and no water. The sun was very hot on their heads.','친구들은 메마른 노란 땅으로 걸어 들어갔어요. 풀도 물도 없었어요. 머리 위로 해가 몹시 뜨거웠지요.'],
+['The bad witch had only one eye. But that eye could see very far. She saw the four friends in her land and became angry.','나쁜 마녀는 눈이 하나뿐이었어요. 그런데 그 눈은 아주 멀리까지 볼 수 있었지요. 마녀는 자기 땅에 들어온 네 친구를 보고 몹시 화가 났어요.'],
+['First she sent forty wolves. GOGOStay behind me,GCGC said the Tin Woodman. He stood in the road with his axe and stopped them all.','먼저 마녀는 늑대 마흔 마리를 보냈어요. 「내 뒤에 있어.」 양철나무꾼이 말했어요. 양철나무꾼은 도끼를 들고 길 한가운데 서서 늑대를 모두 막아 냈어요.'],
+['Next she sent forty black crows. The Scarecrow opened his arms wide. The crows were afraid of him and flew away.','다음에는 까마귀 마흔 마리를 보냈어요. 허수아비가 두 팔을 활짝 벌렸어요. 까마귀들은 허수아비를 무서워하며 날아가 버렸어요.'],
+['Then she sent black bees. The Scarecrow pulled out his straw and covered his friends. The bees hit the tin and could not sting.','그러자 마녀는 검은 벌 떼를 보냈어요. 허수아비가 자기 몸의 지푸라기를 꺼내 친구들을 덮었어요. 벌들은 양철에 부딪혀 쏘지 못했어요.'],
+['The witch sent her soldiers last. The Lion stood up tall and roared. The soldiers dropped their spears and ran home.','마지막으로 마녀는 병사들을 보냈어요. 사자가 우뚝 서서 크게 울부짖었어요. 병사들은 창을 떨어뜨리고 집으로 달아났어요.'],
+['Now the witch took out a golden cap. The cap could call the Winged Monkeys three times. She put it on and called them.','이제 마녀는 황금 모자를 꺼냈어요. 그 모자는 날개 달린 원숭이를 세 번 부를 수 있었어요. 마녀는 모자를 쓰고 원숭이들을 불렀어요.'],
+['The monkeys came down like a dark cloud. They pulled the straw out of the Scarecrow. They dropped the Tin Woodman on the rocks below.','원숭이들이 검은 구름처럼 몰려왔어요. 원숭이들은 허수아비의 지푸라기를 뽑아 버렸어요. 양철나무꾼은 아래 바위 위로 떨어뜨렸지요.'],
+['They tied the Lion with ropes and carried him away. But they did not touch Dorothy. A good witch had kissed her head. The kiss kept her safe.','원숭이들은 사자를 밧줄로 묶어 데려갔어요. 그런데 도로시에게는 손대지 않았어요. 착한 마녀가 도로시의 이마에 입을 맞춰 주었거든요. 그 입맞춤이 도로시를 지켜 주었어요.'],
+['The monkeys carried Dorothy to a yellow castle. GOGONow you will work for me,GCGC said the witch. Dorothy had to wash the pots and sweep the floor.','원숭이들은 도로시를 노란 성으로 데려갔어요. 「이제 너는 내 일을 하거라.」 마녀가 말했어요. 도로시는 솥을 닦고 바닥을 쓸어야 했어요.'],
+['Every night Dorothy gave food to the Lion in the yard. The witch watched her silver shoes. GOGOI must get those shoes,GCGC she said to herself.','밤마다 도로시는 마당에 갇힌 사자에게 먹을 것을 가져다주었어요. 마녀는 도로시의 은 구두를 눈여겨보았어요. 「저 구두를 꼭 빼앗아야겠다.」 마녀가 혼잣말을 했어요.']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC); });
+ST.books['st-oz3']={pages:P, dir:'img/oz/o3-'};
+ST.books['st-oz3a']={pages:P.slice(0,6), dir:'img/oz/o3-', off:0, tot:12};
+ST.books['st-oz3b']={pages:P.slice(6),  dir:'img/oz/o3-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, ul, num, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:3, ul:ul, num:num,
+    title:o.title, color:'#2E8B57', icon:'🌪️', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-oz3a','3편 앞쪽',1,{
+ title:'오즈 3편 앞쪽 · 네 번의 공격',
+ w:'guard=문지기|west=서쪽|dry=메마른|eye=눈|wolves=늑대들|axe=도끼|crows=까마귀들|bees=벌들',
+ c:['문지기는 서쪽에 대해 뭐라고 했나요?|길이 없고 나쁜 마녀가 산다고|가까운 길이 있다고|아무도 없다고|물이 많다고|조심하라고 일러 주었어요.',
+    '서쪽 땅은 어떤 곳이었나요?|풀도 물도 없는 메마른 땅|푸른 숲|넓은 바다|꽃밭|해가 몹시 뜨거웠어요.',
+    '마녀는 어떻게 친구들을 알아보았나요?|하나뿐인 눈으로 멀리까지 보아서|소리를 들어서|새가 알려 주어서|꿈을 꿔서|그 눈은 아주 멀리 볼 수 있었어요.',
+    '늑대를 막은 것은 누구인가요?|양철나무꾼|허수아비|사자|도로시|도끼를 들고 길 한가운데 섰어요.',
+    '까마귀는 왜 달아났나요?|허수아비가 두 팔을 활짝 벌려서|돌을 던져서|비가 와서|사자가 울어서|새들은 허수아비를 무서워해요.'],
+ ox:['서쪽으로 가는 길은 잘 닦여 있었어요.|X|길이 아예 없었어요.',
+     '마녀는 눈이 둘이었어요.|X|하나뿐이었지만 아주 멀리 보았어요.',
+     '벌들은 양철나무꾼을 쏘지 못했어요.|O|양철에 부딪혀 쏘지 못했어요.',
+     '허수아비는 친구를 지키려고 자기 지푸라기를 꺼냈어요.|O|몸이 홀쭉해지면서까지 덮어 주었어요.'],
+ r2:['친구마다 다른 방법으로 막아 낸 것에서 무엇을 알 수 있나요?|저마다의 다름이 힘이 된다는 것|양철나무꾼이 제일 세다는 것|혼자가 낫다는 것|운이 좋았다는 것|도끼·두 팔·지푸라기가 저마다 쓰였어요.',
+     '허수아비가 자기 몸을 꺼내 친구를 덮은 것은 어떤 마음일까요?|나보다 친구를 먼저 생각하는 마음|용감한 척하는 마음|무서운 마음|할 일이 없어서|머리가 없다던 아이가 한 일이에요.',
+     '마녀가 한 번에 다 보내지 않고 넷으로 나눠 보낸 까닭은 무엇일까요?|쉽게 이길 줄 알았기 때문이에요|힘이 모자라서|규칙이 있어서|심심해서|얕본 쪽이 번번이 졌어요.']});
+var b=mk('st-oz3b','3편 뒤쪽',2,{
+ title:'오즈 3편 뒤쪽 · 노란 성에 갇히다',
+ w:'soldiers=병사들|roared=울부짖었어요|golden=황금의|monkeys=원숭이들|tied=묶었어요|castle=성|sweep=쓸다|silver=은빛의',
+ c:['병사들은 왜 달아났나요?|사자가 우뚝 서서 크게 울부짖어서|무기가 없어서|해가 져서|마녀가 불러서|창을 떨어뜨리고 달아났어요.',
+    '황금 모자는 무엇을 할 수 있었나요?|날개 달린 원숭이를 세 번 부를 수 있었어요|하늘을 날 수 있었어요|모습을 감출 수 있었어요|불을 낼 수 있었어요|마녀가 마지막으로 꺼낸 것이에요.',
+    '원숭이들은 허수아비에게 무엇을 했나요?|지푸라기를 뽑아 버렸어요|모자를 빼앗았어요|데려갔어요|아무것도 안 했어요|양철나무꾼은 바위에 떨어뜨렸어요.',
+    '원숭이들이 도로시에게 손대지 않은 까닭은 무엇인가요?|착한 마녀의 입맞춤이 지켜 주어서|무서워서|작아서|빨라서|이마에 받은 입맞춤이 지켜 주었어요.',
+    '마녀가 노리던 것은 무엇인가요?|도로시의 은 구두|황금 모자|토토|사자|혼잣말로 빼앗겠다고 했어요.'],
+ ox:['사자는 소리만으로 병사들을 물리쳤어요.|O|창을 떨어뜨리고 달아났어요.',
+     '원숭이들은 도로시도 묶어 갔어요.|X|도로시에게는 손대지 않았어요.',
+     '도로시는 성에서 편히 쉬었어요.|X|솥을 닦고 바닥을 쓸어야 했어요.',
+     '도로시는 갇힌 사자에게 밤마다 먹을 것을 주었어요.|O|힘든 중에도 친구를 챙겼어요.'],
+ r2:['사자가 이겼을 때 쓴 것은 힘일까요, 다른 것일까요?|스스로 나선 용기예요|큰 몸이에요|날카로운 발톱이에요|빠른 발이에요|겁쟁이라던 사자가 앞에 섰어요.',
+     '모두 붙잡힌 때에도 도로시가 사자에게 밥을 준 까닭은 무엇일까요?|어려울수록 친구를 지키려는 마음|심심해서|마녀가 시켜서|배가 안 고파서|자기도 갇힌 처지였어요.',
+     '마녀가 구두를 빼앗지 못하고 노리기만 한 것은 무엇을 뜻할까요?|함부로 빼앗을 수 없는 힘이 있다는 것|마녀가 게으르다는 것|구두가 무겁다는 것|곧 포기한다는 것|다음 편에서 밝혀져요.']});
+GRADES[39].units.push(a,b);
+GRADES[39].sems.push([3,'3편 · 서쪽 마녀의 땅']);
+GRADES[39].cnt='오즈의 마법사 1~3편, 편마다 앞쪽과 뒤쪽으로 나눠 읽어요';
+})();
+</script>
+
+<!-- OZ4-2026-12-25 -->
+<script>
+/* ===== 오즈의 마법사 4편 · 마녀가 녹다 (2026-12-25) ===== */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(!GRADES[39]||GRADES[39].units.length>6) return;
+var ST=window.__STORY;
+var G4={iron:'쇠',bar:'막대',fell:'넘어졌어요',came:'왔어요',off:'벗겨져',
+ grabbed:'움켜쥐었어요',laughed:'웃었어요',back:'도로, 뒤',bucket:'물통',threw:'던졌어요',
+ shouted:'소리쳤어요',melt:'녹다',brown:'갈색의',sugar:'설탕',nothing:'아무것도',
+ left:'남은',hat:'모자',free:'자유로운',sang:'노래했어요',air:'공기, 하늘',
+ found:'찾았어요',beat:'두드렸어요',dents:'찌그러진 곳',bright:'반짝이는',filled:'채웠어요',
+ taller:'더 큰',before:'전에',laughed2:'웃었어요',golden:'황금의',cap:'모자',
+ throne:'왕좌',room:'방',asked:'물었어요',nothing2:'아무것도',screen:'가림막',
+ knocked:'넘어뜨렸어요',small:'작은',bald:'머리가 벗어진',quietly:'조용히',ordinary:'평범한',
+ balloon:'기구, 풍선',ago:'전에',still:'그래도, 여전히',bran:'겨',silk:'비단',
+ courage:'용기',build:'만들다',fly:'날다',together:'함께'};
+for(var k in G4){ if(!ST.gl[k]) ST.gl[k]=G4[k]; }
+var P=[
+['The witch put an iron bar in DorothyAPOSs way. Dorothy fell and one silver shoe came off. The witch grabbed it and laughed.','마녀가 도로시가 가는 길에 쇠막대를 놓았어요. 도로시가 넘어지면서 은 구두 한 짝이 벗겨졌지요. 마녀는 구두를 집어 들고 웃었어요.'],
+['GOGOGive it back!GCGC cried Dorothy. She took a bucket of water and threw it at the witch.','「돌려주세요!」 도로시가 외쳤어요. 도로시는 물통을 들어 마녀에게 물을 끼얹었어요.'],
+['GOGOSee what you have done!GCGC the witch shouted. She began to melt away like brown sugar. Soon there was nothing left but her hat.','「네가 무슨 짓을 한 거야!」 마녀가 소리쳤어요. 마녀는 황설탕처럼 녹아 내리기 시작했어요. 곧 모자만 남고 아무것도 없었지요.'],
+['The Winkies were free at last. They sang and threw their hats in the air. GOGOThank you, Dorothy!GCGC they said.','윙키들이 마침내 자유로워졌어요. 그들은 노래하며 모자를 하늘로 던졌어요. 「고마워요, 도로시!」 윙키들이 말했어요.'],
+['The Winkies found the Tin Woodman on the rocks. They beat out his dents and made him bright again.','윙키들이 바위 위에서 양철나무꾼을 찾아냈어요. 찌그러진 곳을 두드려 펴고 다시 반짝이게 닦아 주었어요.'],
+['They filled the Scarecrow with new straw. GOGOI feel taller than before!GCGC he said, and everyone laughed.','윙키들은 허수아비에게 새 지푸라기를 채워 주었어요. 「전보다 키가 커진 것 같아!」 허수아비가 말하자 모두 웃었어요.'],
+['Dorothy found the golden cap and put it on. The Winged Monkeys came and carried the friends back to the Emerald City.','도로시는 황금 모자를 찾아 머리에 썼어요. 날개 달린 원숭이들이 와서 친구들을 에메랄드 시티로 데려다주었어요.'],
+['They stood in the throne room again. GOGOWe did what you asked,GCGC said Dorothy. But this time they saw nothing at all.','친구들은 다시 왕좌의 방에 섰어요. 「말씀하신 대로 했어요.」 도로시가 말했어요. 그런데 이번에는 아무것도 보이지 않았어요.'],
+['Then Toto ran behind a screen and knocked it over. There stood a small old man with a bald head.','그때 토토가 가림막 뒤로 달려가 그것을 넘어뜨렸어요. 거기에는 머리가 벗어진 작은 할아버지가 서 있었어요.'],
+['GOGOI am not a wizard,GCGC he said quietly. GOGOI am just an ordinary man from Omaha. I came here in a balloon long ago.GCGC','「나는 마법사가 아니에요.」 할아버지가 조용히 말했어요. 「오마하에서 온 평범한 사람일 뿐이에요. 아주 오래전에 기구를 타고 여기에 왔지요.」'],
+['Still he helped them. He gave the Scarecrow a head full of bran, the Tin Woodman a silk heart, and the Lion a drink of courage.','그래도 할아버지는 친구들을 도와주었어요. 허수아비에게는 겨를 가득 채운 머리를, 양철나무꾼에게는 비단 심장을, 사자에게는 용기의 물을 주었어요.'],
+['GOGOBut how will I go home?GCGC asked Dorothy. The old man smiled. GOGOWe will build a balloon,GCGC he said, GOGOand fly together.GCGC','「그럼 저는 어떻게 집에 가나요?」 도로시가 물었어요. 할아버지가 웃었어요. 「기구를 만들어서 함께 날아가자꾸나.」']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221), AP=String.fromCharCode(8217);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC).split('APOS').join(AP); });
+ST.books['st-oz4']={pages:P, dir:'img/oz/o4-'};
+ST.books['st-oz4a']={pages:P.slice(0,6), dir:'img/oz/o4-', off:0, tot:12};
+ST.books['st-oz4b']={pages:P.slice(6),  dir:'img/oz/o4-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, ul, num, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:4, ul:ul, num:num,
+    title:o.title, color:'#2E8B57', icon:'🌪️', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-oz4a','4편 앞쪽',1,{
+ title:'오즈 4편 앞쪽 · 물 한 통',
+ w:'iron=쇠|bucket=물통|threw=던졌어요|melt=녹다|free=자유로운|dents=찌그러진 곳|bright=반짝이는|straw=지푸라기',
+ c:['마녀는 어떻게 구두 한 짝을 빼앗았나요?|길에 쇠막대를 놓아 넘어뜨려서|밤에 몰래|사자를 시켜|부탁해서|도로시가 넘어지며 벗겨졌어요.',
+    '도로시는 무엇으로 마녀를 물리쳤나요?|물 한 통|도끼|지팡이|불|화가 나서 물을 끼얹었어요.',
+    '마녀는 어떻게 되었나요?|황설탕처럼 녹아 모자만 남았어요|달아났어요|잠들었어요|돌이 되었어요|물에 닿으면 녹는 마녀였어요.',
+    '윙키들은 왜 기뻐했나요?|마침내 자유로워져서|선물을 받아서|집에 가서|잔치가 열려서|모자를 하늘로 던졌어요.',
+    '윙키들이 양철나무꾼에게 해 준 일은 무엇인가요?|찌그러진 곳을 펴고 반짝이게 닦아 줬어요|새 도끼를 줬어요|옷을 줬어요|노래를 불러 줬어요|바위 위에서 찾아냈어요.'],
+ ox:['도로시는 마녀를 물리치려고 물을 끼얹었어요.|X|구두를 돌려받으려다 그렇게 됐어요.',
+     '마녀는 물에 약했어요.|O|물이 닿자 녹아 버렸어요.',
+     '윙키들은 마녀 편이었어요.|X|억지로 부림을 당하다 풀려났어요.',
+     '허수아비는 새 지푸라기를 받고 기뻐했어요.|O|키가 커진 것 같다고 했어요.'],
+ r2:['도로시가 물을 끼얹은 것은 꾀를 낸 것일까요, 우연일까요?|화가 나서 한 일인데 뜻밖에 통했어요|미리 알고 한 일이에요|누가 알려 줬어요|늘 쓰던 방법이에요|마녀의 약점을 몰랐어요.',
+     '그토록 무섭던 마녀가 물 한 통에 사라진 것은 무엇을 말해 줄까요?|두려움이 실제보다 클 때가 있다는 것|물이 세다는 것|마녀가 약했다는 것|운이 좋았다는 것|겁먹고 있을 때는 더 커 보였어요.',
+     '윙키들이 친구들을 고쳐 준 까닭은 무엇일까요?|고마움을 갚고 싶어서|시켜서|돈을 받아서|심심해서|자유를 되찾아 준 이들이었어요.']});
+var b=mk('st-oz4b','4편 뒤쪽',2,{
+ title:'오즈 4편 뒤쪽 · 가림막 뒤의 할아버지',
+ w:'throne=왕좌|screen=가림막|bald=머리가 벗어진|ordinary=평범한|balloon=기구, 풍선|bran=겨|silk=비단|courage=용기',
+ c:['친구들을 에메랄드 시티로 데려다준 것은 무엇인가요?|날개 달린 원숭이들|참치|기구|마차|도로시가 황금 모자를 썼어요.',
+    '두 번째로 왕좌의 방에 갔을 때 무엇이 보였나요?|아무것도 보이지 않았어요|거대한 얼굴|불덩이|요정|빈 왕좌만 있었어요.',
+    '가림막을 넘어뜨린 것은 누구인가요?|토토|도로시|사자|허수아비|뒤에 작은 할아버지가 있었어요.',
+    '할아버지는 자기를 뭐라고 했나요?|오마하에서 온 평범한 사람|진짜 마법사|왕|마녀|기구를 타고 왔다고 했어요.',
+    '할아버지가 사자에게 준 것은 무엇인가요?|용기의 물|비단 심장|겨를 채운 머리|황금 모자|저마다 다른 것을 주었어요.'],
+ ox:['오즈는 진짜 마법사였어요.|X|평범한 사람이었어요.',
+     '정체가 드러난 뒤 할아버지는 아무것도 해 주지 않았어요.|X|세 친구에게 선물을 주었어요.',
+     '할아버지는 기구를 타고 오즈에 왔어요.|O|아주 오래전 일이에요.',
+     '도로시는 기구를 타고 집에 가기로 했어요.|O|할아버지와 함께 만들기로 했어요.'],
+ r2:['가짜 마법사가 준 선물이 그래도 쓸모 있었던 까닭은 무엇일까요?|세 친구가 이미 갖고 있던 것을 믿게 해 줘서|마법이 들어서|비싼 물건이라서|할아버지가 똑똑해서|허수아비는 이미 꾀를 냈고 사자는 이미 맞섰어요.',
+     '할아버지가 거짓 마법사 노릇을 한 것을 어떻게 생각하나요?|속인 것은 잘못이지만 사람들을 지키려 한 면도 있어요|아주 잘한 일이에요|용서할 수 없어요|상관없어요|쑥스러워하며 사과했어요.',
+     '토토가 가림막을 넘어뜨린 것은 이야기에서 어떤 구실을 할까요?|아무 생각 없는 행동이 진실을 드러냈어요|우연일 뿐이에요|토토가 똑똑해서예요|중요하지 않아요|아무도 의심하지 않을 때였어요.']});
+GRADES[39].units.push(a,b);
+GRADES[39].sems.push([4,'4편 · 마녀가 녹다']);
+GRADES[39].cnt='오즈의 마법사 1~4편, 편마다 앞쪽과 뒤쪽으로 나눠 읽어요';
+})();
+</script>
+
+<!-- STAUTO-2026-12-25 -->
+<script>
+/* ===== 2026-12-25: 쪽을 넘기면 3·2·1 세고 저절로 읽어 줘요 =====
+   1바퀴는 '들으며 읽어요' 단계라 쪽마다 단추를 누르지 않아도 되게 했어요.
+   남은 초를 거꾸로 보여 주어 아이가 언제 시작되는지 알 수 있어요.
+   끄고 켜는 단추를 읽어 주기 단추 옆에 두고, 고른 값을 기억해요. */
+(function(){
+if(typeof window.__stPage!=='function') return;
+var KEY='st-auto', FROM=3, tm=null, left=0;
+function on(){ try{ return localStorage.getItem(KEY)!=='0'; }catch(e){ return true; } }
+function btn(){ return document.querySelector('[data-stauto]'); }
+function paint(){
+  var b=btn(); if(!b) return;
+  if(!on()){ b.textContent='🔁 저절로'; b.style.opacity='.55'; b.classList.remove('stcd'); return; }
+  b.style.opacity='1';
+  if(left>0){ b.textContent='🔁 '+left; b.classList.add('stcd'); }
+  else { b.textContent='🔁 저절로 ✓'; b.classList.remove('stcd'); }
+}
+function clear(){ if(tm){ clearTimeout(tm); tm=null; } left=0; paint(); }
+function step(){
+  tm=null;
+  if(!document.getElementById('stbox')){ left=0; return; }
+  left--;
+  if(left>0){ paint(); tm=setTimeout(step,1000); return; }
+  paint();
+  var p=document.querySelector('[data-strd="play"]');
+  if(p && !p.disabled) p.click();
+}
+function arm(){
+  if(tm){ clearTimeout(tm); tm=null; }
+  left=0; paint();
+  if(!on()) return;
+  left=FROM; paint();
+  tm=setTimeout(step,1000);
+}
+function addBtn(){
+  var row=document.querySelector('.strd');
+  if(!row || row.querySelector('[data-stauto]')) return;
+  if(!document.getElementById('stautocss')){
+    var st=document.createElement('style'); st.id='stautocss';
+    st.textContent='[data-stauto].stcd{font-variant-numeric:tabular-nums;font-weight:700}';
+    document.head.appendChild(st);
+  }
+  var b=document.createElement('button');
+  b.type='button'; b.setAttribute('data-stauto','1'); b.className='';
+  b.setAttribute('aria-label','쪽을 넘기면 저절로 읽어 주기');
+  row.appendChild(b);
+  b.addEventListener('click',function(e){
+    e.preventDefault(); e.stopPropagation();
+    var now=on();
+    try{ localStorage.setItem(KEY, now?'0':'1'); }catch(err){}
+    if(now) clear(); else arm();
+    paint();
+  });
+  paint();
+}
+var prev=window.__stPage;
+window.__stPage=function(id,n){ prev(id,n); addBtn(); arm();
+  /* D654Ba74C774 B2e4C2dc Adf8B824C838 B2e8Cd94Ac00 C0acB77cC9c0Ba74 Ace7 B2e4C2dc Bd99C5ecC694 */
+  [0,50,120,250,450].forEach(function(ms){ setTimeout(function(){ addBtn(); paint(); },ms); });
+};
+try{ setInterval(function(){
+  if(!document.getElementById('stbox')){ if(tm){ clearTimeout(tm); tm=null; left=0; } return; }
+  addBtn();
+},200); }catch(e){}
+})();
+</script>
+
+<!-- OZ5-2026-12-25 -->
+<script>
+/* ===== 오즈의 마법사 5편 · 집으로 돌아가는 길 (2026-12-25) ===== */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(!GRADES[39]||GRADES[39].units.length>8) return;
+var ST=window.__STORY;
+var G5={sewed:'꿰맸어요',silk:'비단',rise:'떠오르다',called:'불렀어요',crowd:'사람들 무리',
+ ropes:'밧줄',broke:'끊어졌어요',rose:'떠올랐어요',without:'없이',goodbye:'안녕',
+ cried:'울었어요',sad:'슬픈',another:'다른',king:'임금',wise:'지혜로운',glad:'기쁜',
+ soldier:'병사',south:'남쪽',help:'돕다',walked:'걸었어요',crossed:'건넜어요',
+ forest:'숲',hill:'언덕',stones:'돌',castle:'성',ruby:'루비',hair:'머리카락',
+ anywhere:'어디로든',power:'힘',hugged:'꼭 안았어요',forget:'잊다',tears:'눈물',
+ held:'안았어요',heels:'뒤축',three:'셋',carried:'데려갔어요',fields:'들판',
+ farm:'농장',arms:'품, 팔'};
+for(var k in G5){ if(!ST.gl[k]) ST.gl[k]=G5[k]; }
+var P=[
+['For three days they sewed green silk and made a big balloon. All the people came to watch it rise.','사흘 동안 친구들은 초록 비단을 꿰매어 커다란 기구를 만들었어요. 사람들이 모두 모여 기구가 떠오르는 것을 보러 왔지요.'],
+['GOGOCome, Dorothy!GCGC called the old man. But just then Toto saw a cat and ran into the crowd.','「어서 타렴, 도로시!」 할아버지가 불렀어요. 그런데 바로 그때 토토가 고양이를 보고 사람들 사이로 달려갔어요.'],
+['Dorothy ran after Toto. The ropes broke and the balloon rose without her. GOGOGoodbye!GCGC the old man shouted from the sky.','도로시가 토토를 쫓아갔어요. 그 사이 줄이 끊어지고 기구는 도로시 없이 떠올랐어요. 「잘 있거라!」 할아버지가 하늘에서 외쳤어요.'],
+['Dorothy sat down and cried. GOGODo not be sad,GCGC said the Scarecrow. GOGOWe will find another way.GCGC','도로시는 주저앉아 울었어요. 「슬퍼하지 마.」 허수아비가 말했어요. 「다른 길을 찾아보자.」'],
+['The people made the Scarecrow their new king. He was kind and wise, and everyone was glad.','사람들은 허수아비를 새 임금으로 세웠어요. 허수아비는 다정하고 지혜로웠고, 모두가 기뻐했지요.'],
+['A soldier told them about Glinda. GOGOThe Good Witch of the South is wise,GCGC he said. GOGOShe may help you go home.GCGC','한 병사가 글린다 이야기를 해 주었어요. 「남쪽의 착한 마녀는 지혜로워요.」 병사가 말했어요. 「그분이 집에 가도록 도와줄지 몰라요.」'],
+['So the friends walked south together one more time. They crossed a forest and a hill of small stones.','그래서 친구들은 다시 한번 함께 남쪽으로 걸었어요. 숲을 지나고 작은 돌이 많은 언덕도 넘었지요.'],
+['At last they came to a red castle. Glinda sat on a ruby throne. Her hair was red and her smile was kind.','마침내 친구들은 붉은 성에 닿았어요. 글린다가 루비 왕좌에 앉아 있었어요. 머리카락은 붉고 미소는 다정했지요.'],
+['GOGOYour silver shoes can take you anywhere,GCGC said Glinda. GOGOYou have had that power all this time.GCGC','「네 은 구두는 너를 어디로든 데려다줄 수 있단다.」 글린다가 말했어요. 「너는 그 힘을 내내 갖고 있었어.」'],
+['Dorothy hugged her friends one by one. GOGOI will never forget you,GCGC she said. Everyone had tears in their eyes.','도로시는 친구들을 한 명씩 꼭 안아 주었어요. 「너희를 절대 잊지 않을게.」 도로시가 말했어요. 모두의 눈에 눈물이 고였지요.'],
+['She held Toto, knocked her heels together three times, and said, GOGOTake me home to Aunt Em!GCGC','도로시는 토토를 안고 구두 뒤축을 세 번 부딪치며 말했어요. 「엠 아주머니에게 데려다줘!」'],
+['The wind carried her over the fields. Then she was on the farm, running into her auntAPOSs arms. GOGOMy little girl! You are home!GCGC','바람이 도로시를 들판 너머로 데려갔어요. 어느새 도로시는 농장에 있었고 아주머니 품으로 달려갔어요. 「우리 아가! 집에 왔구나!」']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221), AP=String.fromCharCode(8217);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC).split('APOS').join(AP); });
+ST.books['st-oz5']={pages:P, dir:'img/oz/o5-'};
+ST.books['st-oz5a']={pages:P.slice(0,6), dir:'img/oz/o5-', off:0, tot:12};
+ST.books['st-oz5b']={pages:P.slice(6),  dir:'img/oz/o5-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, ul, num, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:5, ul:ul, num:num,
+    title:o.title, color:'#2E8B57', icon:'🌪️', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-oz5a','5편 앞쪽',1,{
+ title:'오즈 5편 앞쪽 · 떠나 버린 기구',
+ w:'silk=비단|rise=떠오르다|crowd=사람들 무리|ropes=밧줄|broke=끊어졌어요|king=임금|wise=지혜로운|soldier=병사',
+ c:['기구는 무엇으로 만들었나요?|초록 비단|나무|양철|지푸라기|사흘 동안 꿰맸어요.',
+    '도로시는 왜 기구를 타지 못했나요?|토토를 쫓아갔기 때문에|늦잠을 자서|무서워서|마음이 바뀌어서|토토가 고양이를 보고 달려갔어요.',
+    '기구는 어떻게 떠올랐나요?|밧줄이 끊어져 도로시 없이 떠올랐어요|천천히 올라갔어요|도로시를 태우고|다시 내려왔어요|할아버지만 타고 있었어요.',
+    '허수아비는 무엇이 되었나요?|에메랄드 시티의 새 임금|병사|마법사|농부|다정하고 지혜로웠어요.',
+    '글린다는 어디에 사는 누구인가요?|남쪽의 착한 마녀|북쪽의 마녀|서쪽의 마녀|에메랄드 시티의 임금|병사가 알려 주었어요.'],
+ ox:['도로시는 기구를 타고 집에 갔어요.|X|밧줄이 끊어져 타지 못했어요.',
+     '허수아비는 임금 자리를 싫어했어요.|X|모두가 기뻐했어요.',
+     '오즈 할아버지는 혼자 기구를 타고 떠났어요.|O|하늘에서 작별 인사를 했어요.',
+     '친구들은 도로시를 혼자 두고 떠났어요.|X|곁에서 달래 주었어요.'],
+ r2:['지푸라기로 된 허수아비가 임금이 된 것은 무엇을 말해 줄까요?|겉모습보다 마음과 지혜가 중요하다는 것|운이 좋았다는 것|지푸라기가 가볍다는 것|사람들이 아무나 뽑았다는 것|다정하고 지혜로워 모두가 기뻐했어요.',
+     '도로시가 다시 먼 길을 떠나기로 한 까닭은 무엇일까요?|집에 가는 일을 포기하지 않아서|심심해서|친구들이 시켜서|남쪽이 가까워서|허수아비가 다른 길을 찾자고 했어요.',
+     '토토가 고양이를 쫓아간 일을 토토 탓이라고 할 수 있을까요?|강아지로서는 자연스러운 일이라 탓하기 어려워요|토토가 아주 잘못했어요|도로시 탓이에요|할아버지 탓이에요|도로시는 토토를 두고 가지 않았어요.']});
+var b=mk('st-oz5b','5편 뒤쪽',2,{
+ title:'오즈 5편 뒤쪽 · 은 구두의 비밀',
+ w:'forest=숲|stones=돌|castle=성|ruby=루비|anywhere=어디로든|power=힘|heels=뒤축|arms=품, 팔',
+ c:['친구들이 남쪽으로 가며 지난 곳은 어디인가요?|숲과 돌이 많은 언덕|바다와 사막|강과 다리|눈 덮인 산|함께 걸어갔어요.',
+    '글린다는 어떤 모습이었나요?|붉은 머리에 다정한 미소|검은 옷에 뾰족 모자|양철로 된 몸|지푸라기 몸|루비 왕좌에 앉아 있었어요.',
+    '도로시를 집에 데려다줄 수 있는 것은 무엇이었나요?|은 구두|황금 모자|기구|날개 달린 원숭이|처음부터 신고 있었어요.',
+    '도로시는 어떻게 집으로 돌아갔나요?|구두 뒤축을 세 번 부딪쳤어요|기구를 탔어요|걸어갔어요|원숭이가 데려갔어요|바람이 들판 너머로 데려갔어요.',
+    '집에 닿은 도로시를 맞아 준 사람은 누구인가요?|엠 아주머니|할아버지|글린다|병사|두 팔을 벌리고 기다렸어요.'],
+ ox:['도로시는 처음부터 집에 갈 힘을 갖고 있었어요.|O|은 구두에 그 힘이 있었어요.',
+     '글린다는 무서운 마녀였어요.|X|착하고 지혜로운 마녀였어요.',
+     '도로시는 친구들과 인사도 없이 떠났어요.|X|한 명씩 꼭 안아 주었어요.',
+     '도로시는 끝내 집에 돌아가지 못했어요.|X|농장에서 아주머니를 만났어요.'],
+ r2:['글린다는 왜 은 구두의 비밀을 처음부터 알려 주지 않았을까요?|스스로 겪으며 얻은 것이 있었기 때문이에요|잊어버려서|심술궂어서|말할 틈이 없어서|그 사이 세 친구가 바라던 것을 찾았어요.',
+     '「너는 그 힘을 내내 갖고 있었어」라는 말은 무슨 뜻일까요?|필요한 것은 이미 자기 안에 있었다는 뜻|구두가 비쌌다는 뜻|길이 가까웠다는 뜻|마법이 쉬웠다는 뜻|세 친구의 이야기와도 닮았어요.',
+     '다섯 편을 모두 읽고 나니 이 이야기가 무엇에 대한 이야기 같나요?|자기 안의 것을 찾아가는 여행|마녀를 물리치는 모험|마법 구두 이야기|친구를 사귀는 법|네 친구 모두 바라던 것을 이미 갖고 있었어요.']});
+GRADES[39].units.push(a,b);
+GRADES[39].sems.push([5,'5편 · 집으로 돌아가는 길']);
+GRADES[39].cnt='오즈의 마법사 1~5편, 편마다 앞쪽과 뒤쪽으로 나눠 읽어요';
 })();
 </script>
 </body>
