@@ -25877,7 +25877,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-25 (58)';
+const APPBUILD = '2026-12-25 (59)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -31296,6 +31296,91 @@ done.push('oz5:'+S(39,'st-oz5','5편',[
 if(GRADES[39]) GRADES[39].wrap=3;
 window.__ST4LOG=done;
 }catch(e){ window.__ST4DBG.push("ERR "+e.message+" @ "+(e.stack||"").split("\n").slice(0,3).join(" | ")); }
+})();
+</script>
+
+<!-- MGLV-2026-12-25 -->
+<script>
+/* ===== 2026-12-25: 아이가 지금 몇 단계인지 보기 (?mglv=1) =====
+   주소 끝에 ?mglv=1 을 붙이면 게임마다 지금 단계와 아이템을 보여 줘요.
+   아이 화면에는 나오지 않아요. 표는 앱 CSS와 부딪혀서 쓰지 않아요. */
+(function(){
+if(location.search.indexOf('mglv=1')<0) return;
+function num(v){ return (typeof v==='number'&&isFinite(v))?v:null; }
+function pick(o){
+  if(!o||typeof o!=='object') return null;
+  var ks=['stage','st','lv','level','hole','round','day'];
+  for(var i=0;i<ks.length;i++){ var v=num(o[ks[i]]); if(v!==null) return {n:v}; }
+  return null;
+}
+function inv(o){
+  if(!o||!o.inv||typeof o.inv!=='object') return '';
+  return Object.keys(o.inv).map(function(k){ return k+' '+o.inv[k]; }).join(' · ');
+}
+var NAME={dots:'점 잇기', mirror:'거울', scale:'저울', think:'생각 게임', 'think-e':'생각 게임(쉬움)'};
+var SUBN={nono:'네모로직', sudo:'스도쿠', tent:'텐트'};
+try{ var M=eval('MGAMES');
+  for(var k in M){ var v=M[k];
+    NAME[k] = Array.isArray(v) ? ((v[0]?v[0]+' ':'')+(v[1]||k)) : (v.t||v.name||v.title||k); }
+}catch(e){}
+var rows=[];
+Object.keys(localStorage).forEach(function(key){
+  if(key.indexOf('mg-')!==0) return;
+  var raw=localStorage.getItem(key), o=null;
+  var g=key.slice(3), nm=NAME[g]||g;
+  try{ o=JSON.parse(raw); }catch(e){ rows.push([nm, g, '읽을 수 없음', '']); return; }
+  var p=pick(o);
+  if(p){ rows.push([nm, g, p.n+'단계', inv(o)]); return; }
+  var sub=Object.keys(o||{}).filter(function(x){ return o[x]&&typeof o[x]==='object' && pick(o[x]); });
+  if(sub.length){ sub.forEach(function(x){ var q=pick(o[x]);
+    rows.push([nm+' · '+(SUBN[x]||x), g+'.'+x,
+      q.n+'단계'+(num(o[x].stars)!==null?' ⭐'+o[x].stars:''), '']); }); return; }
+  rows.push([nm, g, '기록 모양이 달라요', String(raw).slice(0,30)]);
+});
+rows.sort(function(a,b){ return a[0]<b[0]?-1:1; });
+var P='#mglvbox ';
+var css=P+'{position:fixed!important;left:0!important;top:0!important;width:100vw!important;'
+ +'height:100vh!important;z-index:99999!important;background:#fff!important;overflow-y:auto!important;'
+ +'overflow-x:hidden!important;'
+ +'padding:14px 12px calc(24px + env(safe-area-inset-bottom,0px))!important;'
+ +'font:14px/1.5 -apple-system,BlinkMacSystemFont,"Malgun Gothic",sans-serif!important;color:#222!important;'
+ +'-webkit-text-size-adjust:100%}'
+ +P+'*{box-sizing:border-box!important;max-width:100%!important;float:none!important;'
+ +'position:static!important;min-width:0!important}'
+ +P+'h2{margin:0 0 4px!important;font-size:18px!important;color:#222!important}'
+ +P+'.sub{margin:0 0 12px!important;color:#777!important;font-size:12px!important}'
+ +P+'.row{display:flex!important;align-items:flex-start!important;gap:8px!important;'
+ +'border-bottom:1px solid #eee!important;padding:9px 0!important}'
+ +P+'.ga{flex:1 1 auto!important;overflow-wrap:anywhere!important;word-break:keep-all!important}'
+ +P+'.nb{flex:0 0 auto!important;font-weight:700!important;color:#1b6ac9!important;'
+ +'font-variant-numeric:tabular-nums!important;white-space:nowrap!important;font-size:13px!important}'
+ +P+'.key{color:#aaa!important;font-size:11px!important;overflow-wrap:anywhere!important}'
+ +P+'.iv{color:#888!important;font-size:11px!important;line-height:1.4!important;'
+ +'overflow-wrap:anywhere!important;margin-top:2px!important}'
+ +P+'button{margin-top:16px!important;padding:12px 20px!important;border:0!important;'
+ +'border-radius:10px!important;background:#1b6ac9!important;color:#fff!important;'
+ +'font-size:15px!important;min-height:46px!important;width:auto!important}';
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function draw(){
+  if(document.getElementById('mglvbox')) return;
+  var st=document.createElement('style'); st.id='mglvcss'; st.textContent=css; document.head.appendChild(st);
+  var d=document.createElement('div'); d.id='mglvbox';
+  var h='<h2>게임 단계 보기</h2><div class="sub">이 폰에 남은 기록이에요 · 게임 '+rows.length+'개</div>';
+  if(!rows.length) h+='<div>아직 한 게임이 없어요.</div>';
+  rows.forEach(function(r){
+    h+='<div class="row"><div class="ga">'+esc(r[0])
+     +'<div class="key">'+esc(r[1])+'</div>'
+     +(r[3]?'<div class="iv">'+esc(r[3])+'</div>':'')
+     +'</div><div class="nb">'+esc(r[2])+'</div></div>';
+  });
+  h+='<button type="button" id="mglvx">닫기</button>';
+  d.innerHTML=h;
+  document.body.appendChild(d);
+  d.style.setProperty('position','fixed','important');
+  document.getElementById('mglvx').onclick=function(){ d.remove(); var c=document.getElementById('mglvcss'); if(c)c.remove(); };
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(draw,600); });
+else setTimeout(draw,600);
 })();
 </script>
 </body>
