@@ -25877,7 +25877,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-25 (52)';
+const APPBUILD = '2026-12-25 (53)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -27502,7 +27502,7 @@ setInterval(window.__stBoot,300);
 var _sp=window.__stPage;
 window.__stPage=function(id,n){ _sp(id,n);
  var B=window.__STORY.books[id], e=document.getElementById('stn');
- if(e&&B) e.textContent=(n+1)+' / '+B.pages.length;
+ if(e&&B) e.textContent=(B.tot?((B.off||0)+n+1)+' / '+B.tot:(n+1)+' / '+B.pages.length);
  var box=document.getElementById('stbox'); if(!box) return;
  tidy(box);
  var old=document.getElementById('stdone'); if(old) old.remove();
@@ -27867,7 +27867,7 @@ function lapBox(box){
 function bookTitle(id){
   var ks=Object.keys(GRADES||{});
   for(var g=0;g<ks.length;g++){ var G=GRADES[ks[g]]; if(!G||!G.units) continue;
-    for(var i=0;i<G.units.length;i++){ if(G.units[i] && G.units[i].story===id) return G.units[i].title||''; } }
+    for(var i=0;i<G.units.length;i++){ if(G.units[i] && G.units[i].story===id) return (G.units[i].icon?G.units[i].icon+' ':'')+(G.units[i].title||''); } }
   return '';
 }
 function fixHead(){
@@ -27876,9 +27876,11 @@ function fixHead(){
   if(!box){ hd.remove(); return; }                       /* 동화 쪽이 아닌 차시엔 머리글을 두지 않아요 */
   var id=box.getAttribute('data-book'), n=+(box.getAttribute('data-n')||0);
   var t=bookTitle(id); if(!t) return;
-  var tot=((ST.books[id]||{}).pages||[]).length||12;
-  var s1=hd.querySelector('span'); if(s1 && s1.textContent.indexOf(t)<0) s1.textContent='🪆 '+t;
-  var s2=hd.querySelector('.stn'); if(s2 && s2.textContent!==(n+1)+' / '+tot) s2.textContent=(n+1)+' / '+tot;
+  var _B=ST.books[id]||{};
+  var tot=_B.tot||((_B.pages||[]).length||12);
+  var _cur=(_B.tot?(_B.off||0):0)+n+1;
+  var s1=hd.querySelector('span'); if(s1 && s1.textContent!==t) s1.textContent=t;
+  var s2=hd.querySelector('.stn'); if(s2 && s2.textContent!==_cur+' / '+tot) s2.textContent=_cur+' / '+tot;
 }
 setInterval(fixHead,300);
 
