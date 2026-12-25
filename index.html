@@ -25929,7 +25929,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-26 (70)';
+const APPBUILD = '2026-12-26 (71)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -32390,6 +32390,151 @@ try{
  }catch(e){}
 })();
 </script>
+<!-- ===== NWFIX 2026-12-26 시작: 읽을거리 보여주기 다듬기 ===== -->
+<style>
+/* ④ 읽을거리 본문만 어절을 붙여요 (다른 과목 글은 그대로 꽉 채워요) */
+#app .newsp .nwbody p, #app .newsp .nwbody p *, #app .nwbody p, #app .nwbody p *{word-break:keep-all!important; overflow-wrap:break-word!important; line-break:strict!important}
+/* ② 읽은 만큼 차오르는 띠 */
+.newsp .nwbar{width:100%; flex:1 0 100%; height:5px; border-radius:99px; background:rgba(0,0,0,.08); overflow:hidden; margin:7px 0 0}
+.newsp .nwbar i{display:block; height:100%; width:0; border-radius:99px; background:linear-gradient(90deg,#4C8DF6,#2BB673); transition:width .12s linear}
+/* ① 갈래로 묶은 목록 */
+.nwlist .nwgrp{border:1.5px solid rgba(0,0,0,.09); border-radius:13px; margin:8px 0; background:rgba(255,255,255,.55); overflow:hidden}
+.nwlist .nwgrp > summary{list-style:none; cursor:pointer; padding:11px 13px; font-weight:800; font-size:.97rem;
+  display:flex; align-items:center; gap:8px; color:#2B2F38}
+.nwlist .nwgrp > summary::-webkit-details-marker{display:none}
+.nwlist .nwgrp > summary::after{content:'›'; margin-left:auto; font-weight:900; opacity:.5; transition:transform .15s}
+.nwlist .nwgrp[open] > summary::after{transform:rotate(90deg)}
+.nwlist .nwgrp > summary .nwn{font-weight:900; color:#3D7BF2}
+.nwlist .nwgrp > summary .nwd{font-weight:600; font-size:.82rem; color:#2E8B57; opacity:.9}
+.nwlist .nwgrp > div{padding:0 9px 9px}
+/* ③ 고르기 카드에 걸리는 시간 */
+.p3card .p3min{font-weight:700; opacity:.8}
+</style>
+<script>
+/* ===== 읽을거리 보여주기 다듬기 (2026-12-26) =====
+   ① 「다른 이슈 116편」이 한 줄씩 13.8화면이나 이어지던 것을 갈래로 묶어 접어요.
+   ② 글 맨 위 띠가 읽은 만큼 차올라요 (어디까지 왔는지 보여요).
+   ③ 고르는 카드에 「몇 분쯤 걸리는 글인지」를 적어요.
+   ④ 읽을거리 본문만 낱말이 한가운데서 끊기지 않게 해요.
+   끄기 ?nwfix=0 */
+(function(){
+  if (window.__nwfix) return;
+  try { if (/nwfix=0/.test(location.search)) return; } catch(e){ return; }
+  window.__nwfix = 1;
+
+  var SMALL = 5;                 /* 5편보다 적은 갈래는 「그 밖에」로 모아요 */
+  var CPM   = 300;               /* 열 살 아이가 소리 없이 읽는 빠르기 (글자/분) */
+
+  function arts(){ try { return (window.__news && window.__news.NEWS) || []; } catch(e){ return []; } }
+  function mins(N){ try { var n=(N.p||[]).join('').length; return Math.max(1, Math.round(n/CPM)); }catch(e){ return 0; } }
+
+  /* ③ 고르기 카드 — 걸리는 시간 */
+  function pick(){
+    try {
+      var L = arts(); if (!L.length) return;
+      [].slice.call(document.querySelectorAll('.p3card')).forEach(function(b){
+        if (b.dataset.nwm) return;
+        var id = b.getAttribute('data-id'), N = null;
+        for (var i=0;i<L.length;i++) if (L[i].id===id){ N=L[i]; break; }
+        if (!N) return;
+        var k = b.querySelector('.p3k'); if (!k) return;
+        var m = mins(N); if (!m) return;
+        b.dataset.nwm = 1;
+        k.insertAdjacentHTML('beforeend', ' \u00b7 <span class="p3min">' + m + '\ubd84\ucabc</span>');
+      });
+    } catch(e){}
+  }
+
+  /* ② 읽은 만큼 차오르는 띠 */
+  var bar = null, onScroll = null;
+  function prog(){
+    try {
+      var P = document.querySelector('.newsp'); if (!P) { bar = null; return; }
+      var top = P.querySelector('.nwtop'); if (!top) return;
+      if (!top.querySelector('.nwbar')) {
+        top.insertAdjacentHTML('beforeend', '<div class="nwbar"><i></i></div>');
+      }
+      bar = top.querySelector('.nwbar i'); if (!bar) return;
+      if (!onScroll) {
+        onScroll = function(){
+          try {
+            var b = document.querySelector('.newsp .nwbar i'); if (!b) return;
+            var body = document.querySelector('.newsp .nwbody');
+            var end  = document.getElementById('nwend') || document.getElementById('nwok');
+            if (!body || !end) return;
+            var y0 = body.getBoundingClientRect().top + scrollY;
+            var y1 = end.getBoundingClientRect().top + scrollY;
+            var span = y1 - y0 - innerHeight * 0.55;
+            var v = span > 40 ? (scrollY - y0 + innerHeight * 0.55) / span : 1;
+            v = v < 0 ? 0 : (v > 1 ? 1 : v);
+            b.style.width = Math.round(v * 100) + '%';
+          } catch(e){}
+        };
+        addEventListener('scroll', onScroll, { passive: true });
+        addEventListener('resize', onScroll);
+      }
+      onScroll();
+    } catch(e){}
+  }
+
+  /* ① 「다른 이슈」를 갈래로 묶어 접어요 */
+  function group(){
+    try {
+      var L = document.querySelector('.nwlist'); if (!L || L.dataset.nwg) return;
+      var items = [].slice.call(L.querySelectorAll('.nwitem')); if (items.length < 12) return;
+      L.dataset.nwg = 1;
+
+      var order = [], bag = {};
+      items.forEach(function(b){
+        var s = b.querySelector('small'), c = '그 밖에';
+        if (s) { var t = (s.textContent || '').split('\u00b7')[0].trim(); if (t) c = t; }
+        if (!bag[c]) { bag[c] = []; order.push(c); }
+        bag[c].push(b);
+      });
+      /* 적은 갈래는 「그 밖에」로 모아요 */
+      var rest = [];
+      order = order.filter(function(c){
+        if (c !== '그 밖에' && bag[c].length < SMALL) { rest = rest.concat(bag[c]); delete bag[c]; return false; }
+        return true;
+      });
+      if (rest.length) { bag['그 밖에'] = (bag['그 밖에'] || []).concat(rest); if (order.indexOf('그 밖에') < 0) order.push('그 밖에'); }
+      order.sort(function(a,b){
+        if (a === '그 밖에') return 1; if (b === '그 밖에') return -1;
+        return bag[b].length - bag[a].length;
+      });
+      if (order.length < 2) return;
+
+      var frag = document.createDocumentFragment();
+      order.forEach(function(c){
+        var list = bag[c], did = list.filter(function(b){ return b.classList.contains('did'); }).length;
+        var d = document.createElement('details'); d.className = 'nwgrp';
+        var sm = document.createElement('summary');
+        sm.innerHTML = '<span>' + c + '</span><span class="nwn">' + list.length + '\ud3b8</span>'
+          + (did ? '<span class="nwd">\u2705 ' + did + '</span>' : '');
+        d.appendChild(sm);
+        var box = document.createElement('div');
+        list.forEach(function(b){ box.appendChild(b); });
+        d.appendChild(box); frag.appendChild(d);
+      });
+      L.appendChild(frag);
+    } catch(e){}
+  }
+
+  var tm = 0;
+  function run(){ pick(); group(); prog(); }
+  function later(){ clearTimeout(tm); tm = setTimeout(run, 90); }
+  try {
+    var go = function(){
+      var a = document.getElementById('app');
+      if (a) new MutationObserver(later).observe(a, { childList: true, subtree: true });
+      run();
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  } catch(e){}
+})();
+</script>
+<!-- ===== NWFIX 끝 ===== -->
+
 </body>
 
 
