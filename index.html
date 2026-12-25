@@ -25872,7 +25872,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-25 (49)';
+const APPBUILD = '2026-12-25 (50)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -30405,6 +30405,267 @@ try{
 }
 </style>
 <!-- ===== ALERTBOX 끝 ===== -->
+
+<!-- ===== 영어 동화 3·4·5편 (2026-12-25) 시작 ===== -->
+<script>
+/* ===== 영어 동화책 3편 · 기적의 들판 (2026-12-25) =====
+   1·2편과 같은 틀이에요. 처음부터 앞쪽·뒤쪽 두 묶음으로 나눠 담아요.
+   그림은 img/pino/p3-01.webp ~ p3-12.webp 를 써요. */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(GRADES[36]) return;
+var ST=window.__STORY;
+var G3={fox:'여우',cat:'고양이',met:'만났어요',limped:'다리를 절었어요',blind:'앞이 안 보이는',
+ field:'들판',miracles:'기적',plant:'심다',dig:'파다',hole:'구덩이',grow:'자라다',
+ tonight:'오늘 밤',morning:'아침',empty:'비어 있는',gone:'사라진',inn:'여관',
+ ate:'먹었어요',paid:'값을 치렀어요',moon:'달',hid:'숨었어요',watched:'지켜보았어요',
+ parrot:'앵무새',laughed:'웃었어요',branch:'나뭇가지',fool:'바보',judge:'재판관',
+ gorilla:'고릴라',court:'법정',told:'말했어요',guards:'경비들',dogs:'개들',
+ took:'데려갔어요',prison:'감옥',months:'달, 개월',free:'풀려난, 자유로운',gate:'문',
+ opened:'열렸어요',ran:'달렸어요',snake:'뱀',road:'길',waited:'기다렸어요',
+ farmer:'농부',grapes:'포도',caught:'붙잡았어요',chain:'쇠사슬',doghouse:'개집',
+ guard:'지키다',night:'밤',let:'~하게 하다',door:'문',same:'같은',
+ cottage:'작은 집',wings:'날개',alive:'살아 있는',arms:'팔',still:'여전히'};
+for(var k in G3){ if(!ST.gl[k]) ST.gl[k]=G3[k]; }
+var P=[
+['Pinocchio walked down the street with his gold coins. A fox and a cat came up to him. The fox limped and the cat looked blind.','피노키오가 금화를 들고 길을 걸었어요. 여우와 고양이가 다가왔어요. 여우는 다리를 절었고 고양이는 앞이 안 보이는 듯했어요.'],
+['GOGOCome with us to the Field of Miracles,GCGC said the fox. GOGOPlant your coins there and a money tree will grow.GCGC','「우리와 함께 기적의 들판에 가자.」 여우가 말했어요. 「금화를 심으면 돈나무가 자란단다.」'],
+['First they went to an inn. The fox and the cat ate and ate. Pinocchio paid for all of it.','먼저 여관에 갔어요. 여우와 고양이는 먹고 또 먹었어요. 값은 모두 피노키오가 치렀어요.'],
+['That night Pinocchio dug a hole and put his five coins in. The fox and the cat watched from behind a tree.','그날 밤 피노키오는 구덩이를 파고 금화 다섯 닢을 넣었어요. 여우와 고양이가 나무 뒤에서 지켜보았어요.'],
+['In the morning Pinocchio ran back. The hole was empty. His coins were gone.','아침에 피노키오가 달려왔어요. 구덩이는 비어 있었어요. 금화는 사라졌어요.'],
+['A parrot on a branch laughed at him. GOGOOnly a fool plants money,GCGC it said. GOGOThe fox and the cat took it all.GCGC','나뭇가지 위 앵무새가 비웃었어요. 「돈을 심는 건 바보뿐이야.」 앵무새가 말했어요. 「여우와 고양이가 다 가져갔단다.」'],
+['Pinocchio went to the court and told the judge, a big gorilla, GOGOThey took my money!GCGC','피노키오는 법정에 가서 큰 고릴라 재판관에게 말했어요. 「저들이 제 돈을 가져갔어요!」'],
+['The judge thought for a moment. Then two dog guards took Pinocchio away to prison.','재판관이 잠시 생각했어요. 그러고는 개 경비 둘이 피노키오를 감옥으로 데려갔어요.'],
+['Pinocchio sat alone in the cold prison. The moon looked in through the little window.','피노키오는 차가운 감옥에 혼자 앉아 있었어요. 작은 창으로 달이 들여다보았어요.'],
+['Four months later the gate opened and Pinocchio was free. He ran out into the sun.','넉 달 뒤 문이 열리고 피노키오는 풀려났어요. 햇빛 속으로 달려 나갔어요.'],
+['On the road home a big green snake waited. Pinocchio was afraid, but the snake let him pass.','집으로 가는 길에 큰 초록 뱀이 있었어요. 피노키오는 무서웠지만 뱀이 지나가게 해 주었어요.'],
+['A farmer caught him taking grapes and put a chain on him. GOGOGuard my doghouse tonight,GCGC he said.','포도를 따다가 농부에게 붙잡혀 쇠사슬에 묶였어요. 「오늘 밤 내 개집을 지켜라.」 농부가 말했어요.']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC);
+                       a[1]=a[1].split('GOGO').join(QO).split('GCGC').join(QC); });
+ST.books['st-3']={pages:P, dir:'img/pino/p3-'};
+ST.books['st-3a']={pages:P.slice(0,6), dir:'img/pino/p3-', off:0, tot:12};
+ST.books['st-3b']={pages:P.slice(6),  dir:'img/pino/p3-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, part, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:1,
+    ul:'3편'+(part==='a'?' 앞쪽':' 뒤쪽'), num:(part==='a'?1:2),
+    title:o.title, color:'#C2703A', icon:'🪆', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-3a','a',{
+ title:'피노키오 3편 앞쪽 · 기적의 들판',
+ w:'fox=여우|cat=고양이|coin=금화, 동전|plant=심다|hole=구덩이|empty=비어 있는|inn=여관|field=들판',
+ c:['여우와 고양이는 피노키오에게 무엇을 하라고 했나요?|들판에 금화를 심으라고 했어요|금화를 나눠 주라고 했어요|학교에 가라고 했어요|집으로 가라고 했어요|심으면 돈나무가 자란다고 했어요.',
+    '여관에서 음식값은 누가 냈나요?|피노키오|여우|고양이|주인|여우와 고양이는 먹기만 하고 피노키오가 냈어요.',
+    '피노키오는 금화를 몇 닢 묻었나요?|다섯 닢|세 닢|한 닢|열 닢|가지고 있던 금화 다섯 닢을 모두 묻었어요.',
+    '금화를 묻을 때 여우와 고양이는 어디 있었나요?|나무 뒤에서 지켜봤어요|여관에 있었어요|집으로 갔어요|자고 있었어요|몰래 지켜보고 있었어요.',
+    '아침에 구덩이는 어땠나요?|비어 있었어요|돈나무가 자랐어요|금화가 늘었어요|물이 찼어요|금화가 모두 사라졌어요.'],
+ ox:['여우는 다리를 저는 척했어요.|O|앞이 안 보이는 척한 고양이와 함께 피노키오를 속였어요.',
+     '피노키오는 여관에서 많이 먹었어요.|X|여우와 고양이가 먹었고 값만 피노키오가 냈어요.',
+     '금화를 심으면 정말 돈나무가 자라요.|X|여우와 고양이가 꾸며 낸 거짓말이었어요.',
+     '피노키오는 밤에 구덩이를 팠어요.|O|달이 뜬 밤에 금화를 묻었어요.'],
+ r2:['여우와 고양이가 아픈 척한 까닭은 무엇일까요?|불쌍해 보여 믿게 하려고|정말 아파서|쉬고 싶어서|길을 몰라서|믿음을 얻으려고 꾸민 거예요.',
+     '피노키오가 쉽게 속은 까닭은 무엇일까요?|힘들이지 않고 얻고 싶어서|여우가 무서워서|배가 고파서|길을 잃어서|금화를 쉽게 불리고 싶은 마음을 노렸어요.',
+     '금화를 묻기 전에 피노키오가 했어야 할 일은 무엇일까요?|아버지께 먼저 여쭤보기|더 깊이 파기|밤까지 기다리기|여우를 믿기|어른에게 한 번 묻기만 했어도 달랐을 거예요.']});
+var b=mk('st-3b','b',{
+ title:'피노키오 3편 뒤쪽 · 감옥에서 보낸 넉 달',
+ w:'parrot=앵무새|judge=재판관|prison=감옥|free=풀려난|snake=뱀|farmer=농부|chain=쇠사슬|guard=지키다',
+ c:['앵무새는 피노키오에게 뭐라고 했나요?|돈을 심는 건 바보뿐이라고 했어요|금화가 곧 자란다고 했어요|집에 가라고 했어요|아무 말도 안 했어요|여우와 고양이가 다 가져갔다고 알려 줬어요.',
+    '재판관은 어떤 동물이었나요?|고릴라|사자|여우|개|큰 고릴라가 재판관이었어요.',
+    '재판 뒤에 피노키오는 어디로 갔나요?|감옥|집|학교|들판|도둑맞았다고 말했는데 오히려 감옥에 갇혔어요.',
+    '피노키오는 감옥에 얼마나 있었나요?|넉 달|하루|한 달|한 해|넉 달 뒤에 문이 열렸어요.',
+    '농부는 피노키오에게 무엇을 시켰나요?|개집을 지키라고 했어요|포도를 따라고 했어요|집에 가라고 했어요|밭을 갈라고 했어요|포도를 따다 붙잡혀 개집을 지키게 되었어요.'],
+ ox:['피노키오는 재판에서 억울함을 풀었어요.|X|오히려 감옥에 갇혔어요.',
+     '뱀은 피노키오를 지나가게 해 주었어요.|O|무서웠지만 길을 비켜 주었어요.',
+     '피노키오는 포도를 따다가 붙잡혔어요.|O|배가 고파 포도를 땄다가 농부에게 붙잡혔어요.',
+     '감옥에서 나온 뒤 곧바로 집에 도착했어요.|X|뱀도 만나고 농부에게도 붙잡혔어요.'],
+ r2:['도둑맞은 피노키오가 감옥에 간 일을 어떻게 생각하나요?|억울한 일이에요|잘된 일이에요|당연한 일이에요|재미있는 일이에요|잘못한 사람이 아니라 당한 사람이 갇혔어요.',
+     '앵무새는 왜 그때서야 말해 주었을까요?|이미 늦은 뒤였기 때문에|피노키오가 미워서|말을 몰라서|졸려서|속는 동안에는 아무도 말려 주지 않았어요.',
+     '개집을 지키게 된 피노키오의 마음은 어땠을까요?|부끄럽고 속상했을 거예요|신났을 거예요|아무렇지 않았을 거예요|자랑스러웠을 거예요|학교에 갔더라면 하고 생각했을지도 몰라요.']});
+GRADES[36]={ units:[a,b], color:'#C2703A', icon:'🪆', books:[], subj:'story',
+ label:'3편', short:'피노키오', sems:[[1,'']],
+ cnt:'피노키오 3편 · 앞쪽과 뒤쪽으로 나눠 읽어요', pick:'편' };
+})();
+</script>
+<script>
+/* ===== 영어 동화책 4편 · 장난감 나라 (2026-12-25) ===== */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(GRADES[37]) return;
+var ST=window.__STORY;
+var G4={lamp:'등불',wick:'심지',ragged:'누더기를 입은',wagon:'마차',donkeys:'당나귀들',
+ donkey:'당나귀',driver:'마부',fat:'뚱뚱한',toy:'장난감',land:'나라, 땅',
+ candy:'사탕',played:'놀았어요',weeks:'주, 몇 주',ears:'귀',mirror:'거울',
+ touched:'만졌어요',tail:'꼬리',grew:'자랐어요',barn:'외양간',hay:'마른풀',
+ each:'서로, 각각',other:'다른 쪽',market:'장터',sold:'팔았어요',circus:'서커스',
+ ring:'둥근 무대',jumped:'뛰었어요',danced:'춤췄어요',clapped:'손뼉 쳤어요',
+ fell:'넘어졌어요',leg:'다리',hurt:'다쳤어요',angry:'화난',whip:'채찍',
+ sea:'바다',rope:'밧줄',pulled:'끌었어요',water:'물',deep:'깊은',
+ fish:'물고기',ate:'먹었어요',skin:'가죽, 껍질',wooden:'나무로 된',
+ float:'떠오르다',shark:'상어',huge:'거대한',teeth:'이빨',open:'열린',waves:'파도'};
+for(var k in G4){ if(!ST.gl[k]) ST.gl[k]=G4[k]; }
+var P=[
+['One day Pinocchio met a boy in ragged clothes. His name was Lampwick. GOGOCome with me,GCGC he said.','어느 날 피노키오는 누더기를 입은 아이를 만났어요. 이름은 램프위크였어요. 「나랑 같이 가자.」 그 아이가 말했어요.'],
+['That night a wagon came. Many donkeys pulled it and it was full of laughing children.','그날 밤 마차가 왔어요. 당나귀 여러 마리가 끌었고 웃는 아이들로 가득했어요.'],
+['They went to Toy Land. There was no school there. The children played all day and ate candy.','아이들은 장난감 나라로 갔어요. 그곳에는 학교가 없었어요. 아이들은 하루 종일 놀고 사탕을 먹었어요.'],
+['After five months Pinocchio looked in the mirror. Two long donkey ears had grown on his head.','다섯 달이 지난 어느 아침, 피노키오가 거울을 보았어요. 머리에 긴 당나귀 귀가 자라 있었어요.'],
+['Soon he was a donkey. In the barn he met another donkey. It was Lampwick.','곧 피노키오는 당나귀가 되었어요. 외양간에서 다른 당나귀를 만났어요. 램프위크였어요.'],
+['The fat driver took the two donkeys to the market and sold them.','뚱뚱한 마부가 당나귀 둘을 장터로 데려가 팔았어요.'],
+['Pinocchio was sold to a circus. He jumped and danced in the ring and the people clapped.','피노키오는 서커스에 팔렸어요. 둥근 무대에서 뛰고 춤을 추자 사람들이 손뼉을 쳤어요.'],
+['One day he fell and hurt his leg. The angry master said, GOGOA donkey that cannot jump is no use to me.GCGC','어느 날 넘어져 다리를 다쳤어요. 화가 난 단장이 말했어요. 「뛰지 못하는 당나귀는 쓸모가 없어.」'],
+['A man bought him and pulled him into the sea with a rope. He wanted the donkey skin for a drum.','어떤 사람이 그를 사서 밧줄로 바다에 끌고 갔어요. 당나귀 가죽으로 북을 만들려고 했어요.'],
+['Under the water many fish came. They ate the donkey skin, little by little.','물속에서 물고기들이 몰려왔어요. 당나귀 가죽을 조금씩 조금씩 먹었어요.'],
+['When the skin was gone, a wooden boy floated up. Pinocchio was himself again!','가죽이 다 없어지자 나무 아이가 떠올랐어요. 피노키오가 다시 제 모습이 된 거예요!'],
+['Then the waves moved. A huge shark came with its mouth wide open.','그때 파도가 움직였어요. 거대한 상어가 입을 크게 벌리고 다가왔어요.']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC);
+                       a[1]=a[1].split('GOGO').join(QO).split('GCGC').join(QC); });
+ST.books['st-4']={pages:P, dir:'img/pino/p4-'};
+ST.books['st-4a']={pages:P.slice(0,6), dir:'img/pino/p4-', off:0, tot:12};
+ST.books['st-4b']={pages:P.slice(6),  dir:'img/pino/p4-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, part, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:1,
+    ul:'4편'+(part==='a'?' 앞쪽':' 뒤쪽'), num:(part==='a'?1:2),
+    title:o.title, color:'#C2703A', icon:'🪆', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-4a','a',{
+ title:'피노키오 4편 앞쪽 · 학교 없는 나라',
+ w:'wagon=마차|donkey=당나귀|candy=사탕|mirror=거울|ears=귀|barn=외양간|market=장터|sold=팔았어요',
+ c:['피노키오를 장난감 나라로 데려간 아이의 이름은 무엇인가요?|램프위크|제페토|여우|고양이|누더기를 입은 아이 램프위크예요.',
+    '장난감 나라에는 무엇이 없었나요?|학교|사탕|놀이|아이들|학교가 없어서 하루 종일 놀 수 있었어요.',
+    '피노키오는 거울에서 무엇을 보았나요?|당나귀 귀|긴 코|날개|꼬리만|머리에 긴 당나귀 귀가 자라 있었어요.',
+    '장난감 나라에서 몇 달을 보냈나요?|다섯 달|하루|한 달|한 해|다섯 달이 지나자 몸이 변하기 시작했어요.',
+    '외양간에서 만난 다른 당나귀는 누구였나요?|램프위크|제페토|마부|농부|함께 놀던 친구도 당나귀가 되어 있었어요.'],
+ ox:['장난감 나라에서는 공부를 해야 했어요.|X|학교가 없어서 놀기만 했어요.',
+     '피노키오는 하루 만에 당나귀가 되었어요.|X|다섯 달 동안 놀다가 조금씩 변했어요.',
+     '램프위크도 당나귀가 되었어요.|O|외양간에서 당나귀가 된 램프위크를 만났어요.',
+     '마부는 당나귀들을 장터에 팔았어요.|O|뚱뚱한 마부가 둘을 끌고 가 팔았어요.'],
+ r2:['학교가 없는 나라가 정말 좋기만 할까요?|배우지 않으면 할 수 있는 일이 줄어요|언제나 좋아요|사탕이 많아 좋아요|놀 수 있어 좋아요|놀기만 한 끝이 어땠는지 생각해 보세요.',
+     '당나귀 귀가 바로 생기지 않고 천천히 자란 까닭은 무엇일까요?|나쁜 버릇이 조금씩 쌓여서|마법이 느려서|밤에만 자라서|거울이 없어서|하루하루의 작은 선택이 쌓인 거예요.',
+     '램프위크를 따라가기 전에 무엇을 떠올렸어야 할까요?|학교에 가겠다고 한 약속|사탕 맛|마차 값|친구 얼굴|요정과 한 약속이 있었어요.']});
+var b=mk('st-4b','b',{
+ title:'피노키오 4편 뒤쪽 · 물속에서 되찾은 몸',
+ w:'circus=서커스|clapped=손뼉 쳤어요|hurt=다쳤어요|rope=밧줄|skin=가죽|wooden=나무로 된|float=떠오르다|shark=상어',
+ c:['피노키오는 서커스에서 무엇을 했나요?|뛰고 춤을 췄어요|노래를 했어요|그림을 그렸어요|청소를 했어요|둥근 무대에서 재주를 부렸어요.',
+    '단장은 왜 화를 냈나요?|피노키오가 다쳐서 뛸 수 없게 되어서|노래를 못해서|손님이 없어서|늦게 와서|쓸모가 없다고 말했어요.',
+    '피노키오를 산 사람은 무엇을 만들려고 했나요?|북|옷|신발|의자|당나귀 가죽으로 북을 만들려고 했어요.',
+    '물속에서 물고기들은 무엇을 했나요?|당나귀 가죽을 먹었어요|피노키오를 도왔어요|달아났어요|잠을 잤어요|가죽을 조금씩 먹어 치웠어요.',
+    '가죽이 없어진 뒤 무엇이 떠올랐나요?|나무 아이|당나귀|물고기|밧줄|본래 모습인 나무 인형으로 돌아왔어요.'],
+ ox:['다친 당나귀를 단장은 끝까지 돌봐 주었어요.|X|쓸모없다며 팔아 버렸어요.',
+     '물고기들이 피노키오를 구한 셈이 되었어요.|O|가죽을 먹어 본래 모습이 드러났어요.',
+     '피노키오는 사람 아이가 되어 떠올랐어요.|X|아직 나무 인형이었어요.',
+     '마지막에 상어가 나타났어요.|O|입을 크게 벌리고 다가왔어요.'],
+ r2:['쓸모가 없다고 팔아 버린 단장을 어떻게 생각하나요?|다친 이를 돌보지 않은 것이 잘못이에요|당연한 일이에요|잘한 일이에요|알 수 없어요|쓸모로만 사람을 보면 안 돼요.',
+     '당나귀가 되고 나서야 피노키오가 알게 된 것은 무엇일까요?|쉬운 길이 가장 비싼 길이었다는 것|바다가 깊다는 것|물고기가 많다는 것|서커스가 재미있다는 것|놀기만 한 값을 몸으로 치렀어요.',
+     '본래 모습으로 돌아온 피노키오는 이제 무엇을 할까요?|아버지를 찾아갈 거예요|다시 놀러 갈 거예요|서커스로 돌아갈 거예요|바다에 살 거예요|가장 먼저 떠오른 사람이 있었을 거예요.']});
+GRADES[37]={ units:[a,b], color:'#C2703A', icon:'🪆', books:[], subj:'story',
+ label:'4편', short:'피노키오', sems:[[1,'']],
+ cnt:'피노키오 4편 · 앞쪽과 뒤쪽으로 나눠 읽어요', pick:'편' };
+})();
+</script>
+<script>
+/* ===== 영어 동화책 5편 · 진짜 아이가 되던 날 (2026-12-25) ===== */
+(function(){
+if(!window.__STORY||typeof GRADES==='undefined') return;
+if(GRADES[38]) return;
+var ST=window.__STORY;
+var G5={swallowed:'삼켰어요',belly:'배 속',dark:'어두운',candle:'촛불',far:'멀리',
+ light:'빛',walked:'걸었어요',toward:'~쪽으로',table:'탁자',old:'늙은, 오래된',
+ father:'아버지',hugged:'안았어요',cried:'울었어요',both:'둘 다',asleep:'잠든',
+ quietly:'조용히',tongue:'혀',climbed:'올라갔어요',out:'밖으로',tuna:'참치',
+ back:'등',swam:'헤엄쳤어요',shore:'바닷가',moonlight:'달빛',home:'집',
+ sick:'아픈',bed:'침대',water:'물',cup:'컵',every:'모든, 날마다',
+ wheel:'물레바퀴',turned:'돌렸어요',work:'일하다',money:'돈',bought:'샀어요',
+ milk:'우유',night:'밤',fairy:'요정',touched:'어루만졌어요',light2:'빛났어요',
+ woke:'깨어났어요',real:'진짜의',hands:'손',cheeks:'볼',chair:'의자',
+ puppet:'인형',looked:'바라보았어요',thank:'고마워하다',together:'함께',street:'길'};
+for(var k in G5){ if(!ST.gl[k]) ST.gl[k]=G5[k]; }
+var P=[
+['The huge shark swallowed Pinocchio in one gulp. Everything went dark.','거대한 상어가 피노키오를 한입에 삼켰어요. 온 세상이 캄캄해졌어요.'],
+['Deep inside the belly he saw a small light far away. He walked toward it.','배 속 깊은 곳에서 멀리 작은 빛이 보였어요. 피노키오는 그쪽으로 걸어갔어요.'],
+['At a little table sat an old man with a candle. It was Geppetto! They hugged and cried.','작은 탁자에 촛불을 켠 할아버지가 앉아 있었어요. 제페토였어요! 둘은 껴안고 울었어요.'],
+['The shark slept with its mouth open. GOGONow!GCGC said Pinocchio. They climbed out over its tongue.','상어가 입을 벌린 채 잠들었어요. 「지금이에요!」 피노키오가 말했어요. 둘은 혀를 타고 밖으로 나왔어요.'],
+['A big tuna let them ride on its back. It swam to the shore in the moonlight.','큰 참치가 등에 태워 주었어요. 달빛을 받으며 바닷가까지 헤엄쳐 갔어요.'],
+['Geppetto was sick and had to stay in bed. Pinocchio brought him water every day.','제페토는 병이 나서 누워 있어야 했어요. 피노키오는 날마다 물을 떠다 드렸어요.'],
+['Every morning Pinocchio turned the water wheel at a farm. He worked hard and bought milk for his father.','아침마다 피노키오는 농장에서 물레바퀴를 돌렸어요. 열심히 일해서 아버지께 드릴 우유를 샀어요.'],
+['One night the fairy came while he slept. She touched him and the room filled with light.','어느 밤, 피노키오가 잠든 사이 요정이 찾아왔어요. 요정이 어루만지자 방 안이 빛으로 가득 찼어요.'],
+['In the morning Pinocchio woke up and looked in the mirror. He had real hands and warm cheeks.','아침에 깨어난 피노키오가 거울을 보았어요. 진짜 손과 따뜻한 볼이 있었어요.'],
+['GOGOFather! Look at me!GCGC he cried. Geppetto held him and could not stop smiling.','「아버지! 저를 보세요!」 피노키오가 외쳤어요. 제페토는 그를 안고 웃음을 멈추지 못했어요.'],
+['On a chair sat the old wooden puppet. Pinocchio looked at it for a long time and said thank you.','의자 위에는 옛 나무 인형이 앉아 있었어요. 피노키오는 한참을 바라보다가 고맙다고 말했어요.'],
+['Then they walked down the street together, hand in hand. High above, a small light smiled at them.','그러고는 둘이 손을 잡고 함께 길을 걸었어요. 저 높이에서 작은 빛 하나가 그들을 보며 웃었어요.']];
+var QO=String.fromCharCode(8220), QC=String.fromCharCode(8221);
+P.forEach(function(a){ a[0]=a[0].split('GOGO').join(QO).split('GCGC').join(QC);
+                       a[1]=a[1].split('GOGO').join(QO).split('GCGC').join(QC); });
+ST.books['st-5']={pages:P, dir:'img/pino/p5-'};
+ST.books['st-5a']={pages:P.slice(0,6), dir:'img/pino/p5-', off:0, tot:12};
+ST.books['st-5b']={pages:P.slice(6),  dir:'img/pino/p5-', off:6, tot:12};
+function W(s){ return s.split('|').map(function(x){ var a=x.split('='); return {en:a[0],ko:a[1],nopic:1}; }); }
+var NM={0:['이야기 읽기','그림을 보며 영어 이야기를 읽어요'],
+        1:['낱말 익히기','이야기에 나온 영어 낱말을 익혀요'],
+        2:['내용 확인하기','무슨 일이 왜 일어났는지 찾아요'],
+        3:['놀이 한마당','게임으로 한 번 더 다져요']};
+function mk(bid, part, o){
+  var B=ST.books[bid];
+  return { id:bid, story:bid, kq:1, cq:1, rd:1, sem:1,
+    ul:'5편'+(part==='a'?' 앞쪽':' 뒤쪽'), num:(part==='a'?1:2),
+    title:o.title, color:'#C2703A', icon:'🪆', ko:'이야기 읽기 · '+B.pages.length+'쪽',
+    eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+    pas:B.pages.map(function(p){return p[0];}), kos:B.pages.map(function(p){return p[1];}),
+    words:W(o.w), c:o.c, ox:o.ox, r2:o.r2, names:NM };
+}
+var a=mk('st-5a','a',{
+ title:'피노키오 5편 앞쪽 · 상어 배 속의 촛불',
+ w:'shark=상어|belly=배 속|candle=촛불|hugged=안았어요|asleep=잠든|tongue=혀|tuna=참치|shore=바닷가',
+ c:['상어 배 속에서 피노키오가 본 것은 무엇인가요?|멀리 보이는 작은 빛|큰 물고기|바위|나무|촛불 빛이었어요.',
+    '탁자에 앉아 있던 사람은 누구인가요?|제페토|요정|여우|마부|헤어졌던 아버지 제페토였어요.',
+    '둘은 어떻게 상어 밖으로 나왔나요?|잠든 사이 혀를 타고 나왔어요|이빨을 부쉈어요|상어가 뱉었어요|헤엄쳐 나왔어요|상어가 입을 벌리고 잘 때 빠져나왔어요.',
+    '바닷가까지 누가 태워 주었나요?|큰 참치|돌고래|상어|배|참치가 등에 태워 주었어요.',
+    '집에 돌아온 제페토는 어떤 상태였나요?|병이 나서 누워 있었어요|건강했어요|일하러 갔어요|화가 났어요|피노키오가 물을 떠다 드렸어요.'],
+ ox:['상어 배 속은 환했어요.|X|캄캄했고 멀리 촛불 하나만 보였어요.',
+     '제페토는 피노키오를 찾으러 바다에 나갔다가 삼켜졌어요.|O|아들을 찾다가 상어에게 삼켜졌어요.',
+     '둘은 상어와 싸워서 이겼어요.|X|잠든 틈을 타 조용히 빠져나왔어요.',
+     '피노키오는 아버지를 날마다 돌봤어요.|O|물을 떠다 드리며 보살폈어요.'],
+ r2:['캄캄한 배 속에서 피노키오가 빛을 향해 간 것은 어떤 마음일까요?|무서워도 가 보려는 마음|빛이 예뻐서|할 일이 없어서|배가 고파서|무서움보다 궁금함과 희망이 컸어요.',
+     '제페토를 다시 만났을 때 피노키오의 마음은 어땠을까요?|미안하고 기뻤을 거예요|기쁘기만 했을 거예요|아무렇지 않았을 거예요|무서웠을 거예요|말썽부린 일이 함께 떠올랐을 거예요.',
+     '이번에는 피노키오가 아버지를 구했어요. 무엇이 달라진 걸까요?|남을 먼저 생각하게 되었어요|힘이 세졌어요|키가 컸어요|운이 좋았어요|받기만 하던 아이가 주는 사람이 되었어요.']});
+var b=mk('st-5b','b',{
+ title:'피노키오 5편 뒤쪽 · 진짜 아이가 되던 날',
+ w:'sick=아픈|wheel=물레바퀴|work=일하다|bought=샀어요|touched=어루만졌어요|real=진짜의|cheeks=볼|together=함께',
+ c:['피노키오는 아침마다 무엇을 했나요?|농장에서 물레바퀴를 돌렸어요|학교에 갔어요|놀러 다녔어요|잠을 잤어요|일해서 아버지께 드릴 우유를 샀어요.',
+    '밤에 누가 찾아왔나요?|요정|제페토|램프위크|여우|잠든 사이 요정이 어루만져 주었어요.',
+    '아침에 거울에서 본 것은 무엇인가요?|진짜 손과 따뜻한 볼|당나귀 귀|긴 코|나무 팔|사람 아이가 되어 있었어요.',
+    '의자 위에 있던 것은 무엇인가요?|옛 나무 인형|촛불|우유|책|예전의 자기 모습이었어요.',
+    '마지막에 둘은 무엇을 했나요?|손잡고 함께 길을 걸었어요|바다로 갔어요|서커스에 갔어요|잠을 잤어요|아버지와 나란히 걸었어요.'],
+ ox:['피노키오는 일해서 아버지를 도왔어요.|O|물레바퀴를 돌려 번 돈으로 우유를 샀어요.',
+     '요정은 피노키오가 깨어 있을 때 찾아왔어요.|X|잠든 사이에 왔어요.',
+     '피노키오는 옛 나무 인형을 버렸어요.|X|한참 바라보며 고맙다고 했어요.',
+     '피노키오는 사람 아이가 되었어요.|O|진짜 손과 따뜻한 볼을 갖게 되었어요.'],
+ r2:['요정은 왜 이때 피노키오를 사람으로 만들어 주었을까요?|스스로 아버지를 돌봤기 때문에|오래 기다려서|운이 좋아서|부탁해서|말이 아니라 날마다 한 일이 증거가 되었어요.',
+     '옛 나무 인형에게 고맙다고 한 까닭은 무엇일까요?|그 모습으로 보낸 날들도 자기였기 때문에|인형이 예뻐서|아버지가 시켜서|인형이 말을 해서|실수한 날들까지 지금의 자기를 만들었어요.',
+     '진짜 아이가 된다는 것은 무엇일까요?|남을 생각하고 할 일을 하는 것|몸이 바뀌는 것|키가 크는 것|거짓말을 안 하는 것만|몸보다 마음이 먼저 자랐어요.']});
+GRADES[38]={ units:[a,b], color:'#C2703A', icon:'🪆', books:[], subj:'story',
+ label:'5편', short:'피노키오', sems:[[1,'']],
+ cnt:'피노키오 5편 · 앞쪽과 뒤쪽으로 나눠 읽어요', pick:'편' };
+})();
+</script>
+<!-- ===== 영어 동화 3·4·5편 끝 ===== -->
 </body>
 
 
