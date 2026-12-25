@@ -25877,7 +25877,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-25 (59)';
+const APPBUILD = '2026-12-25 (60)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -31381,6 +31381,95 @@ function draw(){
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){ setTimeout(draw,600); });
 else setTimeout(draw,600);
+})();
+</script>
+<!-- STSPLIT2-2026-12-25 -->
+<script>
+(function(){
+window.__ST5DBG=["enter"];
+if(!window.__STORY||typeof GRADES==="undefined"){ window.__ST5DBG.push("no story/grades"); return; }
+if(window.__ST5PG){ window.__ST5DBG.push("dup"); return; } window.__ST5PG=1;
+try{
+var ST=window.__STORY;
+var SIDE=['\uc55e\ucabd','\uac00\uc6b4\ub370','\ub4a4\ucabd'], SUF=['a','b','c'];
+function take(A,B,key,spec){
+  var out=[]; spec.split(',').forEach(function(t){
+    t=t.trim(); if(!t) return;
+    var src=(t.charAt(0)==='f')?A:B, n=+t.slice(1);
+    var arr=src[key]||[]; if(arr[n]!==undefined) out.push(arr[n]);
+  }); return out;
+}
+function split3(g, base, label, titles, pick){
+  var G=GRADES[g]; if(!G||!G.units) return 'no-grade';
+  var B0=ST.books[base]; if(!B0||B0.pages.length!==12) return 'no-book';
+  var ix=-1;
+  for(var i=0;i<G.units.length;i++){ if(G.units[i] && G.units[i].story===base+'a'){ ix=i; break; } }
+  if(ix<0) return 'no-unit';
+  var A=G.units[ix], B=G.units[ix+1];
+  if(!B || B.story!==base+'b') return 'odd-pair';
+  var allw=(A.words||[]).concat(B.words||[]);
+  var wcut=[[0,5],[5,11],[11,allw.length]];
+  var us=[];
+  for(var k=0;k<3;k++){
+    var bid=base+SUF[k];
+    ST.books[bid]={pages:B0.pages.slice(k*4,k*4+4), dir:B0.dir, off:k*4, tot:12};
+    var bb=ST.books[bid], p=pick[k];
+    us.push({ id:bid, story:bid, kq:1, cq:1, rd:1, sem:A.sem,
+      ul:label+' '+SIDE[k], num:k+1, title:titles[k], color:A.color, icon:A.icon,
+      ko:'\uc774\uc57c\uae30 \uc77d\uae30 \u00b7 4\ucabd',
+      eri:'', note:'', tip2:'', tip3:'', books:[], expr:[], mc:[], order:[], gl:[], seqs:[], ap:[], ap2:[],
+      pas:bb.pages.map(function(x){return x[0];}), kos:bb.pages.map(function(x){return x[1];}),
+      words:allw.slice(wcut[k][0],wcut[k][1]),
+      c:take(A,B,'c',p.c), ox:take(A,B,'ox',p.ox), r2:take(A,B,'r2',p.r2),
+      names:A.names });
+  }
+  G.units.splice(ix, 2, us[0], us[1], us[2]);
+  return 'ok';
+}
+var S=split3, done=[];
+
+done.push('p3:'+S(36,'st-3','3\ud3b8',
+ ['\ud53c\ub178\ud0a4\uc624 3\ud3b8 \u2460 \u00b7 \uc5ec\uc6b0\uc640 \uace0\uc591\uc774',
+  '\ud53c\ub178\ud0a4\uc624 3\ud3b8 \u2461 \u00b7 \uc0ac\ub77c\uc9c4 \uae08\ud654',
+  '\ud53c\ub178\ud0a4\uc624 3\ud3b8 \u2462 \u00b7 \uac1c\uc9d1\uc744 \uc9c0\ud0a8 \ubc24'],
+ [{c:'f0,f1,f2,f3',ox:'f0,f1,f3',r2:'f0,f1'},
+  {c:'f4,b0,b1',ox:'f2,b0',r2:'f2,b1'},
+  {c:'b2,b3,b4',ox:'b1,b2,b3',r2:'b0,b2'}]));
+
+done.push('p4:'+S(37,'st-4','4\ud3b8',
+ ['\ud53c\ub178\ud0a4\uc624 4\ud3b8 \u2460 \u00b7 \ud559\uad50 \uc5c6\ub294 \ub098\ub77c',
+  '\ud53c\ub178\ud0a4\uc624 4\ud3b8 \u2461 \u00b7 \ub2f9\ub098\uadc0\uac00 \ub41c \uc544\uc774',
+  '\ud53c\ub178\ud0a4\uc624 4\ud3b8 \u2462 \u00b7 \ubb3c\uc18d\uc5d0\uc11c \ub418\ucc3e\uc740 \ubab8'],
+ [{c:'f0,f1,f2,f3',ox:'f0,f1',r2:'f2,f0'},
+  {c:'f4,b0,b1',ox:'f2,f3,b0',r2:'f1,b0'},
+  {c:'b2,b3,b4',ox:'b1,b2,b3',r2:'b1,b2'}]));
+
+done.push('p5:'+S(38,'st-5','5\ud3b8',
+ ['\ud53c\ub178\ud0a4\uc624 5\ud3b8 \u2460 \u00b7 \uc0c1\uc5b4 \ubc30 \uc18d\uc758 \ucd1b\ubd88',
+  '\ud53c\ub178\ud0a4\uc624 5\ud3b8 \u2461 \u00b7 \uc544\ubc84\uc9c0\ub97c \ub3cc\ubcf4\ub2e4',
+  '\ud53c\ub178\ud0a4\uc624 5\ud3b8 \u2462 \u00b7 \uc9c4\uc9dc \uc544\uc774\uac00 \ub418\ub358 \ub0a0'],
+ [{c:'f0,f1,f2',ox:'f0,f1,f2',r2:'f0,f1'},
+  {c:'f3,f4,b0,b1',ox:'f3,b0,b1',r2:'f2,b0'},
+  {c:'b2,b3,b4',ox:'b2,b3',r2:'b1,b2'}]));
+
+done.push('oz1:'+S(39,'st-oz1','1\ud3b8',
+ ['\uc624\uc988 1\ud3b8 \u2460 \u00b7 \ud68c\uc624\ub9ac\ub97c \ud0c0\uace0',
+  '\uc624\uc988 1\ud3b8 \u2461 \u00b7 \ud5c8\uc218\uc544\ube44\ub97c \ub9cc\ub098\ub2e4',
+  '\uc624\uc988 1\ud3b8 \u2462 \u00b7 \ub124 \uce5c\uad6c\uac00 \ubaa8\uc774\ub2e4'],
+ [{c:'f0,f1,f2,f3',ox:'f0,f1,f2',r2:'f0,f2'},
+  {c:'f4,b0,b1,b2',ox:'f3,b1',r2:'f1,b0'},
+  {c:'b3,b4',ox:'b0,b2,b3',r2:'b1,b2'}]));
+
+done.push('oz2:'+S(39,'st-oz2','2\ud3b8',
+ ['\uc624\uc988 2\ud3b8 \u2460 \u00b7 \uac15\uc744 \uac74\ub108\uc11c',
+  '\uc624\uc988 2\ud3b8 \u2461 \u00b7 \uc7a0\ub4dc\ub294 \uaf43\ubc2d',
+  '\uc624\uc988 2\ud3b8 \u2462 \u00b7 \uc5d0\uba54\ub784\ub4dc \uc2dc\ud2f0'],
+ [{c:'f0,f1,f2,f3',ox:'f0,f1',r2:'f2,f1'},
+  {c:'f4,b0,b1',ox:'f2,f3',r2:'f0,b1'},
+  {c:'b2,b3,b4',ox:'b0,b1,b2,b3',r2:'b0,b2'}]));
+
+window.__ST5LOG=done;
+}catch(e){ window.__ST5DBG.push("ERR "+e.message+" @ "+(e.stack||"").split("\n").slice(0,3).join(" | ")); }
 })();
 </script>
 </body>
