@@ -3410,7 +3410,7 @@ function korQuiz(u,l){
   }); return AP; };
   const AP=POOL2(u.ap), AP2=u.ap2?POOL2(u.ap2):[], ap=n=>pick(AP,n).map(f=>f()), ap2=n=>{ const a=pick(AP2,n).map(f=>f()); return a.length<n?a.concat(pick(u.ox,Math.min(u.ox.length,n-a.length)).map(OXQ)):a; };
   /* 뜻을 보고 낱말 쓰기(과학, 사회)와 받아쓰기 문장 만들기(국어) */
-  const TERM=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div><div class="meter">초성: '+CHO(w.en)+'</div>',nopic:1,say:w.en},ex:w.en+' : '+w.ko});
+  const TERM=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div>'+(/[가-힣]/.test(w.en)?'<div class="meter">초성: '+CHO(w.en)+'</div>':''),nopic:1,say:w.en},ex:w.en+' : '+w.ko});
   const SENT=t=>({t:'o',inst:'낱말을 순서대로 눌러 문장을 만드세요.',s:t,ex:t});
   const EX=n=>u.dic?pick(u.dic.filter(t=>t.split(' ').length>=3),n).map(SENT):pick(u.words,n).map(TERM);
   if(u.hist&&l<2) return histQuiz(u,l);
@@ -5237,7 +5237,7 @@ function readQuiz(u,l){
   const W=u.words, other=(w,f)=>shuffle(W.filter(x=>x!==w)).slice(0,3).map(f);
   const WM=w=>({t:'c',inst:'뜻에 알맞은 낱말을 고르세요.',stim:MTX(w.ko),ch:shuffle([w.en,...other(w,x=>x.en)]).map(o=>({h:'<span class="mth">'+o+'</span>',ok:o===w.en})),ex:w.en+' : '+w.ko});
   const WK=w=>({t:'c',inst:'낱말의 뜻을 고르세요.',stim:MLN(w.en),ch:shuffle([w.ko,...other(w,x=>x.ko)]).map(o=>({h:'<span class="mth kch">'+o+'</span>',ok:o===w.ko})),ex:w.en+' : '+w.ko});
-  const TY=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div><div class="meter">초성: '+CHO(w.en)+'</div>',nopic:1,say:w.en},ex:w.en+' : '+w.ko});
+  const TY=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div>'+(/[가-힣]/.test(w.en)?'<div class="meter">초성: '+CHO(w.en)+'</div>':''),nopic:1,say:w.en},ex:w.en+' : '+w.ko});
   const SQ=s=>({t:'o',sep:'|',inst:'글에서 일이 일어난 차례대로 눌러 보세요.',s,ex:s.split('|').map((x,n)=>(n+1)+'. '+x).join(' → ')});
   if(l===0) return shuffle(pick(u.c,5).map(MCQ).concat(pick(u.ox,3).map(OXQ)));
   if(l===1){ const ws=shuffle(W); return shuffle(ws.slice(0,3).map(WM).concat(ws.slice(3,5).map(WK))).concat(pick(W,2).map(TY)); }
@@ -15443,7 +15443,7 @@ window.__wordMenu=function(){ show('<button class="back" data-go="bg">← 보드
       return fixW(shuffle(qs)); }; }
   /* 2) 국어·과학·사회 */
   if(typeof korQuiz==='function'){ const _kq=korQuiz;
-    const TERM=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div>'+(typeof CHO==='function'?'<div class="meter">초성: '+CHO(w.en)+'</div>':''),nopic:1,say:w.en},ex:w.en+' : '+w.ko});
+    const TERM=w=>({t:'w',exact:1,loose:1,nosay:1,inst:'뜻에 알맞은 낱말을 직접 써 보세요.',w:{en:w.en,ko:'<div class="mtxt">'+w.ko+'</div>'+(typeof CHO==='function'&&/[가-힣]/.test(w.en)?'<div class="meter">초성: '+CHO(w.en)+'</div>':''),nopic:1,say:w.en},ex:w.en+' : '+w.ko});
     korQuiz=function(u,l){ const qs=_kq(u,l); if(!u||!u.kq||u.rd||u.hist||!(l===0||l===1||l===2)||(l===2&&u.dic)) return qs;
       const asked=new Set(qs.filter(q=>q.w).map(q=>q.w.en)), ws=shuffle((u.words||[]).filter(w=>w&&w.en&&w.ko&&!asked.has(w.en)&&w.en.length<=12));
       while(qs.length<10&&ws.length) qs.push(TERM(ws.pop()));
@@ -25924,7 +25924,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-26 (68)';
+const APPBUILD = '2026-12-26 (69)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -30336,6 +30336,60 @@ try{
 })();
 </script>
 <!-- ===== MISSBASE 끝 ===== -->
+<!-- ===== MISSSEEN 2026-12-26 시작: 폰이 기준을 받기 전 차시는 밀린 것으로 세지 않아요 ===== -->
+<script>
+/* ===== 밀린 차시 바로잡기 2 (2026-12-26) =====
+   PCFIX 기준일은 코드에 적힌 날(예: 12-19)이지만, 폰이 새 파일을 받는 건 그보다 늦어요.
+   그 사이 날짜만큼 진도가 저절로 밀려서, 아이에게 한 번도 나온 적 없는 차시가
+   「밀린 차시」로 잡혔어요 (과학·사회 4학년 심화 6개씩).
+   이제 기기가 그 기준을 '처음 본 날'을 적어 두고, 그날 이후만 밀린 것으로 세요.
+   오늘 차시 계산은 건드리지 않아요. 끄기 ?ms=0 */
+(function(){
+  if (window.__mseen) return;
+  try {
+    if (typeof PCPICK !== 'function' || typeof PCFIX === 'undefined' || !PCFIX || !PCFIX.p) return;
+    if (typeof PCWD !== 'function' || typeof PDAY !== 'function' || typeof dkey !== 'function') return;
+    if (/ms=0/.test(location.search)) return;
+  } catch(e){ return; }
+
+  var _pp = PCPICK;
+  PCPICK = function(k, g0, SL, NO4){
+    var P = _pp.apply(this, arguments);
+    try {
+      if (P && P.miss && P.miss.length){
+        var v = PCFIX.p[k];
+        if (v && +v[0] === +P.g){
+          STATE.mseen = STATE.mseen || {};
+          var sig = v[0] + '|' + v[1] + '|' + v[2];
+          var rec = STATE.mseen[k];
+          if (!rec || rec.s !== sig){ rec = { s: sig, d: dkey(new Date()) }; STATE.mseen[k] = rec; try{ persist(); }catch(e){} }
+          var sl = SL || PCSL(k), no4 = (NO4 === undefined) ? PCNO4(k) : NO4;
+          var flat = PCFLAT(+P.g, sl, no4);
+          var base = -1;
+          for (var i = 0; i < flat.length; i++){ if (flat[i].u.id === v[1] && String(flat[i].l) === String(v[2])){ base = i; break; } }
+          if (base >= 0){
+            var gap = 0;
+            try { gap = PCWD(PDAY(PCFIX.d), PDAY(rec.d), k) || 0; } catch(e){ gap = 0; }
+            if (gap > 0){
+              var skip = base + gap;
+              P.miss = P.miss.filter(function(c){
+                for (var x = 0; x < flat.length; x++){
+                  if (flat[x].u.id === c.u.id && String(flat[x].l) === String(c.l)) return x >= skip;
+                }
+                return true;
+              });
+            }
+          }
+        }
+      }
+    } catch(e){}
+    return P;
+  };
+  window.__mseen = 1;
+})();
+</script>
+<!-- ===== MISSSEEN 끝 ===== -->
+
 <!-- ===== ALERTBOX 2026-12-25 시작: 처음 화면 띠를 하나로 모아요 ===== -->
 <script>
 /* ===== 오늘의 알림 (2026-12-25) =====
