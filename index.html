@@ -14290,8 +14290,13 @@ const BGREST=window.__bgRest=['mosaic','sky','hun'];   /* 2026-11-15: 훈민 큐
 { const _ri=routeInner; routeInner=function(v,a,b){ TOK++; closeSheet();
     if((v==='bg'&&a&&BGREST.indexOf(a)>=0)||(v==='ck'&&BGREST.indexOf('ck')>=0)){ return hub(); }
     if(v==='bg'){ VIEW='bg'; if(canSpeak) try{ speechSynthesis.cancel(); }catch(e){} if(!isOpen()||!a) return hub();
-      { const bk=BGKEY[a]; if(bk&&bgDone().indexOf(bk)>=0){ try{ toast&&toast(BGNM[bk]+'은 오늘 이미 했어요. 내일 또 만나요!'); }catch(e){} return hub(); } if(bk) bgMark(bk); }
-      if(a==='ant'||a==='sky'||a==='hun'||a==='lab'||a==='word'||a==='wordagain'||a==='think'||a==='mj'){ bgFrame(a==='wordagain'?'word':a,()=>route('bg')); return; } return a==='mosaic'?mzStart():a==='word'?(window.__wordBG&&window.__wordBG()):a==='wordagain'?(window.__wordAgain&&window.__wordAgain()):csStart(); } return _ri.apply(this,arguments); }; }
+      { const bk=BGKEY[a]; if(bk&&bgDone().indexOf(bk)>=0){ try{ toast&&toast(BGNM[bk]+'은 오늘 이미 했어요. 내일 또 만나요!'); }catch(e){} return hub(); } /* BGKEEP 2026-12-26: 게임 하나를 했다고 방이 잠기지 않아요 */
+      try{ if(STATE.bgOpen!==TK()){ STATE.bgOpen=TK(); SAVE(); } }catch(e){}
+      window.__bgk = bk || null; }
+      if(a==='ant'||a==='sky'||a==='hun'||a==='lab'||a==='word'||a==='wordagain'||a==='think'||a==='mj'){ bgFrame(a==='wordagain'?'word':a,()=>route('bg'));
+        try{ if(window.__bgk && document.getElementById('bg-modal')) bgMark(window.__bgk); }catch(e){}
+        return; } try{ if(window.__bgk) bgMark(window.__bgk); }catch(e){}
+      return a==='mosaic'?mzStart():a==='word'?(window.__wordBG&&window.__wordBG()):a==='wordagain'?(window.__wordAgain&&window.__wordAgain()):csStart(); } return _ri.apply(this,arguments); }; }
 window.addEventListener('popstate',()=>{ TOK++; closeSheet(); });
 const scoreBar=(a,b,turn,label)=>'<div class="bgsc"><div class="bgpl me'+(turn===0?' on':'')+'">🐰<span><small>'+NM()+'</small><br><b>'+a+'</b>점</span></div><span style="font-weight:900;color:#999;font-size:.8rem;text-align:center">'+(label||'VS')+'</span><div class="bgpl ow'+(turn===1?' on':'')+'"><span style="text-align:right"><small>부엉이</small><br><b>'+b+'</b>점</span>🦉</div></div>';
 function endSheet(key,a,b,detail,again){ const W=REC()[key]; W[a>b?0:a<b?1:2]++; SAVE(); SFX(a>b?'done':'no');
@@ -25924,7 +25929,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-26 (69)';
+const APPBUILD = '2026-12-26 (70)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
