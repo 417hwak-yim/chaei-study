@@ -2863,7 +2863,7 @@ const MG={
    ()=>{ const a=rnd(12,48), b=rnd(2,7)*10, s=a*b; return MQ('계산해 보세요.',MLN(a+' × '+b),s,[s/10,s+b,s-b,s+100],a+' × '+b+' = '+s+'. '+a+' × '+(b/10)+'을 구하고 0을 한 개 붙여요.'); }],
   [()=>{ const a=rnd(3,9), b=rnd(12,89), s=a*b; return MQ('계산해 보세요.',MLN(a+' × '+b),s,[s+10,s-10,s+a,s-a,a*(b%10)+a*Math.floor(b/10)],a+' × '+b+' = '+s+'. '+a+' × '+(b%10)+'과 '+a+' × '+(b-b%10)+'을 더해요.'); },
    ()=>{ const a=rnd(12,49), b=rnd(11,39), s=a*b; return MQ('계산해 보세요.',MLN(a+' × '+b),s,[s+10,s-10,s+100,s-100,a*(b%10)+a*Math.floor(b/10)],a+' × '+b+' = '+s+'. '+a+' × '+(b%10)+' = '+a*(b%10)+', '+a+' × '+(b-b%10)+' = '+a*(b-b%10)+'을 더해요.'); },
-   ()=>{ const a=rnd(12,49), b=rnd(11,39), t=b-b%10; return MQ(a+' × '+b+'를 계산할 때 빈칸에 알맞은 수를 고르세요.',MLN(a+' × '+b+' = '+a+' × '+(b%10)+' + '+a+' × □'),t,[b%10,b,Math.floor(b/10),t+10],b+'은 '+t+'과 '+(b%10)+'으로 나눌 수 있어요.'); }],
+   ()=>{ const a=rnd(12,49); let b=rnd(11,39); if(b%10===0) b+=rnd(1,9); const t=b-b%10; return MQ(a+' × '+b+'를 계산할 때 빈칸에 알맞은 수를 고르세요.',MLN(a+' × '+b+' = '+a+' × '+(b%10)+' + '+a+' × □'),t,[b%10,b,Math.floor(b/10),t+10],b+'은 '+t+'과 '+(b%10)+'으로 나눌 수 있어요.'); }],
   [()=>{ const a=rnd(112,348), b=rnd(2,6), s=a*b, T=one([['사탕이 한 봉지에 ','개씩 들어 있습니다. ','봉지에 들어 있는 사탕은 모두 몇 개일까요?','개'],['색종이가 한 묶음에 ','장씩 있습니다. ','묶음에는 색종이가 모두 몇 장 있을까요?','장'],['기차 한 대에 ','명이 탈 수 있습니다. ','대에는 모두 몇 명이 탈 수 있을까요?','명']]); return MQ('문제를 읽고 답을 고르세요.',MTX(T[0]+a+T[1]+b+T[2]),s,[s+10,s-10,a+b,s+100,a*(b-1)],'식: '+a+' × '+b+' = '+s,T[3]); },
    ()=>{ const a=rnd(12,36), b=rnd(11,28), s=a*b, T=one([['영화관에 의자가 한 줄에 ','개씩 ','줄 있습니다. 의자는 모두 몇 개일까요?','개'],['연필이 한 상자에 ','자루씩 들어 있습니다. ','상자에는 연필이 모두 몇 자루 있을까요?','자루'],['하루에 줄넘기를 ','번씩 했습니다. ','일 동안 줄넘기를 모두 몇 번 했을까요?','번']]); return MQ('문제를 읽고 답을 고르세요.',MTX(T[0]+a+T[1]+b+T[2]),s,[s+10,s-10,a+b,s+100,s-a],'식: '+a+' × '+b+' = '+s,T[3]); },
    ()=>{ const a=rnd(4,9), b=rnd(13,45), s=a*b; return MQ('문제를 읽고 답을 고르세요.',MTX('한 상자에 비누가 '+a+'개씩 들어 있습니다. '+b+'상자에 들어 있는 비누는 모두 몇 개일까요?'),s,[s+10,s-10,a+b,s+a],'식: '+a+' × '+b+' = '+s,'개'); }]],
@@ -14002,17 +14002,28 @@ try{ const o=JSON.parse(sessionStorage.getItem('e3-view')||'null'); if(o&&o.v===
 <script>
 /* 숫자 뒤 조사 바로잡기: 숫자를 읽는 소리(4=사, 3=삼, 10=십)의 받침을 보고 조사를 골라요 */
 (function(){
-  const RD=s=>{ s=String(s); const d=+s.slice(-1); if(d) return '영일이삼사오육칠팔구'[d]; if(/^0+$/.test(s)) return '영'; const z=s.match(/0+$/)[0].length; return z===1?'십':z===2?'백':z===3?'천':'만'; };
+  const D9='영일이삼사오육칠팔구';
+  const RD=s=>{ s=String(s).replace(/,/g,''); const d=+s.slice(-1); if(s.indexOf('.')>=0) return D9[d]; if(d) return D9[d]; if(/^0+$/.test(s)) return '영'; const z=s.match(/0+$/)[0].length; return z===1?'십':z===2?'백':z===3?'천':'만'; };
   const PAIR={이:['이','가'],가:['이','가'],을:['을','를'],를:['을','를'],은:['은','는'],는:['은','는'],과:['과','와'],와:['과','와'],이에요:['이에요','예요'],예요:['이에요','예요'],이니까:['이니까','니까'],니까:['이니까','니까']};
   /* '은(는)', '(으)로', '(이)라고'처럼 둘 다 적어 둔 조사는 앞 글자 받침을 보고 하나로 골라요 */
   const BAT=(pre)=>{ const m=pre.match(/([가-힣]|[\d,]*\d)$/); if(!m) return -1; let c=m[1]; if(/\d/.test(c)) c=RD(c.replace(/,/g,'')); return (c.charCodeAt(0)-0xAC00)%28; };
   const PP={'은(는)':['은','는'],'는(은)':['은','는'],'이(가)':['이','가'],'가(이)':['이','가'],'을(를)':['을','를'],'를(을)':['을','를'],'과(와)':['과','와'],'와(과)':['과','와']};
   const fixP=t=>t.replace(/([가-힣]|[\d,]*\d)([’”'"」』》)]*(?:<\/[a-z]+>)*)(은\(는\)|는\(은\)|이\(가\)|가\(이\)|을\(를\)|를\(을\)|과\(와\)|와\(과\)|\(으\)로|\(이\)(?=라|나|며|랑|야|든|에요|었|다))/g,(m,c,q,p)=>{ const j=BAT(c); if(j<0) return m;
       if(p==='(으)로') return c+q+(j>0&&j!==8?'으로':'로'); if(p==='(이)') return c+q+(j>0?'이':''); const pr=PP[p]; return c+q+(j>0?pr[0]:pr[1]); });
+  /* 숫자·소수·분수 뒤 조사: 사이에 빈칸이나 분수 꾸밈이 끼어도 알아봐요 (분수는 분자를 마지막에 읽어요) */
+  const JOS='이에요|예요|이니까|니까|으로|이|가|을|를|은|는|과|와|로';
+  const PK=(snd,p)=>{ const j=(snd.charCodeAt(0)-0xAC00)%28, has=j>0; if(p==='으로'||p==='로') return (has&&j!==8)?'으로':'로'; const pr=PAIR[p]; return pr?(has?pr[0]:pr[1]):p; };
+  const RXF=new RegExp('(<span class="fr"><i>(\\d+)<\\/i><i>\\d+<\\/i><\\/span>) ?('+JOS+')(?=[\\s.,!?)<]|$)','g');
+  const RXP=new RegExp('(\\d+)(\\/\\d+) ?('+JOS+')(?=[\\s.,!?)<]|$)','g');
+  let RXN; try{ RXN=new RegExp('(?<![\\d,.\\/])([\\d,]*\\d(?:\\.\\d+)?) ?('+JOS+')(?=[\\s.,!?)<]|$)','g'); }catch(e){ RXN=new RegExp('([\\d,]*\\d(?:\\.\\d+)?) ?('+JOS+')(?=[\\s.,!?)<]|$)','g'); }
+  /* 숫자와 조사 사이에 잘못 들어간 빈칸 (3 의 → 3의) */
+  const RXG=/(\d) (의|에서|에|도|만|보다|부터|까지|처럼|마다)(?=[\s.,!?)<]|$)/g;
   const fix=t=>{ if(typeof t!=='string') return t; if(t.indexOf('(')>=0) t=fixP(t); if(!/\d/.test(t)) return t;
-    return t.replace(/([\d,]*\d)(이에요|예요|이니까|니까|으로|이|가|을|를|은|는|과|와|로)(?=[\s.,!?)<]|$)/g,(m,n,p)=>{ const k=RD(n.replace(/,/g,'')).charCodeAt(0)-0xAC00, j=k%28, has=j>0;
-      if(p==='으로'||p==='로') return n+(has&&j!==8?'으로':'로'); const pr=PAIR[p]; return pr?n+(has?pr[0]:pr[1]):m; }); };
-  const fq=q=>{ if(!q||typeof q!=='object') return q; ['inst','stim','ex','q','after','hint','sayAns'].forEach(k=>{ if(typeof q[k]==='string') q[k]=fix(q[k]); }); if(Array.isArray(q.ch)) q.ch.forEach(c=>{ if(c&&typeof c.h==='string') c.h=fix(c.h); }); return q; };
+    t=t.replace(RXG,'$1$2');
+    t=t.replace(RXF,(m,sp,nu,p)=>sp+PK(RD(nu),p));
+    t=t.replace(RXP,(m,nu,de,p)=>nu+de+PK(RD(nu),p));
+    return t.replace(RXN,(m,n,p)=>n+PK(RD(n),p)); };
+  const fq=q=>{ if(!q||typeof q!=='object') return q; ['inst','stim','ex','q','after','hint','sayAns'].forEach(k=>{ if(typeof q[k]==='string') q[k]=fix(q[k]); }); if(Array.isArray(q.ch)) q.ch.forEach(c=>{ if(c&&typeof c.h==='string') c.h=fix(c.h); }); if(q.w&&typeof q.w==='object'){ ['ko','say'].forEach(k=>{ if(typeof q.w[k]==='string') q.w[k]=fix(q.w[k]); }); } return q; };
   window.__fixJosa=fix;
   if(typeof buildQuiz==='function'){ const _b=buildQuiz; buildQuiz=function(){ const r=_b.apply(this,arguments); try{ (r||[]).forEach(fq); }catch(e){} return r; }; }
 })();
@@ -25931,7 +25942,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-26 (74)';
+const APPBUILD = '2026-12-26 (75)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -28192,7 +28203,7 @@ tick();
     function(){ var a=rnd(400,980)/100, b=rnd(105,390)/100, s=Math.round((a-b)*100)/100;
       return SQ('계산해 보세요.',MLN(DS(a)+' − '+DS(b)),DS(s),[DS(Math.round((a+b)*100)/100),DS(Math.round((s+0.1)*100)/100),DS(Math.round((s-0.1)*100)/100),DS(Math.round((s+1)*100)/100)],'소수점끼리 줄을 맞추고, 모자라면 윗자리에서 받아내림해요.'); },
     function(){ var a=rnd(12,78)/10, b=rnd(105,480)/100, s=Math.round((a+b)*100)/100;
-      return SQ('계산해 보세요.',MLN(DS(a)+' + '+DS(b)),DS(s),[DS(Math.round((s+1)*100)/100),DS(Math.round((s-1)*100)/100),DS(Math.round((s+0.1)*100)/100),DS(Math.round((s-0.1)*100)/100)],'자리 수가 달라도 소수점을 맞추어 쓰면 돼요. '+DS(a)+' = '+DS(a)+'0 이에요.'); },
+      return SQ('계산해 보세요.',MLN(DS(a)+' + '+DS(b)),DS(s),[DS(Math.round((s+1)*100)/100),DS(Math.round((s-1)*100)/100),DS(Math.round((s+0.1)*100)/100),DS(Math.round((s-0.1)*100)/100)],'자리 수가 달라도 소수점을 맞추어 쓰면 돼요. '+DS(a)+' = '+(DS(a).indexOf('.')<0?DS(a)+'.00':DS(a)+'0')+'이에요.'); },
     function(){ var a=rnd(150,700)/100, s=rnd(750,980)/100, b=Math.round((s-a)*100)/100;
       return SQ('□ 안에 알맞은 수를 고르세요.',MLN(DS(a)+' + □ = '+DS(s)),DS(b),[DS(Math.round((s+a)*100)/100),DS(Math.round((b+0.1)*100)/100),DS(a),DS(Math.round((b-0.1)*100)/100)],DS(s)+' − '+DS(a)+' = '+DS(b)); }],
    [function(){ var a=rnd(120,480)/100, b=rnd(120,480)/100, s=Math.round((a+b)*100)/100;
