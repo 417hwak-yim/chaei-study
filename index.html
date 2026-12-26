@@ -25929,7 +25929,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD = '2026-12-26 (71)';
+const APPBUILD = '2026-12-26 (72)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -32407,6 +32407,10 @@ try{
 .nwlist .nwgrp > summary .nwn{font-weight:900; color:#3D7BF2}
 .nwlist .nwgrp > summary .nwd{font-weight:600; font-size:.82rem; color:#2E8B57; opacity:.9}
 .nwlist .nwgrp > div{padding:0 9px 9px}
+/* 고르기 화면: 미리보기와 안내문을 걷어요 (2026-12-26) */
+#app .p3p .p3s, #app .p3p .p3lead, #app .p3p .p3tip{display:none!important}
+#app .p3p h2{margin-bottom:12px}
+#app .p3card{padding-top:12px; padding-bottom:12px}
 /* ③ 고르기 카드에 걸리는 시간 */
 .p3card .p3min{font-weight:700; opacity:.8}
 </style>
@@ -32438,6 +32442,8 @@ try{
         for (var i=0;i<L.length;i++) if (L[i].id===id){ N=L[i]; break; }
         if (!N) return;
         var k = b.querySelector('.p3k'); if (!k) return;
+        try{ var hh=document.querySelector('.p3p h2');
+          if (hh && !hh.dataset.nwh){ hh.dataset.nwh=1; hh.textContent='\uD83D\uDCF0 \uC624\uB298 \uC77D\uC744 \uAE00 \uACE0\uB974\uAE30'; } }catch(e){}
         var m = mins(N); if (!m) return;
         b.dataset.nwm = 1;
         k.insertAdjacentHTML('beforeend', ' \u00b7 <span class="p3min">' + m + '\ubd84\ucabc</span>');
