@@ -5387,9 +5387,9 @@ GRADES[14]={units:EGR3, color:'#E0457B', icon:'🌳', books:[], subj:'gram', lab
 /* 15는 국어 3학년 2학기예요 */
 GRADES[15]={units:KOR32, color:'#D9534F', icon:'📗', books:[], subj:'kor', label:'', short:'3-2', sems:[[1,'']], cnt:'8단원', pick:'학기'};
 /* 16은 과학 3학년 2학기예요 */
-GRADES[16]={units:SCI32, color:'#1F9BB5', icon:'🔬', books:['이상원','정용재'], subj:'sci', label:'', short:'3-2', sems:[[1,'']], cnt:'4단원', pick:'학기'};
+GRADES[16]={units:SCI32, color:'#167E93', icon:'🔬', books:['이상원','정용재'], subj:'sci', label:'', short:'3-2', sems:[[1,'']], cnt:'4단원', pick:'학기'};
 /* 17은 사회 3학년 2학기예요 */
-GRADES[17]={units:SOC32, color:'#F08A24', icon:'🌏', books:['김정인','박기범'], subj:'soc', label:'', short:'3-2', sems:[[1,'']], cnt:'4주제', pick:'학기'};
+GRADES[17]={units:SOC32, color:'#B85C0A', icon:'🌏', books:['김정인','박기범'], subj:'soc', label:'', short:'3-2', sems:[[1,'']], cnt:'4주제', pick:'학기'};
 /* 18은 한국사예요 */
 GRADES[18]={units:HIST, color:'#7B8B2E', icon:'🏯', books:[], subj:'hist', label:'', short:'한국사', sems:[[1,'']], cnt:'11마당 · 선사 시대부터 오늘날까지', pick:'시대'};
 /* 27은 한국사 2권이에요 (2026-12-13). 1권을 마치면 오늘의 학습이 저절로 이어져요 */
@@ -7060,8 +7060,8 @@ const SUBJ={
   kor:{name:'국어',title:'국어 공부',sub:'읽기, 쓰기, 높임 표현, 국어사전, 낱말 뜻',mark:'가',color:'#D9534F',ready:true,pick:'학기를'},
   read:{name:'국어독해',title:'국어 독해',sub:'ERI 3단계, 한 쪽 글을 읽고 문제 풀기',mark:'📖',color:'#0E9F8E',ready:true,pick:'단계를'},
   math:{name:'수학',title:'수학 공부',sub:'곱셈, 나눗셈, 원, 분수, 들이와 무게, 그림그래프',mark:'123',color:'#2FA36B',ready:true,pick:'학기를'},
-  sci:{name:'과학',title:'과학 공부',sub:'물체와 물질, 지구와 바다, 소리, 감염병',mark:'🔬',color:'#1F9BB5',ready:true,pick:'학기를'},
-  soc:{name:'사회',title:'사회 공부',sub:'사회 변화, 다양한 문화, 교통과 통신, 세시 풍속',mark:'🌏',color:'#F08A24',ready:true,pick:'학기를'},
+  sci:{name:'과학',title:'과학 공부',sub:'물체와 물질, 지구와 바다, 소리, 감염병',mark:'🔬',color:'#167E93',ready:true,pick:'학기를'},
+  soc:{name:'사회',title:'사회 공부',sub:'사회 변화, 다양한 문화, 교통과 통신, 세시 풍속',mark:'🌏',color:'#B85C0A',ready:true,pick:'학기를'},
   hist:{name:'한국사',title:'한국사 공부',sub:'선사 시대부터 오늘날까지, 사진으로 만나는 우리 역사',mark:'🏯',color:'#7B8B2E',ready:true,pick:'시대를'},
   eng:{name:'영어',title:'영어 공부',sub:'묻고 답하기 8단원',mark:'ABC',color:'#3D7BF2',ready:true},
   voca:{name:'영어독해',title:'영어 독해',sub:'주제별 낱말로 읽고 듣는 영어 글 · Level 1~2',mark:'Aa',color:'#E0457B',ready:true,pick:'레벨을'},
@@ -16369,7 +16369,7 @@ const DADREV = [
    · 2일차(그다음 날): ① 개념 확인 → ② 숫자를 바꾼 문제 → ③ 개념을 확인하는 퀴즈
    문제 중간에 퀴즈를 섞지 않고, 하루 양(문제 14~15개 + 퀴즈 5개)이 정해져 있어요. 틀린 문제는 끝나고 ‘틀린 문제만 다시’로 풀어요. */
 (function () {
-  const SUB = { math: ['수학', '#2FA36B', '123'], sci: ['과학', '#1F9BB5', '🔬'], soc: ['사회', '#F08A24', '🌏'], kor: ['국어', '#D9534F', '가'], eng: ['영어', '#3D7BF2', 'ABC'], etc: ['공부', '#8A5CF0', '📘'] };
+  const SUB = { math: ['수학', '#2FA36B', '123'], sci: ['과학', '#167E93', '🔬'], soc: ['사회', '#B85C0A', '🌏'], kor: ['국어', '#D9534F', '가'], eng: ['영어', '#3D7BF2', 'ABC'], etc: ['공부', '#8A5CF0', '📘'] };
   const SB = s => SUB[s] || SUB.etc;
   /* 정답 소리: 밝게 올라가는 ‘딩동댕’ (예전 소리는 내려가는 음이라 틀린 것처럼 들렸어요) */
   try { if (typeof SFX !== 'undefined') { SFX.yay = SFX.yay || [[659, 0, .09], [880, .08, .1], [1319, .17, .24]]; SFX.ok = SFX.ok || [[784, 0, .08], [1047, .07, .16]]; } } catch (e) {}
@@ -25958,7 +25958,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-29 (84)';
+const APPBUILD='2026-12-29 (85)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
