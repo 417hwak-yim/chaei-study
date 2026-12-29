@@ -25958,7 +25958,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-29 (86)';
+const APPBUILD='2026-12-29 (87)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -29103,8 +29103,31 @@ try{
     var A=ANC[k]; if(!A||!GRADES[A.g]) return null;
     var SL=PCSL(k), NO4=PCNO4(k), g=A.g, flat=PCFLAT(g,SL,NO4);
     var i0=flat.findIndex(function(c){ return c.u.id===A.id&&String(c.l)===A.l; }); if(i0<0) return null;   /* 이름표를 못 찾으면 원래대로 */
-    var n=i0+PCWD(PDAY(A.d),PTODAY(),k), guard=0;
-    while(n>=flat.length&&guard++<40){ var ng=PCNEXTG(k,g); if(ng==null) break; n-=flat.length; g=ng; flat=PCFLAT(g,SL,NO4); }
+    /* PCDONE 2026-12-29: 오늘까지는 지금 자리를 그대로 두고,
+       내일부터는 끝낸 만큼만 나가요. 뒤로 끌려가지 않아요. */
+    var PCDON=true; try{ PCDON=!/pcd=0/.test(location.search); }catch(e){}
+    var n=i0, cap0=PCWD(PDAY(A.d),PTODAY(),k), gd=0;
+    if(!PCDON){
+      n=i0+cap0;
+      while(n>=flat.length&&gd++<40){ var ngx=PCNEXTG(k,g); if(ngx==null) break; n-=flat.length; g=ngx; flat=PCFLAT(g,SL,NO4); }
+      return {d:dkey(new Date()),g:g,i:n};
+    }
+    STATE.pcd=STATE.pcd||{};
+    var B=STATE.pcd[k];
+    if(!B){                                  /* 바뀌는 날 한 번만: 지금 자리를 기준으로 적어 둬요 */
+      var bn=i0+cap0, bg=g, bf=flat;
+      while(bn>=bf.length&&gd++<40){ var ngb=PCNEXTG(k,bg); if(ngb==null) break; bn-=bf.length; bg=ngb; bf=PCFLAT(bg,SL,NO4); }
+      B=STATE.pcd[k]={d:dkey(new Date()),g:bg,i:bn};
+      try{ persist(); }catch(e){}
+    }
+    g=+B.g; flat=PCFLAT(g,SL,NO4); n=B.i;
+    var cap=PCWD(PDAY(B.d),PTODAY(),k), moved=0;
+    while(moved<cap&&gd++<600){
+      if(n>=flat.length){ var ng=PCNEXTG(k,g); if(ng==null) break; n-=flat.length; g=ng; flat=PCFLAT(g,SL,NO4); if(!flat.length) break; continue; }
+      var c0=flat[n]; if(!prog[c0.u.id+'-'+c0.l]) break;   /* 아직 안 한 칸에서 멈춰요 */
+      n++; moved++;
+    }
+    while(n>=flat.length&&gd++<640){ var ng2=PCNEXTG(k,g); if(ng2==null) break; n-=flat.length; g=ng2; flat=PCFLAT(g,SL,NO4); }
     return {d:dkey(new Date()),g:g,i:n};
   }
   var _pp=PCPICK;
@@ -30423,6 +30446,60 @@ try{
 })();
 </script>
 <!-- ===== MISSSEEN 끝 ===== -->
+<!-- ===== PCDONE 2026-12-29 시작: 진도 바늘은 「끝낸 만큼」만 나가요 ===== -->
+<script>
+/* ===== 진도 바늘 바꾸기 (2026-12-29) =====
+   전에는 날짜가 하루 지나면 바늘이 한 칸 앞으로 갔어요.
+   아이가 그 칸을 못 끝냈어도 그냥 지나가서 「밀린 차시」가 자꾸 쌓였습니다.
+
+   이제는 끝낸 칸만 지나갑니다. 아직 안 한 칸에서는 바늘이 멈춰 기다리고,
+   다음 날에도 같은 차시가 나와요. 그래서 밀리는 일이 없어요.
+   하루에 나아갈 수 있는 칸 수는 전과 같아요 (하루 한 칸, 영어독해만 두 칸).
+
+   지나간 날 수만큼이 '최대'이고, 그 안에서 실제로 끝낸 칸까지만 갑니다.
+   예전에 건너뛴 칸으로 되돌아가지는 않아요 (바늘은 뒤로 안 갑니다).
+   끄기: ?pcd=0  */
+(function () {
+  if (window.__pcdone) return;
+  try {
+    if (typeof PCPICK !== 'function' || typeof PCFLAT !== 'function') return;
+    if (/pcd=0/.test(location.search)) return;
+  } catch (e) { return; }
+
+  var _pp = PCPICK;
+  PCPICK = function (k, g0, SL, NO4) {
+    try {
+      var P = (typeof STATE !== 'undefined' && STATE.pace) ? STATE.pace[k] : null;
+      if (P && typeof GRADES !== 'undefined' && GRADES[P.g]) {
+        var tk = dkey(new Date());
+        if (P.d !== tk) {
+          var sl = SL || PCSL(k), no4 = (NO4 === undefined) ? PCNO4(k) : NO4;
+          var cap = PCWD(PDAY(P.d), PTODAY(), k);     /* 지나간 공부날 만큼이 최대예요 */
+          var g = +P.g, flat = PCFLAT(g, sl, no4), x = P.i, moved = 0, guard = 0;
+          while (moved < cap && guard++ < 500) {
+            if (x >= flat.length) {                    /* 한 권을 다 끝냈으면 다음 권으로 */
+              var ng = PCNEXTG(k, g);
+              if (ng == null) break;
+              x -= flat.length; g = ng; flat = PCFLAT(g, sl, no4);
+              if (!flat.length) break;
+              continue;
+            }
+            var c = flat[x];
+            if (!prog[c.u.id + '-' + c.l]) break;      /* 아직 안 한 칸이면 여기서 멈춰요 */
+            x++; moved++;
+          }
+          STATE.pace[k] = { d: tk, g: g, i: x };
+          try { persist(); } catch (e) {}
+        }
+      }
+    } catch (e) {}
+    return _pp.apply(this, arguments);
+  };
+  window.__pcdone = 1;
+})();
+</script>
+<!-- ===== PCDONE 끝 ===== -->
+
 
 <!-- ===== ALERTBOX 2026-12-25 시작: 처음 화면 띠를 하나로 모아요 ===== -->
 <script>
