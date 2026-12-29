@@ -9180,7 +9180,7 @@ function start(subj){
       todayBox+='<button class="todaycard'+(didToday?' did':'')+(!subj&&k===NOW?' now':'')+'" style="--u:'+S.color+'" data-go="today:'+g+':'+nx.ui+'_'+nx.l+'">'+num+'<span class="tmark">'+S.mark+'</span><span class="tt"><b>'+S.name+'</b><span class="tw">'+GL(g)+' '+(nx.u.sem&&!nx.u.ul&&GL(g)?nx.u.sem+'학기 ':'')+UL(nx.u)+'</span><span class="tl">'+(didToday?'<span class="tnext">다음: </span>':'')+ln+'</span></span>'+(didToday?'<span class="tdone" role="img" aria-label="오늘 완료">완료</span>':(!subj&&k===NOW?'<span class="tnow">지금 할 차례</span>':'')+'<span class="tgo" aria-hidden="true">▶</span>')+'</button>'; });
     if(!subj&&waiting.length) todayBox+='<p class="twait">'+waiting.map(k=>SUBJ[k].name).join(', ')+'은 준비 중이에요.</p>';
     if(subj&&!TK.length) todayBox+='<p class="twait">자료가 올라오면 여기에 오늘 할 것이 나와요.</p>';
-    if(!subj&&MISS.length){ const tot=MISS.reduce((a,m)=>a+m.list.length,0), m0=MISS[0], c0=m0.list[0];
+    if(false){ /* 밀린 차시 칸은 안 보여 줘요 (2026-12-29) */ const tot=MISS.reduce((a,m)=>a+m.list.length,0), m0=MISS[0], c0=m0.list[0];
       const nm=MISS.map(m=>SUBJ[m.k].name+' '+m.list.length), lst=nm.slice(0,4).join(' · ')+(nm.length>4?' 외 '+(nm.length-4)+'과목':'');
       todayBox+='<button class="todaycard miss" style="--u:#8B5CF6" data-go="today:'+m0.g+':'+c0.ui+'_'+c0.l+'"><span class="tmark">📌</span><span class="tt"><b>밀린 차시 '+MISS.length+'과목</b><span class="tw">지나갔는데 아직 안 한 차시예요 · 모두 '+tot+'개</span><span class="tl">'+lst+'</span></span><span class="tgo" aria-hidden="true">▶</span></button>'; }
     todayBox+='</div>'+PCPANEL(subj)+'</section>'; }
@@ -25958,7 +25958,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-29 (85)';
+const APPBUILD='2026-12-29 (86)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
