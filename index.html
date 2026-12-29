@@ -9117,10 +9117,20 @@ function start(subj){
   const SNOWMAN='<svg viewBox="0 0 70 96"><g stroke="#1B2750" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M20 52 L6 42 M50 52 L64 40" fill="none" stroke="#6B4A33" stroke-width="2.4"/><circle cx="35" cy="66" r="24" fill="#FFFFFF"/><circle cx="35" cy="32" r="16" fill="#FFFFFF"/><path d="M23 44 Q35 50 47 44 L45 50 Q35 55 25 50Z" fill="#E4485F"/><path d="M40 49 L46 62 L39 60Z" fill="#E4485F"/><rect x="24" y="8" width="22" height="12" rx="2" fill="#1B2750"/><path d="M19 20 H51" stroke-width="3.2"/><path d="M36 33 L47 36 L36 38Z" fill="#F08A24"/></g><circle cx="29" cy="28" r="2.1" fill="#1B2750"/><circle cx="40" cy="28" r="2.1" fill="#1B2750"/><circle cx="35" cy="60" r="2.1" fill="#1B2750"/><circle cx="35" cy="70" r="2.1" fill="#1B2750"/><circle cx="27" cy="36" r="2.4" fill="#FF9E9E" opacity=".8"/><circle cx="43" cy="36" r="2.4" fill="#FF9E9E" opacity=".8"/></svg>';
   const GIFT=(a,b)=>'<svg viewBox="0 0 40 40"><g stroke="#1B2750" stroke-width="2" stroke-linejoin="round"><rect x="5" y="15" width="30" height="21" rx="2" fill="'+a+'"/><rect x="3" y="10" width="34" height="8" rx="2" fill="'+a+'"/><rect x="17" y="10" width="6" height="26" fill="'+b+'"/><path d="M20 10 Q10 0 9 7 Q9 11 20 10 Q31 11 31 7 Q30 0 20 10Z" fill="'+b+'"/></g></svg>';
   const snow=[[4,9,0,1],[11,12,5,.6],[19,10,2,.8],[27,14,8,.55],[35,11,4,1],[43,13,1,.7],[52,9.5,6,.6],[60,12.5,3,.9],[69,10.5,9,.65],[77,13.5,2.5,1],[86,11.5,7,.6],[94,9,4.5,.8]].map(f=>'<span class="leaf flake" style="left:'+f[0]+'%;--f:'+f[3]+';animation-duration:'+f[1]+'s;animation-delay:-'+f[2]+'s"></span>').join('');
+  /* WDECO 2026-12-30: 겨울 바닥 소품은 달에 따라 달라요 — 12월은 선물, 1월은 눈덩이, 2월은 설날 복주머니와 연이에요 */
+  const SNOWBALL=a=>'<svg viewBox="0 0 40 40"><g stroke="#1B2750" stroke-width="2" stroke-linejoin="round"><circle cx="13" cy="28" r="10" fill="#FFFFFF"/><circle cx="29" cy="30" r="8" fill="'+a+'"/><circle cx="21" cy="18" r="7.5" fill="#FFFFFF"/></g></svg>';
+  const POUCH=(a,b)=>'<svg viewBox="0 0 40 40"><g stroke="#1B2750" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M13 14 Q20 6 27 14" fill="none"/><path d="M12 18 Q3 27 10 34 Q20 39 30 34 Q37 27 28 18 Q20 15 12 18Z" fill="'+a+'"/><path d="M10 18 H30" stroke="'+b+'" stroke-width="3.2"/><circle cx="20" cy="27" r="2.8" fill="'+b+'"/></g></svg>';
+  const KITE='<svg viewBox="0 0 40 40"><g stroke="#1B2750" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><rect x="9" y="5" width="22" height="26" rx="2" fill="#FFFFFF"/><rect x="9" y="5" width="22" height="6" fill="#E4485F"/><g stroke-width="1.2" fill="none"><path d="M20 11 V31 M9 21 H31 M9 11 L31 31 M31 11 L9 31"/></g><circle cx="20" cy="21" r="4.6" fill="#EAF3FB"/><path d="M20 31 Q23 36 17 39" fill="none" stroke-width="1.5"/></g></svg>';
+  const WMON=(()=>{ try{ return calM; }catch(e){ return 11; } })();
+  const wdeco = WMON===0
+    ? '<span class="fgift" style="left:40%;--r:-8deg">'+SNOWBALL('#EAF3FB')+'</span><span class="fgift" style="left:47%;--r:6deg;--s:.8">'+SNOWBALL('#FFFFFF')+'</span><span class="fgift" style="left:80%;--r:5deg;--s:.9">'+SNOWBALL('#EAF3FB')+'</span>'
+    : WMON===1
+    ? '<span class="fgift" style="left:40%;--r:-8deg">'+POUCH('#E4485F','#FFC83A')+'</span><span class="fgift" style="left:47%;--r:6deg;--s:.8">'+POUCH('#3D7BF2','#FFC83A')+'</span><span class="fgift" style="left:80%;--r:5deg;--s:1">'+KITE+'</span>'
+    : '<span class="fgift" style="left:40%;--r:-8deg">'+GIFT('#E4485F','#FFC83A')+'</span><span class="fgift" style="left:46%;--r:6deg;--s:.8">'+GIFT('#3D7BF2','#FFFFFF')+'</span><span class="fgift" style="left:80%;--r:5deg;--s:.9">'+GIFT('#2FA36B','#E4485F')+'</span>';
   const wground='<div class="fallground" aria-hidden="true">'
     +'<span class="ftree" style="left:1%;--s:1">'+PINE+'</span><span class="ftree" style="left:12%;--s:.7">'+PINE+'</span><span class="ftree" style="right:1%;--s:.82">'+PINE+'</span>'
     +'<span class="fsnowman" style="left:25%">'+SNOWMAN+'</span><span class="fsnowman" style="left:66%;--s:.78">'+SNOWMAN+'</span>'
-    +'<span class="fgift" style="left:40%;--r:-8deg">'+GIFT('#E4485F','#FFC83A')+'</span><span class="fgift" style="left:46%;--r:6deg;--s:.8">'+GIFT('#3D7BF2','#FFFFFF')+'</span><span class="fgift" style="left:80%;--r:5deg;--s:.9">'+GIFT('#2FA36B','#E4485F')+'</span>'
+    +wdeco
     +'</div>';
   /* 봄: 벚나무, 떨어지는 꽃잎, 튤립, 나비 */
   const TULIP=c=>'<svg viewBox="0 0 30 50"><path d="M15 48V22" stroke="#2F8F3F" stroke-width="3" stroke-linecap="round"/><path d="M15 40 Q6 36 5 27 Q12 29 15 38Z" fill="#4FAE4A" stroke="#1B2750" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 8 Q10 12 15 6 Q20 12 24 8 Q26 22 15 24 Q4 22 6 8Z" fill="'+c+'" stroke="#1B2750" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -18092,8 +18102,8 @@ window.__FEBBG='<defs> <linearGradient id="feb_bmat" x1="0" y1="0" x2="0" y2="1"
     document.body.appendChild(el); setTimeout(() => el.remove(), 2600);
   }
   const css = document.createElement('style');
-  css.textContent = ':is(.rvhome,.rvs-home).rvlock{position:relative;filter:grayscale(.85);opacity:.6}:is(.rvhome,.rvs-home).rvlock>*{pointer-events:none}.todaycard.rvcard.rvlock{position:relative;filter:grayscale(.9);opacity:.55}.todaycard.rvcard.rvlock .tgo{visibility:hidden}.todaycard.rvcard.rvlock::after{content:"🔒";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.2rem}'
-    + ':is(.rvhome,.rvs-home).rvlock::after{content:"🔒 오늘의 학습을 다 끝내면 열려요";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;border-radius:14px;background:rgba(255,255,255,.55);font-weight:800;font-size:.95rem;color:#3a4256}'
+  css.textContent = ':is(.rvhome,.rvs-home).rvlock{position:relative;filter:grayscale(.85);opacity:.82}:is(.rvhome,.rvs-home).rvlock>*{pointer-events:none}.todaycard.rvcard.rvlock{position:relative;filter:grayscale(.9);opacity:.55}.todaycard.rvcard.rvlock .tgo{visibility:hidden}.todaycard.rvcard.rvlock::after{content:"🔒";position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:1.2rem}'
+    + ':is(.rvhome,.rvs-home).rvlock::after{content:"🔒 오늘의 학습을 다 끝내면 열려요";position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:8px;border-radius:14px;background:rgba(255,255,255,.96);font-weight:800;font-size:.95rem;color:#2B3550}'
     + '.trrv.rvlock,.trrv.done.rvlock{border-color:#B9BCC2;background:#EEEFF1;box-shadow:0 3px 0 #B9BCC2}.trrv.rvlock .ic{color:#9A9DA3!important}.trrv.rvlock i{background:#A9ACB2!important;animation:none!important}'
     + '#rvltoast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9500;background:#2B2520;color:#fff;font-weight:700;padding:12px 18px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.25);width:max-content;max-width:calc(100vw - 32px);text-align:center;animation:rvlt .25s ease-out}'
     + '@keyframes rvlt{from{opacity:0;transform:translate(-50%,10px)}}';
@@ -26323,7 +26333,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-29 (94)';
+const APPBUILD='2026-12-30 (95)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
