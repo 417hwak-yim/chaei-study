@@ -26323,7 +26323,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-29 (92)';
+const APPBUILD='2026-12-29 (93)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -33011,6 +33011,237 @@ try{
 })();
 </script>
 <!-- ===== NWFIX 끝 ===== -->
+
+<script>
+/* READAPP (2026-12-29) — 읽을거리를 폰 앱처럼.
+   첫 화면은 한 칸으로 줄이고, 누르면 전용 화면이 열려요.
+   끄기: ?rdapp=0   ROOMGRID 와 같은 방식(관찰자 + dataset.h)으로 떨림을 막아요. */
+(function(){ try{
+  if(/rdapp=0/.test(location.search)) return;
+  if(window.READAPP) return; window.READAPP=1;
+
+  var css=document.createElement('style'); css.id='readapp-css';
+  css.textContent=
+   /* 첫 화면 한 칸 */
+   '.rdabar{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:#fff;'
+  +'border:2px solid #CFE0F5;border-radius:16px;padding:10px 12px;font:inherit;color:inherit;cursor:pointer;'
+  +'box-shadow:0 2px 0 rgba(27,39,80,.07);-webkit-tap-highlight-color:transparent}'
+  +'.rdabar:active{transform:translateY(1px);box-shadow:none}'
+  +'.rdabar .em{font-size:1.9rem;line-height:1;flex:0 0 auto}'
+  +'.rdabar .tx{flex:1 1 auto;min-width:0}'
+  +'.rdabar .k{display:block;font-size:.66rem;font-weight:800;color:#5A668C;letter-spacing:.02em}'
+  +'.rdabar .h{display:block;font-size:.88rem;font-weight:800;color:#1B2750;line-height:1.3;'
+  +'word-break:keep-all;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}'
+  +'.rdabar .ct{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:1px;min-width:38px}'
+  +'.rdabar .ct b{font-size:.84rem;font-weight:900;color:#1B4F8A}'
+  +'.rdabar .ct i{font-style:normal;font-size:1.1rem;color:#8491B4;line-height:1}'
+   /* 전용 화면 */
+  +'#readapp{position:fixed;inset:0;z-index:70;background:#F3F7FD;overflow-y:auto;'
+  +'-webkit-overflow-scrolling:touch;padding-bottom:28px}'
+  +'#readapp .hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;'
+  +'background:#fff;border-bottom:2px solid #DCE7F7;padding:10px 12px}'
+  +'#readapp .hd b{font-size:1rem;font-weight:900;color:#1B2750}'
+  +'#readapp .hd .bk{background:#EDF3FC;border:2px solid #CFE0F5;border-radius:11px;'
+  +'font:inherit;font-weight:800;color:#1B4F8A;padding:5px 11px;cursor:pointer}'
+  +'#readapp .hd .ct{margin-left:auto;flex:0 0 auto;white-space:nowrap;font-size:.72rem;font-weight:800;color:#5A668C}'
+  +'#readapp .chips{display:flex;gap:6px;overflow-x:auto;padding:10px 12px 4px;scrollbar-width:none}'
+  +'#readapp .chips::-webkit-scrollbar{display:none}'
+  +'#readapp .chips button{flex:0 0 auto;background:#fff;border:2px solid #CFE0F5;border-radius:999px;'
+  +'font:inherit;font-size:.76rem;font-weight:800;color:#45527C;padding:5px 12px;cursor:pointer;'
+  +'-webkit-tap-highlight-color:transparent}'
+  +'#readapp .chips button[aria-pressed="true"]{background:#1B4F8A;border-color:#1B4F8A;color:#fff}'
+  +'#readapp .sct{font-size:.74rem;font-weight:800;color:#5A668C;padding:12px 14px 6px}'
+  +'#readapp .list{display:flex;flex-direction:column;gap:8px;padding:0 12px}'
+  +'#readapp .it{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;background:#fff;'
+  +'border:2px solid #E2EBF8;border-radius:14px;padding:10px 11px;font:inherit;color:inherit;cursor:pointer;'
+  +'-webkit-tap-highlight-color:transparent}'
+  +'#readapp .it:active{transform:translateY(1px)}'
+  +'#readapp .it.now{border-color:#1B4F8A;box-shadow:0 2px 0 rgba(27,79,138,.13)}'
+  +'#readapp .it.done{opacity:.55}'
+  +'#readapp .it .em{font-size:1.65rem;line-height:1.1;flex:0 0 auto;width:34px;text-align:center}'
+  +'#readapp .it .tx{flex:1 1 auto;min-width:0}'
+  +'#readapp .it .k{display:block;font-size:.65rem;font-weight:800;color:#6B779C;margin-bottom:1px}'
+  +'#readapp .it .h{display:block;font-size:.86rem;font-weight:800;color:#1B2750;line-height:1.35;word-break:keep-all}'
+  +'#readapp .it .ok{flex:0 0 auto;font-size:.95rem;color:#2E7D52}'
+  +'#readapp .none{padding:22px 14px;text-align:center;font-size:.82rem;font-weight:700;color:#6B779C}'
+  +'#app .rda-hid{display:none!important}';
+  (document.head||document.documentElement).appendChild(css);
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  function NEWS(){ try{ return (window.__news&&window.__news.NEWS)||[]; }catch(e){ return []; } }
+  function readN(){ try{ return STATE.news||{}; }catch(e){ return {}; } }
+
+  function mins(a){
+    try{
+      var t=(a.p||[]).map(function(x){ return Array.isArray(x)?x.join(''):String(x); }).join('');
+      var m=Math.round(t.length/300); return (m<1?1:m)+'분';
+    }catch(e){ return ''; }
+  }
+
+  function appCount(){ try{ var rows=document.querySelectorAll('#app .tprow'); for(var i=0;i<rows.length;i++){ var l=rows[i].querySelector('.tplab'); if(l&&/읽을거리/.test(l.textContent||'')){ var m=(rows[i].textContent||'').match(/(\d+)\s*\/\s*(\d+)/); if(m) return [+m[1],+m[2]]; } } }catch(e){} return null; }  /* 첫 화면에서 지금 걸려 있는 세 칸 */
+  function srcIssue(){ return document.querySelector('#app .hgrp.read .nwbanner'); }
+  function srcWhy(){   return document.querySelector('#app .hgrp.read .whybanner'); }
+  function srcBody(){  return document.querySelector('#app .hgrp.read .bdcard'); }
+  function duo(){      return document.querySelector('#app .hgrp.read .duo'); }
+
+  function titleOf(el){ try{ var b=el&&el.querySelector('b'); return b?(b.textContent||'').trim():''; }catch(e){ return ''; } }
+  function doneOf(el){ try{ return /^✅|✅/.test((el.textContent||'').slice(0,40)); }catch(e){ return false; } }
+
+  /* 글 열기 — 앱이 본래 쓰는 길(data-go)을 그대로 빌려요 */
+  function openGo(go){
+    close();
+    try{
+      var b=document.createElement('button');
+      b.setAttribute('data-go',go); b.style.display='none';
+      (document.getElementById('app')||document.body).appendChild(b);
+      b.click(); b.remove();
+    }catch(e){}
+  }
+  function openEl(el){ close(); try{ el.click(); }catch(e){} }
+
+  var FILT='전체';
+
+  function counts(){
+    var c={}; NEWS().forEach(function(a){ c[a.c]=(c[a.c]||0)+1; }); return c;
+  }
+  function chipList(){
+    var c=counts(), big=[], etc=0;
+    Object.keys(c).forEach(function(k){ if(c[k]>=5) big.push([k,c[k]]); else etc+=c[k]; });
+    big.sort(function(x,y){ return y[1]-x[1]; });
+    var out=[['전체',NEWS().length]].concat(big);
+    if(etc) out.push(['그 밖에',etc]);
+    return out;
+  }
+
+  function todayCards(){
+    var out=[], i=srcIssue(), w=srcWhy(), b=srcBody();
+    if(i) out.push({em:'📰',k:'오늘의 이슈',h:titleOf(i),done:false,el:i});
+    if(w) out.push({em:'🦉',k:'오늘의 왜?',h:titleOf(w),done:false,el:w});
+    if(b){ var bw=b.children[1], det=(bw&&bw.children[1]&&bw.children[1].textContent)||'', bm=det.match(/다음 글:\s*(.+)$/), bn=((b.querySelector('.n')||{}).textContent||'').replace(/^✅\s*/,''); out.push({em:'🌱',k:('소중한 우리 몸'+(bn?' · '+bn:'')),h:(bm?bm[1].trim():titleOf(b).replace(/^🌱\s*/,'')),done:/쉬는 날/.test(bn),el:b}); }
+    return out;
+  }
+
+  function build(){
+    try{
+      var box=document.querySelector('#app .hgrp.read'); if(!box) return;
+      var d=duo();
+      if(!box.querySelector('.rdabar')){
+        var bar=document.createElement('button');
+        bar.type='button'; bar.className='rdabar';
+        (d||box).insertAdjacentElement(d?'beforebegin':'beforeend', bar);
+        bar.onclick=open;
+      }
+      paint();
+    }catch(e){}
+  }
+
+  function paint(){
+    try{
+      var bar=document.querySelector('#app .rdabar'); if(!bar) return;
+      var T=todayCards(), cc=appCount(), left=cc?Math.max(0,cc[1]-cc[0]):T.filter(function(x){ return !x.done; }).length;
+      var head=(T.filter(function(z){return !z.done;})[0]||T[0]||{}).h||'오늘 읽을 글이 있어요'; var lab=left? ('오늘 읽을 글 '+left+'편 남았어요') : '오늘 읽을 글을 다 읽었어요';
+      var em=(srcIssue()&&(srcIssue().querySelector('.nwthumb')||{}).textContent)||'📖';
+      var html='<span class="em">'+esc(em.trim()||'📖')+'</span>'
+        +'<span class="tx"><span class="k">'+esc(lab)+'</span>'
+        +'<span class="h">'+esc(head)+'</span></span>'
+        +'<span class="ct"><b>'+(cc?cc[0]:(T.length-left))+' / '+(cc?cc[1]:T.length)+'</b><i>›</i></span>';
+      if(bar.dataset.h!==html){ bar.dataset.h=html; bar.innerHTML=html; }
+      /* 본래 칸은 숨겨요 (요소에 바로 적어서 다른 층보다 확실하게) */
+      [duo(), srcBody()].forEach(function(e){
+        if(e && e.dataset.rdaHid!=='1'){ e.dataset.rdaHid='1';
+          try{ e.style.setProperty('display','none','important'); }catch(x){} } });
+    }catch(e){}
+  }
+
+  function close(){ var o=document.getElementById('readapp'); if(o) o.remove(); }
+
+  function open(){
+    close();
+    var o=document.createElement('div'); o.id='readapp';
+    o.innerHTML='<div class="hd"><button type="button" class="bk">← 뒤로</button>'
+      +'<b>📖 읽을거리</b><span class="ct"></span></div>'
+      +'<div class="chips"></div><div class="body"></div>';
+    document.body.appendChild(o);
+    o.querySelector('.bk').onclick=close;
+    draw();
+    try{ o.scrollTop=0; }catch(e){}
+  }
+
+  function draw(){
+    var o=document.getElementById('readapp'); if(!o) return;
+    var R=readN(), N=NEWS(), T=todayCards();
+
+    /* 머리 셈 */
+    var doneAll=N.filter(function(a){ return R[a.id]; }).length;
+    o.querySelector('.hd .ct').textContent=doneAll+'편 읽음';
+
+    /* 갈래 띠 */
+    var ch=o.querySelector('.chips'), chtml='';
+    chipList().forEach(function(p){
+      chtml+='<button type="button" data-c="'+esc(p[0])+'" aria-pressed="'+(FILT===p[0])+'">'
+        +esc(p[0])+' '+p[1]+'</button>';
+    });
+    if(ch.dataset.h!==chtml){ ch.dataset.h=chtml; ch.innerHTML=chtml;
+      ch.querySelectorAll('[data-c]').forEach(function(b){
+        b.onclick=function(){ FILT=b.dataset.c; draw(); }; }); }
+
+    /* 몸통 */
+    var h='';
+    if(FILT==='전체'){
+      h+='<p class="sct">오늘 읽을 글</p><div class="list" data-g="t">';
+      T.forEach(function(x,i){
+        h+='<button type="button" class="it now'+(x.done?' done':'')+'" data-t="'+i+'">'
+          +'<span class="em">'+esc(x.em)+'</span><span class="tx">'
+          +'<span class="k">'+esc(x.k)+'</span><span class="h">'+esc(x.h)+'</span></span>'
+          +'<span class="ok">'+(x.done?'✅':'')+'</span></button>';
+      });
+      h+='</div>';
+    }
+
+    var TODAYID=''; try{ var _t=window.__news.todayN(); TODAYID=(_t&&_t.id)||''; }catch(e){} var big=chipList().map(function(p){ return p[0]; });
+    var list=N.filter(function(a){
+      if(a.id===TODAYID) return false; if(FILT==='전체') return true;
+      if(FILT==='그 밖에') return big.indexOf(a.c)<0;
+      return a.c===FILT;
+    });
+    /* 안 읽은 글 먼저, 그 안에서는 넣은 차례 그대로 */
+    list.sort(function(x,y){ return (R[x.id]?1:0)-(R[y.id]?1:0); });
+
+    h+='<p class="sct">'+(FILT==='전체'?'다른 글':esc(FILT))+' '+list.length+'편</p>';
+    if(!list.length) h+='<p class="none">이 갈래에는 아직 글이 없어요.</p>';
+    else{
+      h+='<div class="list" data-g="n">';
+      list.forEach(function(a){
+        h+='<button type="button" class="it'+(R[a.id]?' done':'')+'" data-id="'+esc(a.id)+'">'
+          +'<span class="em">'+esc(a.i||'📄')+'</span><span class="tx">'
+          +'<span class="k">'+esc(a.c||'')+' · 약 '+mins(a)+'</span>'
+          +'<span class="h">'+esc(a.t)+'</span></span>'
+          +'<span class="ok">'+(R[a.id]?'✅':'')+'</span></button>';
+      });
+      h+='</div>';
+    }
+
+    var bd=o.querySelector('.body');
+    if(bd.dataset.h!==h){
+      bd.dataset.h=h; bd.innerHTML=h;
+      bd.querySelectorAll('[data-id]').forEach(function(b){
+        b.onclick=function(){ openGo('news:'+b.dataset.id); }; });
+      bd.querySelectorAll('[data-t]').forEach(function(b){
+        b.onclick=function(){ var x=todayCards()[+b.dataset.t]; if(x&&x.el) openEl(x.el); }; });
+    }
+  }
+
+  try{
+    var mo=new MutationObserver(function(){ build(); });
+    var go=function(){ var a=document.getElementById('app');
+      if(a) mo.observe(a,{childList:true,subtree:true}); build(); };
+    if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go();
+  }catch(e){}
+ }catch(e){}
+})();
+</script>
 
 </body>
 
