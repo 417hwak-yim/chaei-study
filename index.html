@@ -26660,7 +26660,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-30 (98)';
+const APPBUILD='2026-12-30 (101)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -33624,6 +33624,18 @@ try{
   /* NAVFIX 2026-12-30: 띠의 과목 이름과 실위치가 따로 노는 것을 막아요. */
   function nameOf(id){ try{ if(!id) return ''; for(var k in MAP){ if(MAP[k]===id) return k; } }catch(e){} return ''; }
   function idOf(nm){ try{ return (nm&&MAP[nm])||''; }catch(e){} return ''; }
+  /* NAVFIX2 2026-12-30: 오늘의 학습 카드에서 책번호→과목 이름도 모아 둬요.
+     「밀린 차시」 처럼 카드 글씨가 과목 이름이 아닐 때 쓰의 책번호로 찾아요. */
+  var GKEY='navbar2-gmap', GMAP={}; try{ GMAP=JSON.parse(localStorage.getItem(GKEY)||'{}')||{}; }catch(e){ GMAP={}; }
+  function gharvest(){ try{ var es=document.querySelectorAll('#app .todaycard[data-go^="today:"]'), ch=false;
+    for(var i=0;i<es.length;i++){ var m=/^today:([0-9]+):/.exec(es[i].getAttribute('data-go')||''); if(!m) continue;
+      var nb=es[i].querySelector('b'); if(!nb) continue; var nm=(nb.textContent||'').trim();
+      if(nm&&MAP[nm]&&GMAP[m[1]]!==nm){ GMAP[m[1]]=nm; ch=true; } }
+    if(ch){ try{ localStorage.setItem(GKEY,JSON.stringify(GMAP)); }catch(e){} } }catch(e){} }
+  function setSubj(nm){ var id=idOf(nm); if(nm&&id){ POS.sName=nm; POS.s=id; } else { delete POS.sName; delete POS.s; delete POS.sColor; } }
+  /* 「이어서 풀기」 카드는 아래줄의 맨 앞에 과목 이름이 있어요. */
+  function nameIn(tx){ try{ tx=String(tx||'').replace(/\s+/g,' ').trim(); var best='';
+    for(var k in MAP){ if(tx.indexOf(k)===0 && k.length>best.length) best=k; } return best; }catch(e){} return ''; }
 
   function note(k){
     k=String(k||''); var m;
@@ -33643,9 +33655,20 @@ try{
     try{
       harvest(); var b=e.target&&e.target.closest&&e.target.closest('[data-go]'); if(!b) return;
       var g=b.getAttribute('data-go')||'', t=(b.textContent||'').replace(/\s+/g,' ').trim(), m, mm;
-      if(/^start$/.test(g)){ POS={}; save(); return; } if(/^subj:/.test(g)){ note(g); var sid=g.slice(5), sn=nameOf(sid)||t.split(/[0-9]/)[0].trim(); if(sn) POS.sName=sn; save(); } if(/^today:/.test(g)){ var bb=b.querySelector('b'), tw=b.querySelector('.tw'), tl=b.querySelector('.tl'); if(bb){ POS.sName=(bb.textContent||'').trim(); var tid=idOf(POS.sName); if(tid) POS.s=tid; else delete POS.s; } var cm=/--u:\s*(#[0-9A-Fa-f]{3,8})/.exec(b.getAttribute('style')||''); if(cm) POS.sColor=cm[1]; var twt=tw?(tw.textContent||'').replace(/\s+/g,' ').trim():''; var tk=twt?twt.split(' '):[]; var li=-1; for(var z=tk.length-1;z>=0;z--){ if(/[0-9]/.test(tk[z])){ li=z; break; } } var ul=''; if(li>=0){ ul=tk[li]; if(/^[0-9]+$/.test(tk[li]) && li>0 && !/[0-9]/.test(tk[li-1]) && !/^(심화|기본|교재)$/.test(tk[li-1])) ul=tk[li-1]+' '+tk[li]; } POS.uLab=ul; var ltx=tl?(tl.textContent||''):''; var nx=tl&&tl.querySelector('.tnext'); if(nx) ltx=ltx.replace(nx.textContent||'',''); var lms=ltx.match(/\d+\s*차시/g); POS.lLab=lms?lms[lms.length-1].replace(/\s+/g,''):''; POS.u=null; save(); return; } if((m=/^unit:(\d+)$/.exec(g))){
+      if(/^start$/.test(g)){ POS={}; save(); return; }
+      if(/^resume$/.test(g)){ gharvest(); var rw=b.querySelector('.tw'); POS={}; setSubj(nameIn(rw?rw.textContent:'')); save(); return; }
+      /* 처음 화면에서 다른 곳으로 가면 앞 자리 기억을 버려요.
+         띠가 안 보이는 것이, 틀린 과목이 보이는 것보다 나아요. */
+      if(/^(rv|trbox|dad|top|wp|body|read|why|news|smap|school|album|rr|wrap|mwr|pixel|ck)(:|$)/.test(g)){ POS={}; save(); return; } if(/^subj:/.test(g)){ note(g); var sid=g.slice(5), sn=nameOf(sid)||t.split(/[0-9]/)[0].trim(); if(sn) POS.sName=sn; save(); } if(/^today:/.test(g)){ var bb=b.querySelector('b'), tw=b.querySelector('.tw'), tl=b.querySelector('.tl'); gharvest(); var gm=/^today:([0-9]+):/.exec(g); var tnm=(gm&&GMAP[gm[1]])||(bb?(bb.textContent||'').trim():''); setSubj(tnm); var cm=/--u:\s*(#[0-9A-Fa-f]{3,8})/.exec(b.getAttribute('style')||''); if(cm) POS.sColor=cm[1]; var twt=tw?(tw.textContent||'').replace(/\s+/g,' ').trim():''; var tk=twt?twt.split(' '):[]; var li=-1; for(var z=tk.length-1;z>=0;z--){ if(/[0-9]/.test(tk[z])){ li=z; break; } } var ul=''; if(li>=0){ ul=tk[li]; if(/^[0-9]+$/.test(tk[li]) && li>0 && !/[0-9]/.test(tk[li-1]) && !/^(심화|기본|교재)$/.test(tk[li-1])) ul=tk[li-1]+' '+tk[li]; } POS.uLab=ul; var ltx=tl?(tl.textContent||''):''; var nx=tl&&tl.querySelector('.tnext'); if(nx) ltx=ltx.replace(nx.textContent||'',''); var lms=ltx.match(/\d+\s*차시/g); POS.lLab=lms?lms[lms.length-1].replace(/\s+/g,''):''; POS.u=null; save(); return; } if((m=/^unit:(\d+)$/.exec(g))){
         note(g); if(/\bback\b/.test(b.className||'')){ save(); return; } mm=/^\s*(\d+\s*단원|Day\s*\d+|Level\s*\d+|\d+\s*마당|\d+\s*권)/.exec(t);
-        if(mm) POS.uLab=(/단원|마당|권/.test(mm[1])?mm[1].replace(/\s+/g,''):mm[1].replace(/\s+/g,' ').trim()); save();
+        if(mm) POS.uLab=(/단원|마당|권/.test(mm[1])?mm[1].replace(/\s+/g,''):mm[1].replace(/\s+/g,' ').trim());
+        /* NAVFIX3 2026-12-30: 단원 이름표가 과목마다 달라요 (주제 1 · Unit 01 · 1일 · 묶음 01 · 코딩 1 · 독서 · 1편 앞쪽).
+           정해 둔 몇 가지에 안 맞으면 단추 맨 앞 칸에서 글자만 떼어 와요. 그래도 못 찾으면 비워요 (앞 과목 것이 남으면 안 돼요). */
+        if(!mm){ var rw=b.querySelector('.row'), lb='';
+          if(rw){ var rm=/^[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E .\-]+/.exec((rw.textContent||'').replace(/\s+/g,' ').trim());
+            if(rm) lb=rm[0].trim(); }
+          if(lb&&lb.length<=12) POS.uLab=lb; else delete POS.uLab; }
+        save();
       }
       if((m=/^lesson:(\d+):(\d+)$/.exec(g))){
         note(g); if(/\bback\b/.test(b.className||'')){ save(); return; } mm=/^\s*(\d+\s*차시)/.exec(t);
@@ -33691,6 +33714,12 @@ try{
 
   function paint(nav){
     try{
+      /* NAVFIX4 2026-12-30: 복습 상자처럼 여러 과목 문제가 섞여 나오는 화면에서는 띠를 아예 그리지 않아요.
+         그런 화면은 「← 복습 상자」처럼 과목·단원·차시가 아닌 곳으로 돌아가요. 어느 과목인지 알 수 없으면 비워요. */
+      var bks=nav.querySelectorAll('button.back[data-go]');
+      for(var q=0;q<bks.length;q++){
+        if(!/^(start|home|subj:|unit:|lesson:|grade:)/.test(bks[q].getAttribute('data-go')||'')){
+          var pz=nav.querySelector('.navbar2-path'); if(pz) pz.remove(); return; } }
       var seg=[];
       var sVer=(POS.s&&nameOf(POS.s))?POS.s:(MAP[POS.sName]||''); if(sVer){ var vn=nameOf(sVer); if(vn) POS.sName=vn; } var sGo=sVer?('subj:'+sVer):''; var ub=nav.querySelector('button.back[data-go^="unit:"]'); var uGo=ub?(ub.getAttribute('data-go')||''):(POS.u!=null?('unit:'+POS.u):''); if(POS.sName) seg.push({t:POS.sName,go:sGo});
       if(POS.uLab) seg.push({t:POS.uLab,go:(POS.lLab?uGo:'')});
