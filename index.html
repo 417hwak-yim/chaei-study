@@ -26660,7 +26660,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-30 (97)';
+const APPBUILD='2026-12-30 (98)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -33621,6 +33621,10 @@ try{
   try{ POS=JSON.parse(localStorage.getItem(KEY)||'{}')||{}; }catch(e){ POS={}; }
   function save(){ try{ localStorage.setItem(KEY,JSON.stringify(POS)); }catch(e){} } var MKEY='navbar2-map', MAP={}; try{ MAP=JSON.parse(localStorage.getItem(MKEY)||'{}')||{}; }catch(e){ MAP={}; } function harvest(){ try{ var es=document.querySelectorAll('#app .subjcard[data-go^="subj:"]'); if(!es.length) return; var ch=false; for(var i=0;i<es.length;i++){ var id=(es[i].getAttribute('data-go')||'').slice(5), nb=es[i].querySelector('b'); if(!nb) continue; var nm=(nb.textContent||'').trim(); if(nm && MAP[nm]!==id){ MAP[nm]=id; ch=true; } } if(ch){ try{ localStorage.setItem(MKEY,JSON.stringify(MAP)); }catch(e){} } }catch(e){} }
 
+  /* NAVFIX 2026-12-30: 띠의 과목 이름과 실위치가 따로 노는 것을 막아요. */
+  function nameOf(id){ try{ if(!id) return ''; for(var k in MAP){ if(MAP[k]===id) return k; } }catch(e){} return ''; }
+  function idOf(nm){ try{ return (nm&&MAP[nm])||''; }catch(e){} return ''; }
+
   function note(k){
     k=String(k||''); var m;
     if(k==='start'){ POS={}; }
@@ -33639,7 +33643,7 @@ try{
     try{
       harvest(); var b=e.target&&e.target.closest&&e.target.closest('[data-go]'); if(!b) return;
       var g=b.getAttribute('data-go')||'', t=(b.textContent||'').replace(/\s+/g,' ').trim(), m, mm;
-      if(/^start$/.test(g)){ POS={}; save(); return; } if(/^subj:/.test(g)){ note(g); var sn=t.split(/[0-9]/)[0].trim(); if(sn) POS.sName=sn; save(); } if(/^today:/.test(g)){ var bb=b.querySelector('b'), tw=b.querySelector('.tw'), tl=b.querySelector('.tl'); if(bb) POS.sName=(bb.textContent||'').trim(); var cm=/--u:\s*(#[0-9A-Fa-f]{3,8})/.exec(b.getAttribute('style')||''); if(cm) POS.sColor=cm[1]; var twt=tw?(tw.textContent||'').replace(/\s+/g,' ').trim():''; var tk=twt?twt.split(' '):[]; var li=-1; for(var z=tk.length-1;z>=0;z--){ if(/[0-9]/.test(tk[z])){ li=z; break; } } var ul=''; if(li>=0){ ul=tk[li]; if(/^[0-9]+$/.test(tk[li]) && li>0 && !/[0-9]/.test(tk[li-1]) && !/^(심화|기본|교재)$/.test(tk[li-1])) ul=tk[li-1]+' '+tk[li]; } POS.uLab=ul; var ltx=tl?(tl.textContent||''):''; var nx=tl&&tl.querySelector('.tnext'); if(nx) ltx=ltx.replace(nx.textContent||'',''); var lms=ltx.match(/\d+\s*차시/g); POS.lLab=lms?lms[lms.length-1].replace(/\s+/g,''):''; POS.u=null; save(); return; } if((m=/^unit:(\d+)$/.exec(g))){
+      if(/^start$/.test(g)){ POS={}; save(); return; } if(/^subj:/.test(g)){ note(g); var sid=g.slice(5), sn=nameOf(sid)||t.split(/[0-9]/)[0].trim(); if(sn) POS.sName=sn; save(); } if(/^today:/.test(g)){ var bb=b.querySelector('b'), tw=b.querySelector('.tw'), tl=b.querySelector('.tl'); if(bb){ POS.sName=(bb.textContent||'').trim(); var tid=idOf(POS.sName); if(tid) POS.s=tid; else delete POS.s; } var cm=/--u:\s*(#[0-9A-Fa-f]{3,8})/.exec(b.getAttribute('style')||''); if(cm) POS.sColor=cm[1]; var twt=tw?(tw.textContent||'').replace(/\s+/g,' ').trim():''; var tk=twt?twt.split(' '):[]; var li=-1; for(var z=tk.length-1;z>=0;z--){ if(/[0-9]/.test(tk[z])){ li=z; break; } } var ul=''; if(li>=0){ ul=tk[li]; if(/^[0-9]+$/.test(tk[li]) && li>0 && !/[0-9]/.test(tk[li-1]) && !/^(심화|기본|교재)$/.test(tk[li-1])) ul=tk[li-1]+' '+tk[li]; } POS.uLab=ul; var ltx=tl?(tl.textContent||''):''; var nx=tl&&tl.querySelector('.tnext'); if(nx) ltx=ltx.replace(nx.textContent||'',''); var lms=ltx.match(/\d+\s*차시/g); POS.lLab=lms?lms[lms.length-1].replace(/\s+/g,''):''; POS.u=null; save(); return; } if((m=/^unit:(\d+)$/.exec(g))){
         note(g); if(/\bback\b/.test(b.className||'')){ save(); return; } mm=/^\s*(\d+\s*단원|Day\s*\d+|Level\s*\d+|\d+\s*마당|\d+\s*권)/.exec(t);
         if(mm) POS.uLab=(/단원|마당|권/.test(mm[1])?mm[1].replace(/\s+/g,''):mm[1].replace(/\s+/g,' ').trim()); save();
       }
@@ -33657,7 +33661,7 @@ try{
       var h1=A.querySelector('h1'); if(!h1) return;
       var m=/채이의\s+(.+?)\s+공부/.exec(h1.textContent||''); if(!m) return;
       var changed=false;
-      if(POS.sName!==m[1]){ POS.sName=m[1]; changed=true; }
+      if(!(POS.s&&nameOf(POS.s)) && POS.sName!==m[1]){ POS.sName=m[1]; changed=true; }
       var c=A.querySelector('[style*="--u"]');
       if(c){ var cm=/--u:\s*(#[0-9A-Fa-f]{3,8})/.exec(c.getAttribute('style')||'');
         if(cm && POS.sColor!==cm[1]){ POS.sColor=cm[1]; changed=true; } }
@@ -33670,7 +33674,7 @@ try{
     try{
       sniff(); harvest();
       var nav=document.querySelector('#app .topnav'); if(!nav) return;
-      var bk=nav.querySelector('button.back[data-go^="subj:"]'); if(bk){ var bid=(bk.getAttribute('data-go')||'').slice(5); if(bid&&POS.s!==bid){ POS.s=bid; save(); } } var bs=nav.querySelectorAll('button.back');
+      var bk=nav.querySelector('button.back[data-go^="subj:"]'); if(bk){ var bid=(bk.getAttribute('data-go')||'').slice(5); if(bid){ var bn=nameOf(bid); if(POS.s!==bid||(bn&&POS.sName!==bn)){ POS.s=bid; if(bn) POS.sName=bn; save(); } } } var bs=nav.querySelectorAll('button.back');
       for(var i=0;i<bs.length;i++){
         var b=bs[i], g=b.getAttribute('data-go')||'', t=(b.textContent||'');
         if(b.dataset.navbar2==='1') continue;
@@ -33688,7 +33692,7 @@ try{
   function paint(nav){
     try{
       var seg=[];
-      var sGo=POS.s?('subj:'+POS.s):(MAP[POS.sName]?('subj:'+MAP[POS.sName]):''); var ub=nav.querySelector('button.back[data-go^="unit:"]'); var uGo=ub?(ub.getAttribute('data-go')||''):(POS.u!=null?('unit:'+POS.u):''); if(POS.sName) seg.push({t:POS.sName,go:sGo});
+      var sVer=(POS.s&&nameOf(POS.s))?POS.s:(MAP[POS.sName]||''); if(sVer){ var vn=nameOf(sVer); if(vn) POS.sName=vn; } var sGo=sVer?('subj:'+sVer):''; var ub=nav.querySelector('button.back[data-go^="unit:"]'); var uGo=ub?(ub.getAttribute('data-go')||''):(POS.u!=null?('unit:'+POS.u):''); if(POS.sName) seg.push({t:POS.sName,go:sGo});
       if(POS.uLab) seg.push({t:POS.uLab,go:(POS.lLab?uGo:'')});
       if(POS.lLab) seg.push({t:POS.lLab,go:''});
       var p=nav.querySelector('.navbar2-path');
