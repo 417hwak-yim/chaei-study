@@ -26333,7 +26333,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-30 (95)';
+const APPBUILD='2026-12-30 (96)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -29496,11 +29496,14 @@ try{
       try{ persist(); }catch(e){}
     }
     g=+B.g; flat=PCFLAT(g,SL,NO4); n=B.i;
-    var cap=PCWD(PDAY(B.d),PTODAY(),k), moved=0;
-    while(moved<cap&&gd++<600){
+    /* PCSKIP 2026-12-30: 이미 끝낸 칸은 하루 한 칸 제한 없이 한 번에 건너뛰어요.
+       전에는 하루 한 칸씩만 넘어가서, 앞질러 해 둔 칸이 열다섯이면 열닷새 동안
+       매일 이미 끝낸 차시가 또 올라와 「완료」로만 보였어요.
+       건너뛰는 칸은 전부 실제로 끝낸 칸이라, 안 한 공부가 넘어갈 일은 없어요. */
+    while(gd++<4000){
       if(n>=flat.length){ var ng=PCNEXTG(k,g); if(ng==null) break; n-=flat.length; g=ng; flat=PCFLAT(g,SL,NO4); if(!flat.length) break; continue; }
       var c0=flat[n]; if(!prog[c0.u.id+'-'+c0.l]) break;   /* 아직 안 한 칸에서 멈춰요 */
-      n++; moved++;
+      n++;
     }
     while(n>=flat.length&&gd++<640){ var ng2=PCNEXTG(k,g); if(ng2==null) break; n-=flat.length; g=ng2; flat=PCFLAT(g,SL,NO4); }
     return {d:dkey(new Date()),g:g,i:n};
@@ -30847,11 +30850,11 @@ try{
       var P = (typeof STATE !== 'undefined' && STATE.pace) ? STATE.pace[k] : null;
       if (P && typeof GRADES !== 'undefined' && GRADES[P.g]) {
         var tk = dkey(new Date());
-        if (P.d !== tk) {
+        if (true) {   /* PCSKIP 2026-12-30: 오늘 이미 한 번 맞췄더라도, 끝낸 칸에 서 있으면 바로 넘어가요 */
           var sl = SL || PCSL(k), no4 = (NO4 === undefined) ? PCNO4(k) : NO4;
-          var cap = PCWD(PDAY(P.d), PTODAY(), k);     /* 지나간 공부날 만큼이 최대예요 */
-          var g = +P.g, flat = PCFLAT(g, sl, no4), x = P.i, moved = 0, guard = 0;
-          while (moved < cap && guard++ < 500) {
+          /* PCSKIP 2026-12-30: 끝낸 칸은 하루 한 칸 제한 없이 한 번에 건너뛰어요 */
+          var g = +P.g, flat = PCFLAT(g, sl, no4), x = P.i, guard = 0;
+          while (guard++ < 4000) {
             if (x >= flat.length) {                    /* 한 권을 다 끝냈으면 다음 권으로 */
               var ng = PCNEXTG(k, g);
               if (ng == null) break;
@@ -30861,7 +30864,7 @@ try{
             }
             var c = flat[x];
             if (!prog[c.u.id + '-' + c.l]) break;      /* 아직 안 한 칸이면 여기서 멈춰요 */
-            x++; moved++;
+            x++;
           }
           STATE.pace[k] = { d: tk, g: g, i: x };
           try { persist(); } catch (e) {}
