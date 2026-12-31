@@ -24030,6 +24030,222 @@ document.head.insertAdjacentHTML('beforeend', '<style>'
 })();
 </script>
 <!-- ===== 사회 5-1 끝 ===== -->
+<script>
+/* ===== STSAY 2027-01-01 =====
+   영어 동화 「이야기 읽기」: 영어를 듣고 우리말로 옮겨 말한 뒤에 한글을 봐요.
+
+   화면에 새로 만드는 자리가 없어요. 이미 있는 단추 줄(.strd)에 🎤 하나만 끼우고,
+   「한글로 보기」는 말하기 전까지 자물쇠로 잠가 둬요. 단추 개수와 자리는 늘 같아요.
+   말하는 동안에는 🎤 글자만 「⏹ 다 말했어요」로 바뀌어요
+   (「읽어 주기 ↔ 그만 듣기」와 같은 방식이라 아이에게 익숙해요).
+
+   앱은 번역이 맞는지 가리지 않아요. 옳은 답이 여럿이라 기계가 가릴 수 없고,
+   틀렸다고 찍으면 입을 닫아요. 내가 말한 것은 한글 면에 얹어 스스로 견주게 해요.
+   마이크가 없거나 두 번 안 들리면 잠금을 풀어요. 길이 막히면 안 돼요.
+   소리는 저장하지 않고 글자만 남겨요.  ?nostsay=1 로 끌 수 있어요.
+*/
+(function () {
+  if (window.__STSAY) return;
+  window.__STSAY = 1;
+  try { if (/nostsay=1/.test(location.search)) return; } catch (e) {}
+
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var SAID = {}, OPEN = {}, MISS = {};
+  var rec = null, recKey = '', listening = false, curKey = '';
+
+  var CSS =
+    /* 잠긴 「한글로 보기」 — 흐리되 글씨는 읽히게 (대비 5:1 쯤) */
+    '.strd .stbtn.sslock{background:#EFE9DD !important;color:#5E5342 !important;' +
+    'box-shadow:none !important;cursor:default}' +
+    '.strd button.ssrec{background:#C0392B !important;color:#fff !important}' +
+    '.ssst{flex:0 0 100%;margin:6px 0 0;font-size:12.5px;line-height:1.5;' +
+    'color:#8A7757;text-align:center}' +
+    '.ssmine{margin:0 0 10px;padding:9px 11px;border-radius:11px;background:#F4ECDC;' +
+    'border:1px solid #E0D2B4;font-size:14px;line-height:1.65;color:#4A3B2A;white-space:pre-wrap}' +
+    '.ssmine b{display:block;font-size:11.5px;color:#8A7757;margin-bottom:3px;font-weight:700}';
+  try { var s = document.createElement('style'); s.textContent = CSS; document.head.appendChild(s); } catch (e) {}
+
+  function K(id, n) { return id + ':' + n; }
+  function E(t) {
+    return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  function row() { return document.querySelector('#stfw .stfa1 .strd'); }
+  function lockBtn() { return document.querySelector('#stfw .stfa1 .strd .stbtn'); }
+  function micBtn() { return document.querySelector('#stfw .stfa1 .strd [data-ssmic]'); }
+  function stat() { return document.querySelector('#stfw .stfa1 .strd .ssst'); }
+
+  function stopRec() {
+    listening = false;
+    if (rec) { try { rec.onend = null; rec.onresult = null; rec.stop(); } catch (e) {} rec = null; }
+  }
+  try { window.addEventListener('pagehide', stopRec); } catch (e) {}
+
+  function say(t) {
+    var p = stat();
+    if (!t) { if (p) p.remove(); return; }
+    if (!p) { var r = row(); if (!r) return; p = document.createElement('p'); p.className = 'ssst'; r.appendChild(p); }
+    if (p.textContent !== t) p.textContent = t;
+  }
+
+  /* 한글 면 맨 위에 「내가 말한 것」을 얹어요 (앞면은 하나도 안 늘어나요) */
+  function mine(k) {
+    var back = document.querySelector('#stfw .stbk2');
+    if (!back) return;
+    var old = back.querySelector('.ssmine');
+    var t = SAID[k] || '';
+    if (!t) { if (old) old.remove(); return; }
+    if (old) { if (old.getAttribute('data-t') !== t) { old.setAttribute('data-t', t); old.innerHTML = '<b>내가 말한 것</b>' + E(t); } return; }
+    var d = document.createElement('div');
+    d.className = 'ssmine';
+    d.setAttribute('data-t', t);
+    d.innerHTML = '<b>내가 말한 것</b>' + E(t);
+    back.insertBefore(d, back.firstChild);
+  }
+
+  /* 2바퀴(혼자 읽어요)는 이미 1바퀴에서 옮겨 말한 뒤라 잠그지 않아요 */
+  function lap2() {
+    try {
+      var box = document.getElementById('stbox');
+      var p = box && box.parentNode;
+      return !!(p && /2바퀴/.test(p.textContent || ''));
+    } catch (e) { return false; }
+  }
+
+  function paint() {
+    var k = curKey, b = lockBtn(), m = micBtn();
+    if (!b || !m) return;
+    var done = !!OPEN[k] || lap2(), said = SAID[k] || '';
+    if (!b.getAttribute('data-sstext')) b.setAttribute('data-sstext', b.textContent);
+    var base = b.getAttribute('data-sstext');
+    /* 값이 달라질 때만 써요. 같은 값을 다시 쓰면 관찰기가 저를 또 깨워 끝없이 돌아요 */
+    var want = done ? base : '🔒 ' + base;
+    if (b.textContent !== want) b.textContent = want;
+    if (b.disabled !== !done) b.disabled = !done;
+    b.classList.toggle('sslock', !done);
+    var mw = listening ? '⏹ 다 말했어요' : (said ? '🎤 다시 말하기' : '🎤 말하기');
+    if (m.textContent !== mw) m.textContent = mw;
+    m.classList.toggle('ssrec', !!listening);
+    var md = listening ? false : !SR;
+    if (m.disabled !== md) m.disabled = md;
+    mine(k);
+  }
+
+  function unlock() { OPEN[curKey] = 1; stopRec(); say(''); paint(); }
+
+  function start(k) {
+    if (!SR) { unlock(); return; }
+    stopRec();
+    SAID[k] = '';
+    var r;
+    try { r = new SR(); } catch (e) { say('마이크를 쓸 수 없어요.'); unlock(); return; }
+    rec = r; recKey = k;
+    r.lang = 'ko-KR'; r.interimResults = true; r.continuous = true;
+    r.onresult = function (ev) {
+      var fin = '', itm = '';
+      for (var i = ev.resultIndex; i < ev.results.length; i++) {
+        if (ev.results[i].isFinal) fin += ev.results[i][0].transcript;
+        else itm += ev.results[i][0].transcript;
+      }
+      if (fin) SAID[k] = (SAID[k] ? SAID[k] + ' ' : '') + fin.trim();
+      say(itm ? '… ' + itm : (SAID[k] || '듣고 있어요. 천천히 말해도 돼요.'));
+    };
+    r.onerror = function (ev) {
+      listening = false; rec = null;
+      if (ev && ev.error === 'not-allowed') { say('마이크가 막혀 있어요. 한글을 열어 둘게요.'); unlock(); }
+      else { say('잘 안 들렸어요. 🎤 를 다시 눌러 봐요.'); paint(); }
+    };
+    r.onend = function () {
+      if (recKey !== k) return;
+      listening = false; rec = null;
+      /* 마이크가 막혀 onerror 가 이미 풀어 둔 경우엔 그 안내를 덮어쓰지 않아요 */
+      if (OPEN[k]) { paint(); return; }
+      if (SAID[k]) { say(''); unlock(); }
+      else {
+        MISS[k] = (MISS[k] || 0) + 1;
+        if (MISS[k] >= 2) { say('소리가 안 들려서 한글을 열어 둘게요.'); unlock(); }
+        else { say('아무 말도 못 들었어요. 🎤 를 한 번 더 눌러 봐요.'); paint(); }
+      }
+    };
+    try { r.start(); } catch (e) { say('마이크를 열 수 없어요. 한글을 열어 둘게요.'); unlock(); return; }
+    listening = true;
+    say('듣고 있어요. 천천히 말해도 돼요.');
+    paint();
+  }
+
+  function deco(id, n) {
+    stopRec();
+    curKey = K(id, n);
+    watch();
+    fit();
+    /* 줄이 늦게 생기는 경우를 대비해 몇 번 더 (관찰기가 못 보는 경우 보험) */
+    [60, 200, 600].forEach(function (ms) { setTimeout(function () { try { fit(); } catch (e) {} }, ms); });
+  }
+
+  /* 단추 줄(.strd)은 「읽어 주기」 층이 나중에 만들어요. 그래서 순서에 기대지 않고,
+     줄이 나타나는 것을 지켜보다가 그때 🎤 를 끼워요. */
+  function fit() {
+    var r = row();
+    if (!r || !curKey) return;
+    var m = r.querySelector('[data-ssmic]');
+    if (!m) {
+      m = document.createElement('button');
+      m.type = 'button';
+      m.setAttribute('data-ssmic', '1');
+      /* 줄의 다른 단추와 같은 생김새를 쓰려고 class 를 주지 않아요 */
+      var b = r.querySelector('.stbtn');
+      if (b) r.insertBefore(m, b); else r.appendChild(m);
+      m.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (listening) { stopRec(); if (SAID[curKey]) { say(''); unlock(); } else paint(); }
+        else start(curKey);
+      });
+    }
+    paint();
+  }
+
+  /* 동화 상자만 지켜봐요. 겹쳐 돌지 않게 한 번에 하나만 */
+  var busy = false, mo = null;
+  function watch() {
+    var box = document.getElementById('stbox');
+    if (!box || box.__ssmo) return;
+    box.__ssmo = 1;
+    try {
+      mo = new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        try { fit(); } catch (e) {}
+        busy = false;
+      });
+      mo.observe(box, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
+  function wrap(f) {
+    if (!f || f.__stsay) return f;
+    var w = function (id, n) {
+      stopRec();
+      var r = f.apply(this, arguments);
+      try { deco(id, n); } catch (e) {}
+      return r;
+    };
+    w.__stsay = 1;
+    return w;
+  }
+  var cur = window.__stPage;
+  if (typeof cur === 'function') { try { window.__stPage = wrap(cur); } catch (e) {} }
+  else {
+    var held;
+    try {
+      Object.defineProperty(window, '__stPage', {
+        configurable: true, enumerable: true,
+        get: function () { return held; },
+        set: function (f) { held = (typeof f === 'function') ? wrap(f) : f; }
+      });
+    } catch (e) {}
+  }
+})();
+</script>
+
 <script id="bootone-b">
 /* ===== 겹 모으기 2026-12-10 (2/2) =====
    층이 다 올라왔어요. 모아 둔 부탁을 여기서 한 번만 그려요. */
@@ -27238,7 +27454,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-31 (107)';
+const APPBUILD='2027-01-01 (108)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
@@ -29170,7 +29386,7 @@ function reset(id){ S={id:id, lap:1, solo:{}, asked:{}, seen:{}}; }
 function head(box,n,total){
   var old=box.querySelector('.stlap'); if(old) old.remove();
   var d=document.createElement('div'); d.className='stlap';
-  d.innerHTML=(S.lap===1?'🎧 <b>1바퀴</b> · 들으며 읽어요':'📖 <b>2바퀴</b> · 혼자 읽어요')
+  d.innerHTML=(S.lap===1?'🎧 <b>1바퀴</b> · 듣고 우리말로 옮겨 말해요':'📖 <b>2바퀴</b> · 혼자 읽어요')
     +'';
   var pic=box.querySelector('.stpic');
   if(pic) box.insertBefore(d,pic); else box.insertBefore(d,box.firstChild);
