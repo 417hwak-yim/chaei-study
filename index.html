@@ -20534,11 +20534,13 @@ details .row > .btn,details .row > label.btn{white-space:normal!important;word-b
 #app .stkline > span:not(.stk){word-break:break-all!important}
 /* 과목 화면 아래 '도장 n / m · 지도 보기' 칸은 빼요 (도장 지도는 쓰지 않아요. 차시 도장 기록·단원 카드의 도장 표시는 그대로) */
 #app .smapmini{display:none!important}
-#totop{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:50px;height:50px;padding:0;border:0;border-radius:50%;
+/* TOPARROW 2026-12-31: 두 공부방 같은 자리·같은 크기. 손을 떼고 잠시 있으면 흐려져서 글을 가리지 않아요. */
+#totop{position:fixed;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:50;width:44px;height:44px;padding:0;border:0;border-radius:50%;
   background:rgba(30,42,74,.42);color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;
   transform:translateY(14px);transition:opacity .25s,transform .25s;-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}
-#totop.on{opacity:1;pointer-events:auto;transform:translateY(0)}
-#totop svg{width:26px;height:26px}
+#totop.on{opacity:.92;pointer-events:auto;transform:translateY(0)}
+#totop.on.idle{opacity:.3}
+#totop svg{width:23px;height:23px}
 .a-dangle,.trscene.trtree .trslot > .tra.a-dangle{transform-origin:50% 50%!important;animation:adg2 5.5s ease-in-out infinite!important}
 /* 줄 길이는 애니메이션이 바꿔요(여기에 !important로 높이를 고정하면 줄이 거미와 함께 통째로 움직여요) — 줄 윗끝은 제자리, 거미만 오르락내리락 */
 .a-dangle::before,.trscene.trtree .trslot > .tra.a-dangle::before{animation:adg2t 5.5s ease-in-out infinite!important}
@@ -20567,10 +20569,17 @@ details .row > .btn,details .row > label.btn{white-space:normal!important;word-b
     busy = false;
     var H = document.documentElement.scrollHeight, v = window.innerHeight, y = window.scrollY || window.pageYOffset;
     var main = !!document.getElementById('hero'), cover = document.querySelector('.modal,.qrov,#gacha');
-    var on = H > v * 2.2 && y + v >= H - v * 0.6 && !main && !cover;
+    /* TOPARROW 2026-12-31: 한 화면 넘게 내려가면 언제든 보여요.
+       예전에는 거의 바닥까지 가야 나와서, 어떤 차시에만 있는 것처럼 보였어요. */
+    /* TOPARROW2 2026-12-31: 처음 화면·과목 화면에서도 나와요 (어디서든 같이). */
+    void main;
+    var on = H > v * 1.6 && y > v * 0.7 && !cover;
     b.classList.toggle('on', on);
   }
-  function req() { if (!busy) { busy = true; requestAnimationFrame(check); } }
+  var idleT = 0;
+  function wake() { b.classList.remove('idle'); clearTimeout(idleT); idleT = setTimeout(function () { b.classList.add('idle'); }, 1600); }
+  function req() { wake(); if (!busy) { busy = true; requestAnimationFrame(check); } }
+  b.addEventListener('pointerdown', wake);
   window.addEventListener('scroll', req, { passive: true });
   window.addEventListener('resize', req);
   new MutationObserver(req).observe(document.getElementById('app') || document.body, { childList: true });
@@ -26674,7 +26683,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2026-12-31 (102)';
+const APPBUILD='2026-12-31 (103)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
