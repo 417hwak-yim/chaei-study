@@ -18097,7 +18097,23 @@ window.__FEBBG='<defs> <linearGradient id="feb_bmat" x1="0" y1="0" x2="0" y2="1"
     /* 1월 올드 랭 사인 가락 (위키미디어 공용 MIDI 에서 읽음, 9음 올림, 16분음표 칸) */
     const WVN = [0,67,0,0,0,72,0,0,0,0,0,0,0,71,0,0,0,72,0,0,0,0,0,72,0,76,0,0,0,74,0,0,0,0,0,0,0,72,0,0,0,74,0,0,0,76,0,0,0,74,0,0,0,72,0,0,0,72,0,0,0,0,0,72,0,76,0,0,0,0,0,0,0,79,0,0,0,81,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,81,0,0,0,79,0,0,0,0,0,0,0,76,0,0,0,76,0,0,0,0,0,76,0,72,0,0,0,74,0,0,0,0,0,0,0,72,0,0,0,74,0,0,0,76,0,0,0,74,0,0,0,72,0,0,0,0,0,69,0,69,0,0,0,69,0,0,0,0,0,0,0,67,0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,81,0,0,0,79,0,0,0,0,0,0,0,76,0,0,0,76,0,0,0,0,0,76,0,72,0,0,0,74,0,0,0,0,0,0,0,72,0,0,0,74,0,0,0,81,0,0,0,81,0,0,0,79,0,0,0,76,0,0,0,0,0,76,0,76,0,0,0,0,0,0,0,79,0,0,0,81,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,84,0,0,0,79,0,0,0,0,0,0,0,76,0,0,0,76,0,0,0,0,0,76,0,72,0,0,0,74,0,0,0,0,0,0,0,72,0,0,0,74,0,0,0,76,0,0,0,74,0,0,0,72,0,0,0,0,0,69,0,69,0,0,0,69,0,0,0,0,0,0,0,67,0,0,0,72,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];
     /* 11월 플루트(살짝 떨리는 부드러운 소리) · 퉁기는 기타 · 부엉이 */
-    function flute(m, t, v, dur) { const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), vb = ac.createOscillator(), vg = ac.createGain();
+    /* 대금: 굵은 대나무 피리. 숨소리가 섞이고 음을 길게 끌어요. 떨림은 늦게 들어옵니다 */
+    let _nzb = null;
+    function nzbuf() { if (!_nzb) { _nzb = ac.createBuffer(1, Math.round(ac.sampleRate * 1.6), ac.sampleRate); const d = _nzb.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; } return _nzb; }
+    function daegeum(m, t, v, dur) { const f = mf(m), g = ac.createGain(), lp = ac.createBiquadFilter(), vb = ac.createOscillator(), vg = ac.createGain();
+      vb.frequency.value = 4.8; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(f * .009, t + .30); vb.connect(vg);
+      [[1, 1, 'sine'], [2, .22, 'sine'], [3, .07, 'triangle']].forEach(p => { const o = ac.createOscillator(), og = ac.createGain();
+        o.type = p[2]; o.frequency.setValueAtTime(f * p[0] * .995, t); o.frequency.linearRampToValueAtTime(f * p[0], t + .06); vg.connect(o.frequency);
+        og.gain.value = p[1]; o.connect(og); og.connect(g); o.start(t); o.stop(t + dur + .12); });
+      vb.start(t); vb.stop(t + dur + .12);
+      lp.type = 'lowpass'; lp.frequency.value = f * 6; lp.Q.value = .5;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .075); g.gain.setValueAtTime(v, Math.max(t + .08, t + dur - .10)); g.gain.linearRampToValueAtTime(.0001, t + dur + .05);
+      g.connect(lp); lp.connect(mus);
+      const n = ac.createBufferSource(), bf = ac.createBiquadFilter(), ng = ac.createGain();
+      n.buffer = nzbuf(); n.loop = true; bf.type = 'bandpass'; bf.frequency.value = f * 2.6; bf.Q.value = .8;
+      ng.gain.setValueAtTime(0, t); ng.gain.linearRampToValueAtTime(v * .30, t + .04); ng.gain.linearRampToValueAtTime(v * .09, t + .20); ng.gain.linearRampToValueAtTime(.0001, t + dur + .04);
+      n.connect(bf); bf.connect(ng); ng.connect(mus); n.start(t); n.stop(t + dur + .06); }
+function flute(m, t, v, dur) { const o = ac.createOscillator(), o2 = ac.createOscillator(), g = ac.createGain(), g2 = ac.createGain(), vb = ac.createOscillator(), vg = ac.createGain();
       o.type = 'sine'; o2.type = 'triangle'; o.frequency.value = o2.frequency.value = mf(m); vb.frequency.value = 5; vg.gain.value = mf(m) * .006; vb.connect(vg); vg.connect(o.frequency); vg.connect(o2.frequency);
       g2.gain.value = .35; o2.connect(g2); g2.connect(g); o.connect(g); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .07); g.gain.setValueAtTime(v, t + dur * .6); g.gain.exponentialRampToValueAtTime(.0001, t + dur); g.connect(mus);
       [o, o2, vb].forEach(x => { x.start(t); x.stop(t + dur + .05); }); }
@@ -18120,15 +18136,27 @@ window.__FEBBG='<defs> <linearGradient id="feb_bmat" x1="0" y1="0" x2="0" y2="1"
         x: (i, t) => { const m = WVN[i]; if (!m) return;
           let L = 1; while (L < 10 && !WVN[(i + L) % WVN.length]) L++;
           if (L >= 4) { pluck(m - 12, t, .040, Math.min(1.1, .10 * L));
-            if (L >= 6) bell(m + 12, t + .02, .028, .7); } } }
+            if (L >= 6) bell(m + 12, t + .02, .028, .7); } } },
+      /* 2월: 달넘세 (경상도 전래동요, 국립국악원 교과서 표준악보집 44번).
+         자진모리 3소박 4박 - 한 칸이 8분음표 하나, 한 줄이 12칸. 메기고 받기를 번갈아요 */
+      ln: { sp: .22, w: 'dae', v: .075, d: .9, n: [
+        69,_,_, 69,_, 64, 69, 69,_, 69,_,_,          /* 달넘세 달넘세 */
+        69,_, 72, 72,_, 69, 69, 69,_, 69,_,_,        /* 어화칭칭 달넘세 */
+        69, 72, 72, 69,_, 69, 69, 69, 69, 69,_,_,    /* 달이나 쿵쿵 넘어 보세 */
+        69,_, 72, 72,_, 69, 69, 69,_, 69,_,_,        /* 어화칭칭 달넘세 */
+        72, 69,_, 69,_, 72, 69, 69, 67, 64,_,_,      /* 해도 넘고 달도 넘고 */
+        69,_, 72, 72,_, 69, 69, 69,_, 69,_,_,        /* 어화칭칭 달넘세 */
+        69, 72, 72, 69,_, 69, 69, 69, 69, 69,_,_,    /* 달이나 쿵쿵 넘어 보세 */
+        69,_, 72, 72,_, 69, 69, 69,_, 69,_,_,        /* 어화칭칭 달넘세 */
+        _,_,_,_,_,_ ] }
     };
-    function tick() { const S2 = SONG[kind]; if (!S2) return; while (nt < ac.currentTime + .35) { const i = step % S2.n.length, m = S2.n[i]; if (m) { if (S2.w === 'flute') { let L = 1; while (L < 4 && !S2.n[(i + L) % S2.n.length]) L++; flute(m, nt, S2.v, S2.sp * L * .95 + .15); } else if (S2.w === 'box') { let L = 1; while (L < 10 && !S2.n[(i + L) % S2.n.length]) L++; musicbox(m, nt, S2.v, S2.sp * L); } else bell(m, nt, S2.v, S2.d); } if (S2.x) S2.x(i, nt); nt += S2.sp; step++; } }
+    function tick() { const S2 = SONG[kind]; if (!S2) return; while (nt < ac.currentTime + .35) { const i = step % S2.n.length, m = S2.n[i]; if (m) { if (S2.w === 'dae') { let L = 1; while (L < 4 && !S2.n[(i + L) % S2.n.length]) L++; daegeum(m, nt, S2.v, S2.sp * L * .96); } else if (S2.w === 'flute') { let L = 1; while (L < 4 && !S2.n[(i + L) % S2.n.length]) L++; flute(m, nt, S2.v, S2.sp * L * .95 + .15); } else if (S2.w === 'box') { let L = 1; while (L < 10 && !S2.n[(i + L) % S2.n.length]) L++; musicbox(m, nt, S2.v, S2.sp * L); } else bell(m, nt, S2.v, S2.d); } if (S2.x) S2.x(i, nt); nt += S2.sp; step++; } }
     function stop() { if (!ac || !on) return; on = false; clearInterval(tm); const t = ac.currentTime, old = live; live = []; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(bus.gain.value, t); bus.gain.linearRampToValueAtTime(0, t + .4); setTimeout(() => old.forEach(n => { try { n.stop(); } catch (e) {} }), 600); }
     function start(k) { if (off() || !ensure()) return; const was = on; if (on) { if (kind === k) return; stop(); } kind = k; on = true; step = 0;
       setTimeout(() => { if (!on || kind !== k) return; try { ac.resume(); } catch (e) {}
         if (k === 'hw') { drone([55, 55.4, 82.4], 'sawtooth', .045, 280); wind(.03, 500); }
         else if (k === 'fa') { drone([87.3, 130.8], 'sine', .018, 700); wind(.014, 650); }
-        else if (k === 'wv') { /* 1월은 오르골 가락만, 웅- 소리 없이 */ }
+        else if (k === 'wv' || k === 'ln') { /* 1월은 오르골 가락만, 웅- 소리 없이 */ }
         else { drone([174.6, 220, 261.6], 'sine', .022, 1200); }
         const t = ac.currentTime; nt = t + .3; bus.gain.cancelScheduledValues(t); bus.gain.setValueAtTime(0, t); bus.gain.linearRampToValueAtTime(.8, t + 1.5); clearInterval(tm); tm = setInterval(tick, 100); tick(); }, was ? 650 : 0); }
     /* 1월 소품 톡: 배음 셋에 여운을 길게 — 오르골과 같은 울림이라 가락에 묻어나요 */
@@ -18153,7 +18181,7 @@ window.__FEBBG='<defs> <linearGradient id="feb_bmat" x1="0" y1="0" x2="0" y2="1"
     const bg = /trhw/.test(sc.innerHTML) ? 'hw' : /trxm/.test(sc.innerHTML) ? 'xm' : /trwv/.test(sc.innerHTML) ? 'wv' : /trln/.test(sc.innerHTML) ? 'ln' : 'fa', sp = bg === 'hw' ? ['✦', '🦇', '✦'] : bg === 'xm' ? ['✨', '❄️', '✨'] : bg === 'wv' ? ['✨', '❄️', '✨'] : bg === 'ln' ? ['✨', '🧧', '✨'] : ['✨', '🍂', '✨'];
     sp.forEach((c, i) => { const s = document.createElement('span'); s.className = 'trspark'; s.textContent = c; s.style.left = el.style.left; s.style.top = el.style.top; s.style.color = bg === 'hw' ? '#FFB020' : '#FFE066'; s.style.setProperty('--dx', ((i - 1) * 28) + 'px'); s.style.setProperty('--dy', (-24 - (i % 2) * 14) + 'px'); sc.appendChild(s); setTimeout(() => s.remove(), 850); });
     try { if (!SND.off()) { if (bg === 'wv') SND.bellUp(BLIP[bg]); else SND.blip(BLIP[bg][Math.floor(Math.random() * 4)]); } } catch (x) {} });
-  const SNDNAME = { hw: '으스스한 소리', fa: '가을 숲 소리', xm: '캐럴 소리', wv: '새해 오르골', ln: '설날 마당 소리' };
+  const SNDNAME = { hw: '으스스한 소리', fa: '가을 숲 소리', xm: '캐럴 소리', wv: '작별 (올드 랭 사인)', ln: '달넘세' };
   function sndBtn(bg) { const b = document.querySelector('#app .trsnd'); if (!b) return; const lab = () => { b.textContent = SND.playing() ? '🔊 ' + SNDNAME[bg] + ' 끄기' : '🔈 ' + SNDNAME[bg] + ' 켜기'; };
     b.onclick = () => { if (SND.playing()) { SND.setOff(1); SND.stop(); } else { SND.setOff(0); SND.start(bg); } setTimeout(lab, 250); }; SND.start(bg); setTimeout(lab, 400); lab(); }
   /* 지금까지 열린 달 (지난달 기록도 다시 볼 수 있어요) */
@@ -27614,7 +27642,7 @@ setTimeout(function () {
    · 기록 저장: 진짜로 한 줄 써 보고 되는지 (안 되면 그게 '읽음이 안 남는' 까닭이에요)
    · 오늘 읽을거리: 세 가지가 각각 읽음으로 남아 있는지
    첫 화면 맨 아래 작은 글씨를 누르면 열려요. 아이 공부를 가리지 않아요. */
-const APPBUILD='2027-01-02 (121)';
+const APPBUILD='2027-01-02 (122)';
 (function () {
   var css = document.createElement('style');
   css.textContent = '.appchk{display:block;width:100%;margin:14px 0 4px;padding:8px;border:0;background:none;'
